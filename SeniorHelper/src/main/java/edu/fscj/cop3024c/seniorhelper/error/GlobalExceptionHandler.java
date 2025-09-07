@@ -49,3 +49,4 @@ public class GlobalExceptionHandler {
                 .body(new ApiError(req.getRequestURI(), "Malformed JSON request", 400));
     }
 }
+

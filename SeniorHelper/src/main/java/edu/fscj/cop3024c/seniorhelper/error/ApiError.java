@@ -19,4 +19,3 @@ public class ApiError {
     public String getMessage() { return message; }
     public int getStatus() { return status; }
     public Instant getTimestamp() { return timestamp; }
-}
