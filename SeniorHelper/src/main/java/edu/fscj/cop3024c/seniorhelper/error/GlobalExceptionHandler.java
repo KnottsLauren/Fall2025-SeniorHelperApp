@@ -35,4 +35,18 @@ public class GlobalExceptionHandler {
         return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
                 .body(new ApiError(req.getRequestURI(), ex.getMessage(), 500));
     }
+
+    @ExceptionHandler(SecurityException.class)
+    public ResponseEntity<ApiError> auth(SecurityException ex, HttpServletRequest req) {
+        return ResponseEntity.status(HttpStatus.UNAUTHORIZED)
+                .body(new ApiError(req.getRequestURI(), ex.getMessage(), 401));
+    }
+
+    @ExceptionHandler(org.springframework.http.converter.HttpMessageNotReadableException.class)
+    public ResponseEntity<ApiError> badJson(org.springframework.http.converter.HttpMessageNotReadableException ex,
+                                            HttpServletRequest req) {
+        return ResponseEntity.badRequest()
+                .body(new ApiError(req.getRequestURI(), "Malformed JSON request", 400));
+    }
 }
+
