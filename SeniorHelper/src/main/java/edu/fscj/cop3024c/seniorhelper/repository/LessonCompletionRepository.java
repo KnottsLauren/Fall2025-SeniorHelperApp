@@ -8,7 +8,7 @@ import java.util.List;
 import java.util.Optional;
 
 public interface LessonCompletionRepository extends JpaRepository<LessonCompletion, Long> {
-    Optional<LessonCompletion> findByUsernameAndLesson(String username, Lesson lesson);
-    List<LessonCompletion> findByUsernameAndLesson_Module_Id(String username, Long moduleId);
-    void deleteByUsernameAndLesson(String username, Lesson lesson); // optional "undo"
+    Optional<LessonCompletion> findByUserIdAndLesson(String userId, Lesson lesson);
+    List<LessonCompletion> findByUserIdAndLesson_Module_Id(String userId, Long moduleId);
+    void deleteByUserIdAndLesson(String userId, Lesson lesson);
 }

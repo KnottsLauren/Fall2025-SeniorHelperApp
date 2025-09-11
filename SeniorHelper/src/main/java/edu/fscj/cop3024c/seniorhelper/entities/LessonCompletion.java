@@ -5,7 +5,7 @@ import java.time.Instant;
 
 @Entity
 @Table(name = "lesson_completions",
-        uniqueConstraints = @UniqueConstraint(columnNames = {"username", "lesson_id"}))
+        uniqueConstraints = @UniqueConstraint(columnNames = {"user_id", "lesson_id"}))
 public class LessonCompletion {
 
     @Id
@@ -13,8 +13,8 @@ public class LessonCompletion {
     @Column(name = "completion_id", nullable = false)
     private Long id;
 
-    @Column(nullable = false, length = 100)
-    private String username;
+    @Column(name = "user_id", nullable = false, length = 100)
+    private String userId;
 
     @ManyToOne(optional = false, fetch = FetchType.LAZY)
     @JoinColumn(name = "lesson_id", nullable = false)
@@ -24,13 +24,13 @@ public class LessonCompletion {
     private Instant completedAt = Instant.now();
 
     public LessonCompletion() {}
-    public LessonCompletion(String username, Lesson lesson) {
-        this.username = username; this.lesson = lesson;
+    public LessonCompletion(String userId, Lesson lesson) {
+        this.userId = userId; this.lesson = lesson;
     }
 
     public Long getId() { return id; }
-    public String getUsername() { return username; }
-    public void setUsername(String username) { this.username = username; }
+    public String getUserId() { return userId; }
+    public void setUserId(String userId) { this.userId = userId; }
     public Lesson getLesson() { return lesson; }
     public void setLesson(Lesson lesson) { this.lesson = lesson; }
     public Instant getCompletedAt() { return completedAt; }
