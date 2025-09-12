@@ -19,7 +19,8 @@ public class ModuleService {
 
     public Module findById(Long id) {
         return moduleRepository.findById(id)
-                .orElseThrow(() -> new NotFoundException("Unable to locate ID: " + Long.toString(id)));
+                .orElseThrow(() -> new NotFoundException(
+                        "Unable to locate 'Module' associated with ID: " + Long.toString(id)));
     }
 
     public Module save(Module module) {

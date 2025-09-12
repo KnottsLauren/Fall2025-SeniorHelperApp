@@ -20,14 +20,12 @@ public class ModuleController {
     }
 
     // Module Endpoints
-
-    // Retrieve all existing modules
+    // 1. Retrieve all existing modules
     @GetMapping
     public List<Module> getAllModules() {
         return moduleService.findAll();
     }
-
-    // Retrieve an existing module
+    // 2. Retrieve an existing module
     @GetMapping("/{id}")
     public ResponseEntity<Module> getModuleById(@PathVariable Long id) {
         Module foundModule = moduleService.findById(id);
@@ -37,15 +35,13 @@ public class ModuleController {
             return ResponseEntity.notFound().build();   // 404
         }
     }
-
-    // Create a new module
+    // 3. Create a new module
     @PostMapping
     public ResponseEntity<Module> createModule(@RequestBody Module module) {
         Module newModule = moduleService.save(module);
         return ResponseEntity.status(201).body(newModule);
     }
-
-    // Update existing module by its ID
+    // 4. Update existing module by its ID
     @PutMapping("/{id}")
     public ResponseEntity<Module> updateModule(@PathVariable Long id, @RequestBody Module module) {
         Module existingModule = moduleService.findById(id);
@@ -59,8 +55,7 @@ public class ModuleController {
             return ResponseEntity.notFound().build();
         }
     }
-
-    // Delete existing module by its ID
+    // 5. Delete existing module by its ID
     @DeleteMapping("/{id}")
     public ResponseEntity<Module> deleteModule(@PathVariable Long id) {
         moduleService.deleteById(id);
