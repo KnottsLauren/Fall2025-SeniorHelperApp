@@ -1,12 +1,14 @@
 package edu.fscj.cop3024c.seniorhelper.controller;
 
 import edu.fscj.cop3024c.seniorhelper.entities.Module;
+import edu.fscj.cop3024c.seniorhelper.model.ModuleDto;
 import edu.fscj.cop3024c.seniorhelper.service.ModuleService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
+import java.util.Optional;
 
 @RestController
 @RequestMapping("/api/modules")
@@ -14,51 +16,37 @@ public class ModuleController {
 
     @Autowired
     private final ModuleService moduleService;
-
     public ModuleController(ModuleService moduleService) {
         this.moduleService = moduleService;
     }
-
     // Module Endpoints
     // 1. Retrieve all existing modules
     @GetMapping
-    public List<Module> getAllModules() {
+    public List<ModuleDto> getAllModules() {
         return moduleService.findAll();
     }
     // 2. Retrieve an existing module
     @GetMapping("/{id}")
-    public ResponseEntity<Module> getModuleById(@PathVariable Long id) {
-        Module foundModule = moduleService.findById(id);
-        if (foundModule != null) {
-            return ResponseEntity.status(200).body(foundModule);
-        } else {
-            return ResponseEntity.notFound().build();   // 404
-        }
+    public ResponseEntity<ModuleDto> getModuleById(@PathVariable Long id) {
+        ModuleDto moduleDto = moduleService.findById(id);
+        return ResponseEntity.ok(moduleDto);
     }
     // 3. Create a new module
     @PostMapping
-    public ResponseEntity<Module> createModule(@RequestBody Module module) {
-        Module newModule = moduleService.save(module);
+    public ResponseEntity<ModuleDto> createModule(@RequestBody ModuleDto moduleDto) {
+        ModuleDto newModule = moduleService.save(moduleDto);
         return ResponseEntity.status(201).body(newModule);
     }
     // 4. Update existing module by its ID
     @PutMapping("/{id}")
-    public ResponseEntity<Module> updateModule(@PathVariable Long id, @RequestBody Module module) {
-        Module existingModule = moduleService.findById(id);
-        if (existingModule != null) {
-            existingModule.setTitle(module.getTitle());
-            existingModule.setDescription(module.getDescription());
-            existingModule.setLessons(module.getLessons());
-            Module updatedPlan = moduleService.save(existingModule);
-            return ResponseEntity.status(200).body(updatedPlan);
-        } else {
-            return ResponseEntity.notFound().build();
-        }
+    public ResponseEntity<ModuleDto> updateModule(@PathVariable Long id, @RequestBody ModuleDto moduleDto) {
+        ModuleDto updatedModule = moduleService.update(id, moduleDto);
+        return ResponseEntity.ok(updatedModule);
     }
     // 5. Delete existing module by its ID
     @DeleteMapping("/{id}")
     public ResponseEntity<Module> deleteModule(@PathVariable Long id) {
         moduleService.deleteById(id);
-        return ResponseEntity.noContent().build();
+        return ResponseEntity.noContent().build();  //204 standard response
     }
 }

@@ -16,7 +16,7 @@ public class LessonService {
 
     @Autowired
     private LessonRepository lessonRepository;
-    private ModuleRepository moduleRepository;
+    private ModuleRepository moduleRepository;  //TODO: Assign moduleRepository.
 
     public List<Lesson> findLessonsByModuleId(Long moduleId) {
         return lessonRepository.findByModule_Id(moduleId);

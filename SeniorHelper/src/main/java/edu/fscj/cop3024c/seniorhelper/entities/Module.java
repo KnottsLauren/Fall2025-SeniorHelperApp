@@ -1,8 +1,8 @@
 package edu.fscj.cop3024c.seniorhelper.entities;
 
 import jakarta.persistence.*;
+import java.util.ArrayList;
 import java.util.List;
-
 
 @Entity
 @Table(name = "modules")
@@ -20,8 +20,10 @@ public class Module {
     private String description;
 
     // One Module has many Lessons
-    @OneToMany
-    private List<Lesson> lessons;
+    @OneToMany(mappedBy = "module",
+            fetch = FetchType.EAGER,
+            cascade = CascadeType.PERSIST)
+    private List<Lesson> lessons = new ArrayList<>();
 
     // Constructors
     public Module() {}
@@ -41,7 +43,10 @@ public class Module {
     public void setDescription(String description) { this.description = description; }
 
     public List<Lesson> getLessons() { return lessons; }
-    public void setLessons(List<Lesson> lessons) { this.lessons = lessons; }
-
-
+    public void setLessons(List<Lesson> lessons) {
+        this.lessons = lessons;
+        if(lessons != null) {
+            lessons.forEach(lesson -> lesson.setModule(this));
+        }
+    }
 }
