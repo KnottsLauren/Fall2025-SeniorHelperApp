@@ -1,4 +1,4 @@
-package edu.fscj.cop3024c.seniorhelper.model;
+/*package edu.fscj.cop3024c.seniorhelper.model;
 
 import java.util.List;
 
@@ -17,3 +17,4 @@ public class UserDto {
     public String getDisplayName() { return displayName; }
     public java.util.List<String> getRoles() { return roles; }
 }
+*/

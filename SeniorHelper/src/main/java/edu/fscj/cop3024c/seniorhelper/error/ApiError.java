@@ -15,7 +15,19 @@ public class ApiError {
         this.timestamp = Instant.now();
     }
 
-    public String getPath() { return path; }
-    public String getMessage() { return message; }
-    public int getStatus() { return status; }
-    public Instant getTimestamp() { return timestamp; }
+    public String getPath() {
+        return path;
+    }
+
+    public String getMessage() {
+        return message;
+    }
+
+    public int getStatus() {
+        return status;
+    }
+
+    public Instant getTimestamp() {
+        return timestamp;
+    }
+}
