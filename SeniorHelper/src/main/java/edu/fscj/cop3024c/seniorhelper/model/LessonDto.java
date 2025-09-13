@@ -4,6 +4,7 @@ public class LessonDto {
     private Long id;
     private String title;
     private String description;
+    private Long moduleId;
 
     // Getters & Setters
     public Long getId() { return id; }
@@ -14,5 +15,8 @@ public class LessonDto {
 
     public String getDescription() { return description; }
     public void setDescription(String description) { this.description = description; }
+
+    public Long getModuleId() { return moduleId; }
+    public void setModuleId(Long moduleId) { this.moduleId = moduleId; }
 
 }

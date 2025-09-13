@@ -58,7 +58,7 @@ public class ProgressService {
         Set<Long> completedIds = new HashSet<>(done.stream()
                 .map(c -> c.getLesson().getId())
                 .collect(Collectors.toSet()));
-        int total = lessons.findByModule_Id(moduleId).size();
+        int total = lessons.findByModuleId(moduleId).size();
         return new ProgressDto(moduleId, completedIds, total);
     }
 }
