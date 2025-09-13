@@ -45,6 +45,7 @@ curl -i -X GET http://localhost:8080/api/auth/init-users
 
 curl -i -X POST http://localhost:8080/api/auth/login -H "Content-Type: application/json" -d "{\"username\":\"caregiver1\",\"password\":\"password123\"}"
 
+
 Result:
 HTTP/1.1 200
 Content-Type: application/json
@@ -81,9 +82,7 @@ Phase 2 - SeniorHelper Appointments API Testing
 
 1. Create a valid appointment
 
-curl -s -X POST http://localhost:8080/api/appointments ^
-  -H "Content-Type: application/json" ^
-  -d "{\"title\":\"Dentist cleaning\",\"notes\":\"Bring ID\",\"start\":\"2025-09-10T09:00:00\",\"end\":\"2025-09-10T09:30:00\",\"location\":\"Aspen Dental\"}"
+curl -X POST http://localhost:8080/api/appointments -H "Content-Type: application/json" -d "{\"title\":\"Dentist cleaning\",\"notes\":\"Bring ID\",\"start\":\"2025-09-10T09:00:00\",\"end\":\"2025-09-10T09:30:00\",\"location\":\"Aspen Dental\"}"
 
 Result:
 {"id":2004,"title":"Dentist cleaning","notes":"Bring ID","start":"2025-09-10T09:00:00","end":"2025-09-10T09:30:00","location":"Aspen Dental"}
