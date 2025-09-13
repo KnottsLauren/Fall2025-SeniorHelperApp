@@ -18,4 +18,4 @@ public class ApiError {
     public String getPath() { return path; }
     public String getMessage() { return message; }
     public int getStatus() { return status; }
-    public Instant getTimestamp() { return timestamp; }
+    public Instant getTimestamp() { return timestamp; }}
