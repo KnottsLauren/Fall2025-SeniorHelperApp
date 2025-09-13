@@ -41,6 +41,8 @@ C:\Users\ricky>
 
 4. Command: Login with correct username/password (Happy path) -> expect 200 OK with token (copy token from the response for next command)
 
+curl -i -X GET http://localhost:8080/api/auth/init-users
+
 curl -i -X POST http://localhost:8080/api/auth/login -H "Content-Type: application/json" -d "{\"username\":\"caregiver1\",\"password\":\"password123\"}"
 
 Result:
