@@ -18,9 +18,7 @@ public class Lesson {
     private String description;
 
     // Many Lessons belong to One Module
-    @ManyToOne(fetch = FetchType.LAZY,
-                cascade = CascadeType.MERGE)
-//                cascade = CascadeType.PERSIST)
+    @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "module_id", nullable = false)
     private Module module;
 
