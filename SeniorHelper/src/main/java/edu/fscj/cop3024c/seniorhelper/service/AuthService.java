@@ -1,10 +1,12 @@
 package edu.fscj.cop3024c.seniorhelper.service;
 
+
 import edu.fscj.cop3024c.seniorhelper.error.NotFoundException;
 import edu.fscj.cop3024c.seniorhelper.Entities.User;
 import edu.fscj.cop3024c.seniorhelper.Repositories.UserRepository;
 import edu.fscj.cop3024c.seniorhelper.model.LoginRequest;
 import edu.fscj.cop3024c.seniorhelper.model.LoginResponse;
+import edu.fscj.cop3024c.seniorhelper.model.UserDto;
 import org.springframework.stereotype.Service;
 import org.springframework.beans.factory.annotation.Autowired;
 
@@ -49,9 +51,12 @@ public class AuthService {
         String token = UUID.randomUUID().toString();
         tokens.put(token, user.getUsername());
 
-        // Set token expiration (1 hour)
         Instant exp = Instant.now().plus(60, ChronoUnit.MINUTES);
-        return new LoginResponse(token, exp, user);
+
+        // Map User → UserDto for safe response
+        UserDto safeUser = new UserDto(user.getId(), user.getUsername(), user.getRole());
+
+        return new LoginResponse(token, exp, safeUser);
     }
     public User me(String token) {
         if (token == null || !tokens.containsKey(token)) {
@@ -65,6 +70,23 @@ public class AuthService {
     public void logout(String token) {
         if (token != null) {
             tokens.remove(token);
+        }
+    }
+    public void seedUsers() {
+        if (userRepository.findByUsername("caregiver1").isEmpty()) {
+            User caregiver = new User();
+            caregiver.setUsername("caregiver1");
+            caregiver.setPassword("password123");
+            caregiver.setRole("CAREGIVER");
+            userRepository.save(caregiver);
+        }
+
+        if (userRepository.findByUsername("senior1").isEmpty()) {
+            User senior = new User();
+            senior.setUsername("senior1");
+            senior.setPassword("letmein");
+            senior.setRole("SENIOR");
+            userRepository.save(senior);
         }
     }
 }

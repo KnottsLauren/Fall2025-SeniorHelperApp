@@ -1,20 +1,29 @@
-/*package edu.fscj.cop3024c.seniorhelper.model;
-
-import java.util.List;
+package edu.fscj.cop3024c.seniorhelper.model;
 
 public class UserDto {
-    private String id;
-    private String displayName;
-    private List<String> roles;
+    private Integer id;
+    private String username;
 
-    public UserDto(String id, String displayName, java.util.List<String> roles) {
+    private String role;
+
+
+    public UserDto(Integer id, String roles,
+                   String username) {
         this.id = id;
-        this.displayName = displayName;
-        this.roles = roles;
+        this.username = username;
+        this.role = role;
+
     }
 
-    public String getId() { return id; }
-    public String getDisplayName() { return displayName; }
-    public java.util.List<String> getRoles() { return roles; }
+    public Integer getId() { return id; }
+
+
+    public String getUsername() {
+        return username;
+    }
+
+    public String getRole() {
+        return role;
+    }
+
 }
-*/

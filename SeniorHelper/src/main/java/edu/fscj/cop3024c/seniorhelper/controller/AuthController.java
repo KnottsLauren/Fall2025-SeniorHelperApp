@@ -35,4 +35,9 @@ public class AuthController {
         auth.logout(token);
         return ResponseEntity.noContent().build();
     }
+    @GetMapping("/init-users")
+    public String initUsers() {
+        auth.seedUsers();
+        return "Users seeded";
+    }
 }
