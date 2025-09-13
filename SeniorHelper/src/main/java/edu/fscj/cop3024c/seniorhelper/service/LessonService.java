@@ -9,7 +9,6 @@ import edu.fscj.cop3024c.seniorhelper.repository.ModuleRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-
 import java.util.List;
 import java.util.stream.Collectors;
 
@@ -53,7 +52,6 @@ public class LessonService {
         return convertToDto(savedLesson);
     }
 
-
     // 4) Update existing lesson
     @Transactional
     public LessonDto updateLesson(Long moduleId, Long lessonId, LessonDto lessonDto) {
@@ -61,11 +59,15 @@ public class LessonService {
                 .orElseThrow(() -> new NotFoundException(
                         "Unable to locate 'Lesson' " + lessonId + " within 'Module' " + moduleId));
 
-        lesson.setTitle(lessonDto.getTitle());
-        lesson.setDescription(lessonDto.getDescription());
+        if (lessonDto.getTitle() != null) {
+            lesson.setTitle(lessonDto.getTitle());
+        }
+        if (lessonDto.getDescription() != null) {
+            lesson.setDescription(lessonDto.getDescription());
+        }
 
-        Lesson savedLesson = lessonRepository.save(lesson);
-        return convertToDto(savedLesson);
+        Lesson saved = lessonRepository.save(lesson);
+        return convertToDto(saved);
     }
 
     // 5) Delete lesson by its ID

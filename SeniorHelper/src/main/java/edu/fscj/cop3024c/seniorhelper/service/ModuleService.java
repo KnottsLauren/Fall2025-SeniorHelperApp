@@ -6,7 +6,7 @@ import edu.fscj.cop3024c.seniorhelper.model.LessonDto;
 import edu.fscj.cop3024c.seniorhelper.model.ModuleDto;
 import edu.fscj.cop3024c.seniorhelper.error.NotFoundException;
 import edu.fscj.cop3024c.seniorhelper.repository.ModuleRepository;
-import jakarta.transaction.Transactional;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import java.util.List;
@@ -33,20 +33,28 @@ public class ModuleService {
                 .orElseThrow(() ->
                         new NotFoundException("Unable to locate 'Module' associated with ID: " + id));
     }
+
     @Transactional
     public ModuleDto update(Long id, ModuleDto moduleDto) {
         Module existing = moduleRepository.findById(id).orElseThrow(() ->
                 new NotFoundException("Unable to locate 'Module' associated with ID: " + id));
 
-        existing.setTitle(moduleDto.getTitle());
-        existing.setDescription(moduleDto.getDescription());
-
+        // 🔽 Only update fields that are present (non-null) in the request
+        if (moduleDto.getTitle() != null) {
+            existing.setTitle(moduleDto.getTitle());
+        }
+        if (moduleDto.getDescription() != null) {
+            existing.setDescription(moduleDto.getDescription());
+        }
+        // If you allow updating lessons via this endpoint, guard similarly:
         if (moduleDto.getLessons() != null) {
             existing.setLessons(lessonDtoToEntity(moduleDto.getLessons()));
         }
+
         Module saved = moduleRepository.save(existing);
         return convertToDto(saved);
     }
+
     public ModuleDto save(ModuleDto moduleDto) {
         Module createModule = new Module();
         createModule.setTitle(moduleDto.getTitle());
