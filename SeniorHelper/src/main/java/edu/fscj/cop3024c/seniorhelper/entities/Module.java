@@ -21,9 +21,12 @@ public class Module {
 
     // One Module has many Lessons
     @OneToMany(mappedBy = "module",
-            fetch = FetchType.LAZY,
-            cascade = { CascadeType.PERSIST, CascadeType.REMOVE },
+            fetch = FetchType.EAGER,
+            cascade = CascadeType.ALL,
             orphanRemoval = true)
+//            fetch = FetchType.LAZY,
+//            cascade = { CascadeType.PERSIST, CascadeType.REMOVE },
+//            orphanRemoval = true)
     private List<Lesson> lessons = new ArrayList<>();
 
     // Constructors
