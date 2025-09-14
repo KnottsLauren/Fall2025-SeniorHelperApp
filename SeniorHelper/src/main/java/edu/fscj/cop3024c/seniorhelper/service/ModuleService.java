@@ -21,12 +21,16 @@ public class ModuleService {
     public ModuleService(ModuleRepository moduleRepository) {
         this.moduleRepository = moduleRepository;
     }
-    public List<ModuleDto> findAll() {
+
+   @Transactional(readOnly = true)
+   public List<ModuleDto> findAll() {
         return moduleRepository.findAll()
                 .stream()
                 .map(this::convertToDto)
                 .collect(Collectors.toList());
     }
+
+    @Transactional(readOnly = true)
     public ModuleDto findById(Long id) {
         return moduleRepository.findById(id)
                 .map(this::convertToDto)
@@ -66,9 +70,11 @@ public class ModuleService {
         Module savedModule = moduleRepository.save(createModule);
         return convertToDto(savedModule);
     }
+
     public void deleteById(Long id) {
         moduleRepository.deleteById(id);
     }
+
     private ModuleDto convertToDto(Module module) {
         ModuleDto dto = new ModuleDto();
         dto.setId(module.getId());
@@ -79,6 +85,7 @@ public class ModuleService {
             dto.setLessons(lessonEntityToDto(module.getLessons()));
         } return dto;
     }
+
     private List<Lesson> lessonDtoToEntity(List<LessonDto> lessonDtos) {
         return lessonDtos.stream()
                 .map(lessonDto -> {
@@ -89,6 +96,7 @@ public class ModuleService {
                     return lesson;
                 }).collect(Collectors.toList());
     }
+
     private List<LessonDto> lessonEntityToDto(List<Lesson> lessons) {
         return lessons.stream()
                 .map(lesson -> {
