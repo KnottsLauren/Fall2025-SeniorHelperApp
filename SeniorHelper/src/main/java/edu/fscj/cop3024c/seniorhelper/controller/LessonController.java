@@ -37,7 +37,6 @@ public class LessonController {
                                                   @RequestBody LessonDto lessonDto) {
         LessonDto createdLesson = lessonService.createLesson(moduleId, lessonDto);
         return ResponseEntity.status(201).body(createdLesson);
-        // or return new ResponseEntity<>(createdLesson, HttpStatus.CREATED);
     }
     // 4. Update existing lesson.
     @PutMapping("/{lessonId}")
