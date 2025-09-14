@@ -73,8 +73,12 @@ public class ModuleService {
     }
 
     @Transactional
-    public void deleteById(Long id) {
+    public ModuleDto delete(Long id) {
+        Module toBeDeleted = moduleRepository.findById(id).orElseThrow(() ->
+                new NotFoundException("Unable to locate 'Module' associated with ID: " + id));
+        ModuleDto deletedDto = convertToDto(toBeDeleted);
         moduleRepository.deleteById(id);
+        return deletedDto;
     }
 
     private ModuleDto convertToDto(Module module) {

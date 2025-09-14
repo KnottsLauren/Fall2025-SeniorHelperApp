@@ -48,8 +48,8 @@ public class ModuleController {
 
     // 5. Delete existing module by its ID
     @DeleteMapping("/{id}")
-    public ResponseEntity<Void> deleteModule(@PathVariable Long id) {
-        moduleService.deleteById(id);
+    public ResponseEntity<Module> deleteModule(@PathVariable Long id) {
+        moduleService.delete(id);
         return ResponseEntity.noContent().build();  //204 standard response
     }
 }
