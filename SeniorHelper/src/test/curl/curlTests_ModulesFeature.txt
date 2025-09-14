@@ -53,7 +53,7 @@ Result: HTTP/1.1 200
         Content-Type: application/json
         Transfer-Encoding: chunked
 
-# --- Edge Case: Specified Lesson does not exist for Update -> Expect 404 ---
+# --- Edge Case: Specified Module does not exist for Update -> Expect 404 ---
 curl -i -X PUT http://localhost:8080/api/modules/99 -H "Content-Type: application/json" -d "{\"title\": \"Failed module\"}"
 
 Result: HTTP/1.1 404
