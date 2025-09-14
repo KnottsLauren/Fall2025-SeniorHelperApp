@@ -9,7 +9,6 @@ public class ModuleDto {
     @NotBlank(message = "title is required")
     private String title;
 
-    @NotBlank(message = "description is required")
     private String description;
 
     private List<LessonDto> lessons;

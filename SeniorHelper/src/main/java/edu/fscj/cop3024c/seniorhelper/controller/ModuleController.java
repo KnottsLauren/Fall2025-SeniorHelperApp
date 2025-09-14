@@ -41,7 +41,7 @@ public class ModuleController {
 
     // 4. Update existing module by its ID
     @PutMapping("/{id}")
-    public ResponseEntity<ModuleDto> updateModule(@PathVariable Long id, @Valid @RequestBody ModuleDto moduleDto) {
+    public ResponseEntity<ModuleDto> updateModule(@PathVariable Long id, @RequestBody ModuleDto moduleDto) {
         ModuleDto updatedModule = moduleService.update(id, moduleDto);
         return ResponseEntity.ok(updatedModule);
     }
