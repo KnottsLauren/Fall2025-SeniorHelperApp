@@ -82,8 +82,19 @@ public class ModuleService {
         dto.setDescription(module.getDescription());
 
         if (module.getLessons() != null) {
-            dto.setLessons(lessonEntityToDto(module.getLessons()));
-        } return dto;
+            final Long parentId = module.getId();
+            dto.setLessons(
+                    module.getLessons().stream().map(lesson -> {
+                        LessonDto ld = new LessonDto();
+                        ld.setId(lesson.getId());
+                        ld.setTitle(lesson.getTitle());
+                        ld.setDescription(lesson.getDescription());
+                        ld.setModuleId(parentId);
+                        return ld;
+                    }).collect(java.util.stream.Collectors.toList())
+            );
+        }
+        return dto;
     }
 
     private List<Lesson> lessonDtoToEntity(List<LessonDto> lessonDtos) {
