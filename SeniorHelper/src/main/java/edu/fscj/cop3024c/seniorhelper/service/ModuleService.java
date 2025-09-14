@@ -7,7 +7,7 @@ import edu.fscj.cop3024c.seniorhelper.model.ModuleDto;
 import edu.fscj.cop3024c.seniorhelper.error.NotFoundException;
 import edu.fscj.cop3024c.seniorhelper.repository.ModuleRepository;
 import org.springframework.transaction.annotation.Transactional;
-import org.springframework.beans.factory.annotation.Autowired;
+//import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import java.util.List;
 import java.util.stream.Collectors;
@@ -15,7 +15,7 @@ import java.util.stream.Collectors;
 @Service
 public class ModuleService {
 
-    @Autowired
+    //@Autowired
     private ModuleRepository moduleRepository;
 
     public ModuleService(ModuleRepository moduleRepository) {
@@ -59,6 +59,7 @@ public class ModuleService {
         return convertToDto(saved);
     }
 
+    @Transactional
     public ModuleDto save(ModuleDto moduleDto) {
         Module createModule = new Module();
         createModule.setTitle(moduleDto.getTitle());
@@ -71,6 +72,7 @@ public class ModuleService {
         return convertToDto(savedModule);
     }
 
+    @Transactional
     public void deleteById(Long id) {
         moduleRepository.deleteById(id);
     }
@@ -84,16 +86,21 @@ public class ModuleService {
         if (module.getLessons() != null) {
             final Long parentId = module.getId();
             dto.setLessons(
-                    module.getLessons().stream().map(lesson -> {
-                        LessonDto ld = new LessonDto();
-                        ld.setId(lesson.getId());
-                        ld.setTitle(lesson.getTitle());
-                        ld.setDescription(lesson.getDescription());
-                        ld.setModuleId(parentId);
-                        return ld;
-                    }).collect(java.util.stream.Collectors.toList())
+                    module.getLessons().stream()
+                            .map(lesson -> toLessonDto(lesson, parentId))
+                            .collect(Collectors.toList())
             );
         }
+        return dto;
+    }
+
+    // Map a Lesson entity to a LessonDto without touching lesson.getModule() (avoids lazy loads)
+    private LessonDto toLessonDto(Lesson lesson, Long parentModuleId) {
+        LessonDto dto = new LessonDto();
+        dto.setId(lesson.getId());
+        dto.setTitle(lesson.getTitle());
+        dto.setDescription(lesson.getDescription());
+        dto.setModuleId(parentModuleId);
         return dto;
     }
 
@@ -108,14 +115,14 @@ public class ModuleService {
                 }).collect(Collectors.toList());
     }
 
-    private List<LessonDto> lessonEntityToDto(List<Lesson> lessons) {
-        return lessons.stream()
-                .map(lesson -> {
-                    LessonDto lessonDto = new LessonDto();
-                    lessonDto.setId(lesson.getId());
-                    lessonDto.setTitle(lesson.getTitle());
-                    lessonDto.setDescription(lesson.getDescription());
-                    return lessonDto;
-                }).collect(Collectors.toList());
-    }
+//    private List<LessonDto> lessonEntityToDto(List<Lesson> lessons) {
+//        return lessons.stream()
+//                .map(lesson -> {
+//                    LessonDto lessonDto = new LessonDto();
+//                    lessonDto.setId(lesson.getId());
+//                    lessonDto.setTitle(lesson.getTitle());
+//                    lessonDto.setDescription(lesson.getDescription());
+//                    return lessonDto;
+//                }).collect(Collectors.toList());
+//    }
 }

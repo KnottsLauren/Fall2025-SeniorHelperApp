@@ -1,8 +1,12 @@
 package edu.fscj.cop3024c.seniorhelper.model;
+import jakarta.validation.constraints.NotBlank;
 
 public class LessonDto {
     private Long id;
+
+    @NotBlank(message = "title is required")
     private String title;
+
     private String description;
     private Long moduleId;
 
