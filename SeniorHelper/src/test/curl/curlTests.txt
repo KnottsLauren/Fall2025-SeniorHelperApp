@@ -1,0 +1,121 @@
+# --- Educational Modules Feature: Modules cURL Tests ---
+# --- Happy Path: Create a new Module -> Expect 201. ---
+curl -i -X POST http://localhost:8080/api/modules -H "Content-Type: application/json" -d @SeniorHelper/src/test/curl/data.json
+
+Result: HTTP/1.1 201
+        Content-Type: application/json
+        Transfer-Encoding: chunked
+
+        {"id":1,"title":"Example Mod 1","description":"Example module description 1.","lessons":
+        [{"id":10,"title":"Example Lesson 1","description":"Example lesson description 1.","moduleId":null},
+        {"id":11,"title":"Example lesson 2","description":"Example lesson description 2.","moduleId":null}]}
+
+
+# --- Edge Case: Create a new Module without required 'name' field ---
+curl -i -X POST http://localhost:8080/api/modules -H "Content-Type: application/json" -d "{\"description\": \"Fail test.\"}"
+
+Result:
+
+# --- Happy Path: Retrieve an existing Module -> Expect 200. ---
+curl -i -X GET http://localhost:8080/api/modules/1
+
+Result: HTTP/1.1 200
+        Content-Type: application/json
+        Transfer-Encoding: chunked
+
+        {"id":1,"title":"Example Mod 1","description":"Example module description 1.","lessons":
+        [{"id":10,"title":"Example Lesson 1","description":"Example lesson description 1.","moduleId":null},
+        {"id":11,"title":"Example lesson 2","description":"Example lesson description 2.","moduleId":null}]}
+
+# --- Edge Case: Module Not Found (Does not exist) ---
+curl -i -X GET http://localhost:8080/api/modules/111
+
+Result:
+
+# --- Happy Path: Update an existing Module by its ID (title only) -> Expect 200. ---
+curl -i -X PUT http://localhost:8080/api/modules/1 -H "Content-Type: application/json" -d "{\"title\": \"Updated module\"}"
+
+Result: HTTP/1.1 200
+        Content-Type: application/json
+        Transfer-Encoding: chunked
+
+        {"id":1,"title":"Updated module","description":"Example module description 1.","lessons":
+        [{"id":10,"title":"Example Lesson 1","description":"Example lesson description 1.","moduleId":null},
+        {"id":11,"title":"Example lesson 2","description":"Example lesson description 2.","moduleId":null}]}
+
+# --- Edge Case: Description here ---
+
+Result:
+
+# --- Happy Path: Delete existing Module by its ID -> Expect 204. ---
+curl -i -X DELETE http://localhost:8080/api/modules/1
+
+Result: HTTP/1.1 204
+
+# --- Edge Case: Description here ---
+
+Result:
+
+# --- Educational Modules Feature: Lessons cURL Tests ---
+# --- Happy Path: Create a new Lesson with valid Module ID (Must re-create Module if previously deleted.) ---
+curl -i -X POST http://localhost:8080/api/modules/1/lessons -H "Content-Type: application/json" -d "{\"title\": \"Create Lesson\", \"description\": \"Lesson create test.\"}"
+
+Result: HTTP/1.1 201
+        Content-Type: application/json
+        Transfer-Encoding: chunked
+
+        {"id":16,"title":"Create Lesson","description":"Lesson create test.","moduleId":1}
+
+# --- Edge Case: Create a new Lesson without valid Module ID -> Expect 404 ---
+curl -i -X POST http://localhost:8080/api/modules/100/lessons -H "Content-Type: application/json" -d "{\"title\": \"Fail create\", \"description\": \"Fail test.\"}"
+
+Result: HTTP/1.1 404
+        Content-Type: application/json
+        Transfer-Encoding: chunked
+
+        {"path":"/api/modules/100/lessons",
+        "message":"Unable to locate 'Module' associated with ID: 100",
+        "status":404,
+        "timestamp":"2025-09-14T17:19:29.514110800Z"}
+
+# --- Happy Path: Retrieve existing Lessons by Module -> Expect 200 ---
+curl -i -X GET http://localhost:8080/api/modules/1/lessons
+
+Result: HTTP/1.1 200
+        Content-Type: application/json
+        Transfer-Encoding: chunked
+
+        [{"id":14,"title":"Example Lesson 1","description":"Example lesson description 1.","moduleId":1},
+        {"id":15,"title":"Example lesson 2","description":"Example lesson description 2.","moduleId":1},
+        {"id":16,"title":"Create Lesson","description":"Lesson create test.","moduleId":1}]
+
+# --- Edge Case: Description here ---
+
+# --- Happy Path: Retrieve a Lesson within a Module -> Expect 200 ---
+curl -i -X GET http://localhost:8080/api/modules/1/lessons/1
+
+Result: HTTP/1.1 200
+        Content-Type: application/json
+        Transfer-Encoding: chunked
+
+        {"id":1,"title":"Example Lesson 1","description":"Example lesson description 1.","moduleId":1}
+
+# --- Edge Case: Description here ---
+
+# --- Happy Path: Update existing Lesson -> Expect 200 ---
+curl -i -X PUT http://localhost:8080/api/modules/1/lessons/1 -H "Content-Type: application/json" -d "{\"title\": \"Updated lesson title.\"}"
+
+Result: HTTP/1.1 200
+        Content-Type: application/json
+        Transfer-Encoding: chunked
+
+        {"id":1,"title":"Updated lesson title.","description":"Example lesson description 1.","moduleId":1}
+
+# --- Edge Case: Description here ---
+
+# --- Happy Path: Delete Lesson by its ID -> Expect 204 ---
+curl -i -X DELETE http://localhost:8080/api/modules/1/lessons/2
+
+Result: HTTP/1.1 204
+
+# --- Edge Case: Description here ---
