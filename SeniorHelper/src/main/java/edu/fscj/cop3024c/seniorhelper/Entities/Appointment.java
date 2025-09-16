@@ -1,0 +1,60 @@
+package edu.fscj.cop3024c.seniorhelper.Entities;
+
+import jakarta.persistence.*;
+import java.time.LocalDateTime;
+
+@Entity
+@Table(name = "appointments")
+public class Appointment {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY) // Auto-increment ID
+    @Column(name = "id", nullable = false)
+    private Integer id;
+
+    @Column(name = "title", length = 255)
+    private String title;
+
+    @Column(name = "notes", length = 1000)
+    private String notes;
+
+    @Column(name = "start")
+    private LocalDateTime start;
+
+    @Column(name = "\"end\"")
+    private LocalDateTime end;
+
+    @Column(name = "location", length = 255)
+    private String location;
+
+    // JPA requires a no-args constructor
+    public Appointment() { }
+
+    // Constructor without ID (JPA will generate it)
+    public Appointment(String title, String notes, LocalDateTime start, LocalDateTime end, String location) {
+        this.title = title;
+        this.notes = notes;
+        this.start = start;
+        this.end = end;
+        this.location = location;
+    }
+
+    // Getters and setters
+    public Integer getId() { return id; }
+    public void setId(Integer id) { this.id = id; }
+
+    public String getTitle() { return title; }
+    public void setTitle(String title) { this.title = title; }
+
+    public String getNotes() { return notes; }
+    public void setNotes(String notes) { this.notes = notes; }
+
+    public LocalDateTime getStart() { return start; }
+    public void setStart(LocalDateTime start) { this.start = start; }
+
+    public LocalDateTime getEnd() { return end; }
+    public void setEnd(LocalDateTime end) { this.end = end; }
+
+    public String getLocation() { return location; }
+    public void setLocation(String location) { this.location = location; }
+}
