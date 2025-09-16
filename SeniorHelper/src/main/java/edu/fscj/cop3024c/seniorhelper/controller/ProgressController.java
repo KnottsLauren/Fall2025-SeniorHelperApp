@@ -1,5 +1,6 @@
 package edu.fscj.cop3024c.seniorhelper.controller;
 
+import edu.fscj.cop3024c.seniorhelper.Entities.User;
 import edu.fscj.cop3024c.seniorhelper.model.ProgressDto;
 import edu.fscj.cop3024c.seniorhelper.model.UserDto;
 import edu.fscj.cop3024c.seniorhelper.service.AuthService;
@@ -35,7 +36,7 @@ public class ProgressController {
             @RequestHeader(name = AUTH_HEADER, required = false) String token) {
 
         // validates token, throws 401 on failure (handled globally)
-        UserDto me = auth.me(token);
+        User me = auth.me(token);
 
         String userId = String.valueOf(me.getId()); // stable id (e.g., "u-1001")
         ProgressDto snapshot = progress.complete(moduleId, lessonId, userId);
@@ -47,7 +48,7 @@ public class ProgressController {
             @PathVariable Long moduleId,
             @RequestHeader(name = AUTH_HEADER, required = false) String token) {
 
-        UserDto me = auth.me(token);
+        User me = auth.me(token);
         String userId = String.valueOf(me.getId());
         ProgressDto snapshot = progress.snapshot(moduleId, userId);
         return ResponseEntity.ok(snapshot);
