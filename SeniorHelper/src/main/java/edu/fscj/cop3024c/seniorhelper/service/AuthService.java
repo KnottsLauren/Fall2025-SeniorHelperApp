@@ -3,7 +3,7 @@ package edu.fscj.cop3024c.seniorhelper.service;
 
 import edu.fscj.cop3024c.seniorhelper.error.NotFoundException;
 import edu.fscj.cop3024c.seniorhelper.Entities.User;
-import edu.fscj.cop3024c.seniorhelper.Repositories.UserRepository;
+import edu.fscj.cop3024c.seniorhelper.repository.UserRepository;
 import edu.fscj.cop3024c.seniorhelper.model.LoginRequest;
 import edu.fscj.cop3024c.seniorhelper.model.LoginResponse;
 import edu.fscj.cop3024c.seniorhelper.model.UserDto;

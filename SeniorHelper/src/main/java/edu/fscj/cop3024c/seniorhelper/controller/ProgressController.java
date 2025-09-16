@@ -37,7 +37,7 @@ public class ProgressController {
         // validates token, throws 401 on failure (handled globally)
         UserDto me = auth.me(token);
 
-        String userId = me.getId(); // stable id (e.g., "u-1001")
+        String userId = String.valueOf(me.getId()); // stable id (e.g., "u-1001")
         ProgressDto snapshot = progress.complete(moduleId, lessonId, userId);
         return ResponseEntity.ok(snapshot);
     }
@@ -48,7 +48,7 @@ public class ProgressController {
             @RequestHeader(name = AUTH_HEADER, required = false) String token) {
 
         UserDto me = auth.me(token);
-        String userId = me.getId();
+        String userId = String.valueOf(me.getId());
         ProgressDto snapshot = progress.snapshot(moduleId, userId);
         return ResponseEntity.ok(snapshot);
     }

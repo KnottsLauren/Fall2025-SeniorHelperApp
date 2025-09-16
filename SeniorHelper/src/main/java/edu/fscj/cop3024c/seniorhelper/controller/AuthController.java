@@ -2,7 +2,7 @@ package edu.fscj.cop3024c.seniorhelper.controller;
 
 import edu.fscj.cop3024c.seniorhelper.model.LoginRequest;
 import edu.fscj.cop3024c.seniorhelper.model.LoginResponse;
-import edu.fscj.cop3024c.seniorhelper.Entities.User;
+import edu.fscj.cop3024c.seniorhelper.model.UserDto;
 import edu.fscj.cop3024c.seniorhelper.service.AuthService;
 import jakarta.validation.Valid;
 import org.springframework.http.ResponseEntity;
@@ -26,7 +26,7 @@ public class AuthController {
     }
 
     @GetMapping("/me")
-    public ResponseEntity<User> me(@RequestHeader(name = AUTH_HEADER, required = false) String token) {
+    public ResponseEntity<UserDto> me(@RequestHeader(name = AUTH_HEADER, required = false) String token) {
         return ResponseEntity.ok(auth.me(token));
     }
 
