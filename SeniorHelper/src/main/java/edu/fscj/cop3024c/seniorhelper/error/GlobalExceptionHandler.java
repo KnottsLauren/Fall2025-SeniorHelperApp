@@ -48,5 +48,16 @@ public class GlobalExceptionHandler {
         return ResponseEntity.badRequest()
                 .body(new ApiError(req.getRequestURI(), "Malformed JSON request", 400));
     }
+
+    @ExceptionHandler(org.springframework.dao.DataIntegrityViolationException.class)
+    public ResponseEntity<ApiError> db(org.springframework.dao.DataIntegrityViolationException ex,
+                                       HttpServletRequest req) {
+        String detail = ex.getMostSpecificCause() != null
+                ? ex.getMostSpecificCause().getMessage()
+                : ex.getMessage();
+        return ResponseEntity.badRequest()
+                .body(new ApiError(req.getRequestURI(),
+                        "Invalid data violates database constraints: " + detail, 400));
+    }
 }
 
