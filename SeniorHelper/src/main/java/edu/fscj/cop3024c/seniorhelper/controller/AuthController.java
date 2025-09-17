@@ -1,6 +1,6 @@
 package edu.fscj.cop3024c.seniorhelper.controller;
 
-import edu.fscj.cop3024c.seniorhelper.Entities.User;
+import edu.fscj.cop3024c.seniorhelper.entities.User;
 import edu.fscj.cop3024c.seniorhelper.model.LoginRequest;
 import edu.fscj.cop3024c.seniorhelper.model.LoginResponse;
 import edu.fscj.cop3024c.seniorhelper.service.AuthService;

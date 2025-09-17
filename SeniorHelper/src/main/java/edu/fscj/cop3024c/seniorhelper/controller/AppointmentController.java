@@ -1,6 +1,6 @@
 package edu.fscj.cop3024c.seniorhelper.controller;
 
-import edu.fscj.cop3024c.seniorhelper.Entities.Appointment;
+import edu.fscj.cop3024c.seniorhelper.entities.Appointment;
 import edu.fscj.cop3024c.seniorhelper.service.AppointmentService;
 import jakarta.validation.Valid;
 import org.springframework.format.annotation.DateTimeFormat;

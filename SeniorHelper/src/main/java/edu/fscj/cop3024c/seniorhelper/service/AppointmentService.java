@@ -1,6 +1,6 @@
 package edu.fscj.cop3024c.seniorhelper.service;
 
-import edu.fscj.cop3024c.seniorhelper.Entities.Appointment;
+import edu.fscj.cop3024c.seniorhelper.entities.Appointment;
 import edu.fscj.cop3024c.seniorhelper.repository.AppointmentRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;

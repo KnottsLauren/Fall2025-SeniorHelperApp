@@ -1,6 +1,6 @@
 package edu.fscj.cop3024c.seniorhelper.model;
 
-import edu.fscj.cop3024c.seniorhelper.Entities.User;
+import edu.fscj.cop3024c.seniorhelper.entities.User;
 
 import java.time.Instant;
 

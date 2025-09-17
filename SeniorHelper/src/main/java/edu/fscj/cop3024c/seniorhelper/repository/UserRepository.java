@@ -1,6 +1,6 @@
 package edu.fscj.cop3024c.seniorhelper.repository;
 
-import edu.fscj.cop3024c.seniorhelper.Entities.User;
+import edu.fscj.cop3024c.seniorhelper.entities.User;
 import org.springframework.data.jpa.repository.JpaRepository;
 
 import java.util.Optional;
