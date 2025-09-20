@@ -1,5 +1,7 @@
 package edu.fscj.cop3024c.seniorhelper.model;
 
+import edu.fscj.cop3024c.seniorhelper.entities.User;
+
 import java.time.Instant;
 
 public class LoginResponse {

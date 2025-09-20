@@ -1,6 +1,6 @@
 package edu.fscj.cop3024c.seniorhelper.controller;
 
-import edu.fscj.cop3024c.seniorhelper.model.Appointment;
+import edu.fscj.cop3024c.seniorhelper.entities.Appointment;
 import edu.fscj.cop3024c.seniorhelper.service.AppointmentService;
 import jakarta.validation.Valid;
 import org.springframework.format.annotation.DateTimeFormat;
@@ -28,19 +28,17 @@ public class AppointmentController {
     }
 
     // get all appointments for the week of the given date. Uses current date if nothing is given
+    // Get all appointments for the week of the given date (current date if none provided)
     @GetMapping("/week")
     public List<Appointment> listWeek(@RequestParam(required = false)
                                       @DateTimeFormat(iso = DateTimeFormat.ISO.DATE)
                                       LocalDate anchor) {
-        LocalDate a = (anchor == null) ? LocalDate.now(Z) : anchor;
-        LocalDate[] win = service.weekWindow(a);
-        return service.listBetween(win[0], win[1]);
+        return service.listWeek(anchor); // now uses service.listWeek()
     }
-
-    // create a new appointment
+    // Create a new appointment
     @PostMapping
     public Appointment create(@Valid @RequestBody Appointment a) {
-        return service.create(a);
+        return service.createAppointment(a); // call DB-backed method
     }
 }
 

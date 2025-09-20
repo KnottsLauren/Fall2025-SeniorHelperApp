@@ -1,4 +1,4 @@
-package edu.fscj.cop3024c.seniorhelper.model;
+/*package edu.fscj.cop3024c.seniorhelper.model;
 
 import jakarta.validation.constraints.FutureOrPresent;
 import jakarta.validation.constraints.NotBlank;
@@ -7,7 +7,7 @@ import jakarta.validation.constraints.Size;
 import java.time.LocalDateTime;
 
 public class Appointment {
-    private Long id;
+    private Integer id;
 
     @NotBlank @Size(max = 120)
     private String title;
@@ -25,12 +25,12 @@ public class Appointment {
     private String location;
 
     public Appointment() {}
-    public Appointment(Long id, String title, String notes, LocalDateTime start, LocalDateTime end, String location) {
+    public Appointment(Integer id, String title, String notes, LocalDateTime start, LocalDateTime end, String location) {
         this.id = id; this.title = title; this.notes = notes; this.start = start; this.end = end; this.location = location;
     }
 
-    public Long getId() { return id; }
-    public void setId(Long id) { this.id = id; }
+    public Integer getId() { return id; }
+    public void setId(Integer id) { this.id = id; }
     public String getTitle() { return title; }
     public void setTitle(String title) { this.title = title; }
     public String getNotes() { return notes; }
@@ -42,3 +42,4 @@ public class Appointment {
     public String getLocation() { return location; }
     public void setLocation(String location) { this.location = location; }
 }
+*/
