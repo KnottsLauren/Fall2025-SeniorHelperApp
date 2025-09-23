@@ -1,6 +1,8 @@
 package edu.fscj.cop3024c.seniorhelper.entities;
 
 import jakarta.persistence.*;
+import jakarta.validation.constraints.NotNull;
+
 import java.util.ArrayList;
 import java.util.List;
 
@@ -29,6 +31,13 @@ public class Module {
 //            orphanRemoval = true)
     private List<Lesson> lessons = new ArrayList<>();
 
+    @NotNull
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = "user_id", nullable = false)
+    private User user;
+
+
+
     // Constructors
     public Module() {}
     public Module(String title, String description) {
@@ -37,6 +46,9 @@ public class Module {
     }
 
     // Getters & Setters
+    public User getUser() { return user;}
+    public void setUser(User user) { this.user = user; }
+
     public Long getId() { return id; }
     public void setId(Long id) { this.id = id; }
 
@@ -52,5 +64,6 @@ public class Module {
         if(lessons != null) {
             lessons.forEach(lesson -> lesson.setModule(this));
         }
+
     }
 }
