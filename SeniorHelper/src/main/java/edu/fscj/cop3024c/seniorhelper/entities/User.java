@@ -3,12 +3,16 @@ package edu.fscj.cop3024c.seniorhelper.entities;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.NotNull;
 
+import java.util.LinkedHashSet;
+import java.util.List;
+import java.util.Set;
+
 @Entity
 @Table(name = "users")
 public class User {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @Column(name = "id", nullable = false)
+    @Column(name = "user_id", nullable = false)
     private Integer id;
 
     @NotNull
@@ -22,6 +26,11 @@ public class User {
     @Column(name = "role", length = Integer.MAX_VALUE)
     private String role;
 
+    @ManyToMany(fetch = FetchType.EAGER)
+    @JoinTable(name = "user_appointments",
+                joinColumns = @JoinColumn(name = "user_id"),
+                inverseJoinColumns = @JoinColumn(name = "apt_id"))
+    private Set<Appointment> appointments = new LinkedHashSet<>();
     public Integer getId() {
         return id;
     }
@@ -54,4 +63,11 @@ public class User {
         this.role = role;
     }
 
+    public Set<Appointment> getAppointments() {
+        return appointments;
+    }
+
+    public void setAppointments(Set<Appointment> appointments) {
+        this.appointments = appointments;
+    }
 }

@@ -2,6 +2,8 @@ package edu.fscj.cop3024c.seniorhelper.entities;
 
 import jakarta.persistence.*;
 import java.time.LocalDateTime;
+import java.util.LinkedHashSet;
+import java.util.Set;
 
 @Entity
 @Table(name = "appointments")
@@ -9,7 +11,7 @@ public class Appointment {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY) // Auto-increment ID
-    @Column(name = "id", nullable = false)
+    @Column(name = "apt_id", nullable = false)
     private Integer id;
 
     @Column(name = "title", length = 255)
@@ -27,6 +29,8 @@ public class Appointment {
     @Column(name = "location", length = 255)
     private String location;
 
+    @ManyToMany(mappedBy = "appointments")
+    private Set<User> appointments = new LinkedHashSet<>();
     // JPA requires a no-args constructor
     public Appointment() { }
 
@@ -57,4 +61,13 @@ public class Appointment {
 
     public String getLocation() { return location; }
     public void setLocation(String location) { this.location = location; }
+
+
+    public Set<User> getUsers() {
+        return appointments;
+    }
+
+    public void setUsers(Set<User> users) {
+        this.appointments = users;
+    }
 }
