@@ -1,7 +1,7 @@
 package edu.fscj.cop3024c.seniorhelper.entities;
 
 import jakarta.persistence.*;
-import java.util.List;
+import java.util.*;
 
 @Entity
 @Table(name = "questions")
@@ -16,11 +16,17 @@ public class Question {
     private String text;
 
     // Many questions belong to one quiz.
-    @ManyToOne
+    @ManyToOne // To-Do Add fetch type.
     @JoinColumn(name = "quiz_id")
     private Quiz quiz;
 
     // One question can have many answers.
-    @OneToMany(mappedBy = "question")
-    private List<Answer> answers;
+    @OneToMany(mappedBy = "question",
+            cascade = CascadeType.ALL,
+            orphanRemoval = true)
+    private List<Answer> answers = new ArrayList<>();
+
+    // Constructors
+
+    // Getters & Setters
 }

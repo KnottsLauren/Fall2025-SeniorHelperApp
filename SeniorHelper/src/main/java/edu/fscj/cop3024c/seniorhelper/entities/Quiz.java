@@ -1,7 +1,7 @@
 package edu.fscj.cop3024c.seniorhelper.entities;
 
 import jakarta.persistence.*;
-import java.util.List;
+import java.util.*;
 
 @Entity
 @Table(name = "quizzes")
@@ -21,6 +21,30 @@ public class Quiz {
     private Lesson lesson;
 
     // One quiz has many questions.
-    @OneToMany(mappedBy = "quiz")
-    private List<Question> questions; // TODO: Can be modified
+    @OneToMany(mappedBy = "quiz",
+            cascade = CascadeType.ALL,
+            orphanRemoval = true)
+    private List<Question> questions = new ArrayList<>();
+
+    // Constructors
+    public Quiz() {}
+    public Quiz(Long id, String name, Lesson lesson, List<Question> questions) {
+        this.id = id;
+        this.name = name;
+        this.lesson = lesson;
+        this.questions = questions;
+    }
+
+    // Getters & Setters
+    public Long getId() { return id; }
+    public void setId(Long id) { this.id = id; }
+
+    public String getName() { return name; }
+    public void setName(String name) { this.name = name; }
+
+    public Lesson getLesson() { return lesson; }
+    public void setLesson(Lesson lesson) { this.lesson = lesson; }
+
+    public List<Question> getQuestions() { return questions; }
+    public void setQuestions(List<Question> questions) { this.questions = questions; }
 }
