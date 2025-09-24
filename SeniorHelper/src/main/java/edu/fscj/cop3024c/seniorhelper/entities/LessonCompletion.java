@@ -11,10 +11,10 @@ public class LessonCompletion {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "completion_id", nullable = false)
-    private Long id;
+    private Integer id;
 
     @Column(name = "user_id", nullable = false, length = 100)
-    private String userId;
+    private Integer userId;
 
     @ManyToOne(optional = false, fetch = FetchType.LAZY)
     @JoinColumn(name = "lesson_id", nullable = false)
@@ -24,13 +24,13 @@ public class LessonCompletion {
     private Instant completedAt = Instant.now();
 
     public LessonCompletion() {}
-    public LessonCompletion(String userId, Lesson lesson) {
+    public LessonCompletion(int userId, Lesson lesson) {
         this.userId = userId; this.lesson = lesson;
     }
 
-    public Long getId() { return id; }
-    public String getUserId() { return userId; }
-    public void setUserId(String userId) { this.userId = userId; }
+    public Integer getId() { return id; }
+    public Integer getUserId() { return userId; }
+    public void setUserId(Integer userId) { this.userId = userId; }
     public Lesson getLesson() { return lesson; }
     public void setLesson(Lesson lesson) { this.lesson = lesson; }
     public Instant getCompletedAt() { return completedAt; }

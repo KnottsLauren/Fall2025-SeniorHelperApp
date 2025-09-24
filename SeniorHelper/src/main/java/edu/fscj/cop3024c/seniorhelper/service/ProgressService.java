@@ -45,12 +45,12 @@ public class ProgressService {
     }
 
     // Mark lesson complete (idempotent) and return snapshot.
-    public ProgressDto complete(Long moduleId, Long lessonId, String userId) {
-        var lesson = requireLessonInModule(moduleId, lessonId);
-        completions.findByUserIdAndLesson(userId, lesson)
-                .orElseGet(() -> completions.save(new LessonCompletion(userId, lesson)));
-        return snapshot(moduleId, userId);
-    }
+//    public ProgressDto complete(Long moduleId, Long lessonId, int userId) {
+//        var lesson = requireLessonInModule(moduleId, lessonId);
+//        completions.findByUserIdAndLesson(userId, lesson)
+//                .orElseGet(() -> completions.save(new LessonCompletion(userId, lesson)));
+//        return snapshot(moduleId, userId);
+//    }
 
     // Build progress snapshot for a user+module.
     public ProgressDto snapshot(Long moduleId, String userId) {
