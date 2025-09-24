@@ -1,9 +1,7 @@
 package edu.fscj.cop3024c.seniorhelper.entities;
 
 import jakarta.persistence.*;
-
-import java.util.ArrayList;
-import java.util.List;
+import java.util.*;
 
 @Entity
 @Table(name = "questions")
@@ -27,4 +25,8 @@ public class Question {
             cascade = CascadeType.ALL,
             orphanRemoval = true)
     private List<Answer> answers = new ArrayList<>();
+
+    // Constructors
+
+    // Getters & Setters
 }
