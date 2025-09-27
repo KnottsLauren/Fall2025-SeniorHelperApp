@@ -1,0 +1,109 @@
+package edu.fscj.cop3024c.seniorhelper.service;
+
+import edu.fscj.cop3024c.seniorhelper.entities.Module;
+import edu.fscj.cop3024c.seniorhelper.entities.Lesson;
+import edu.fscj.cop3024c.seniorhelper.entities.Question;
+import edu.fscj.cop3024c.seniorhelper.entities.Quiz;
+import edu.fscj.cop3024c.seniorhelper.error.NotFoundException;
+import edu.fscj.cop3024c.seniorhelper.model.QuestionDto;
+import edu.fscj.cop3024c.seniorhelper.model.AnswerDto;
+import edu.fscj.cop3024c.seniorhelper.repository.LessonRepository;
+import edu.fscj.cop3024c.seniorhelper.repository.ModuleRepository;
+import edu.fscj.cop3024c.seniorhelper.repository.QuizRepository;
+import edu.fscj.cop3024c.seniorhelper.repository.QuestionRepository;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+import java.util.*;
+
+@Service
+public class QuestionService {
+
+    @Autowired private ModuleRepository moduleRepository;
+    @Autowired private LessonRepository lessonRepository;
+    @Autowired private QuizRepository quizRepository;
+    @Autowired private QuestionRepository questionRepository;
+
+    public QuestionService(ModuleRepository moduleRepository, LessonRepository lessonRepository,
+                           QuizRepository quizRepository, QuestionRepository questionRepository) {
+        this.moduleRepository = moduleRepository;
+        this.lessonRepository = lessonRepository;
+        this.quizRepository = quizRepository;
+        this.questionRepository = questionRepository;
+    }
+    // 1. Create a new question.
+    public QuestionDto createQuestion(Long moduleId, Long lessonId,
+                                      Long quizId, QuestionDto questionDto) {
+        verifyModuleLessonQuiz(moduleId, lessonId, quizId);
+        Quiz quiz = quizRepository.findById(quizId)
+                .orElseThrow(() -> new NotFoundException("Quiz not found"));
+
+        Question question = new Question();
+        question.setText(questionDto.getText());
+        question.setQuiz(quiz);
+        question = questionRepository.save(question);
+        return convertToDto(question);
+    }
+    // 2. Retrieve all questions.
+    public List<QuestionDto> findAllQuestions(Long moduleId, Long lessonId, Long quizId) {
+        verifyModuleLessonQuiz(moduleId, lessonId, quizId);
+        List<Question> questions = questionRepository.findByQuizId(quizId);
+        return questions.stream()
+                .map(this::convertToDto)
+                .toList();
+    }
+    // 3. Update a question.
+    public QuestionDto updateQuestion(Long moduleId, Long lessonId, Long quizId,
+                                      Long questionId, QuestionDto questionDto) {
+        Question question = verifyQuestionExists(moduleId, lessonId, quizId, questionId);
+        question.setText(questionDto.getText());
+        question = questionRepository.save(question);
+        return convertToDto(question);
+    }
+    // 4. Delete a question.
+    public void deleteQuestion(Long moduleId, Long lessonId, Long quizId, Long questionId) {
+        Question question = verifyQuestionExists(moduleId, lessonId, quizId, questionId);
+        questionRepository.delete(question);
+    }
+
+    // Helper methods.
+    private void verifyModuleLessonQuiz(Long moduleId, Long lessonId, Long quizId) {
+        Module module = moduleRepository.findById(moduleId)
+                .orElseThrow(() -> new NotFoundException(
+                        "Module not found with ID: " + moduleId));
+        Lesson lesson = lessonRepository.findById(lessonId)
+                .orElseThrow(() -> new NotFoundException(
+                        "Lesson not found with ID: " + lessonId));
+        Quiz quiz = quizRepository.findById(quizId)
+                .orElseThrow(() -> new NotFoundException(
+                        "Quiz not found with ID: " + quizId));
+
+        if(!lesson.getModule().getId().equals(module.getId())) {
+            throw new NotFoundException("Lesson does not belong to the module;");
+        }
+        if(!quiz.getLesson().getId().equals(lesson.getId())) {
+            throw new NotFoundException("Quiz does not belong to the lesson.");
+        }
+    }
+    private Question verifyQuestionExists(Long moduleId, Long lessonId, Long quizId, Long questionId) {
+        verifyModuleLessonQuiz(moduleId, lessonId, quizId);
+        Question question = questionRepository.findById(questionId)
+                .orElseThrow(() -> new NotFoundException("Question not found with ID: " + questionId));
+
+        if(!question.getQuiz().getId().equals(quizId)) {
+            throw new NotFoundException("Question does not belong to the quiz.");
+        }
+        return question;
+    }
+    public QuestionDto convertToDto(Question question) {
+        QuestionDto dto = new QuestionDto();
+        dto.setId(question.getId());
+        dto.setText(question.getText());
+        dto.setAnswers(
+                question.getAnswers()
+                        .stream()
+                        .map(AnswerDto::fromEntity)
+                        .toList()
+        );
+        return dto;
+    }
+}

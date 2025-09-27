@@ -38,7 +38,7 @@ public class QuizController {
     // 3. Retrieve all quizzes.
     @GetMapping
     public ResponseEntity<List<QuizDto>> getAll(@PathVariable Long moduleId,
-                                         @PathVariable Long lessonId) {
+                                                @PathVariable Long lessonId) {
         List<QuizDto> quizzes = quizService.findAllQuizzes(moduleId, lessonId);
         return ResponseEntity.ok(quizzes);
     }
