@@ -29,12 +29,16 @@ public class Question {
 
     // Constructors
     public Question() {}
-    public Question(Long id, String text, Quiz quiz, List<Answer> answers) {
-        this.id = id;
+    public Question(String text, Quiz quiz) {
         this.text = text;
         this.quiz = quiz;
-        this.answers = answers;
     }
+//    public Question(Long id, String text, Quiz quiz, List<Answer> answers) {
+//        this.id = id;
+//        this.text = text;
+//        this.quiz = quiz;
+//        this.answers = answers;
+//    }
 
     // Getters & Setters
     public Long getId() { return id; }

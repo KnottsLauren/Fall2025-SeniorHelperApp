@@ -13,7 +13,7 @@ import java.util.*;
 public class QuestionController {
 
     @Autowired
-    private QuestionService questionService;
+    private final QuestionService questionService;
     public QuestionController(QuestionService questionService) { this.questionService = questionService; }
 
     // Question Endpoints

@@ -43,7 +43,7 @@ public class QuizService {
     // 2. Retrieve one quiz.
     public QuizDto findQuiz(Long moduleId, Long lessonId, Long quizId) {
         verifyModuleAndLesson(moduleId, lessonId);
-        Quiz quiz = quizRepository.findByQuizAndLessonId(quizId, lessonId)
+        Quiz quiz = quizRepository.findByIdAndLessonId(quizId, lessonId)
                 .orElseThrow(() -> new NotFoundException(
                         "Quiz not found with ID: " + quizId));
         return convertToDto(quiz);
@@ -59,7 +59,7 @@ public class QuizService {
     // 4. Update quiz.
     public QuizDto updateQuiz(Long moduleId, Long lessonId, Long quizId, QuizDto quizDto) {
         verifyModuleAndLesson(moduleId, lessonId);
-        Quiz quiz = quizRepository.findByQuizAndLessonId(quizId, lessonId)
+        Quiz quiz = quizRepository.findByIdAndLessonId(quizId, lessonId)
                 .orElseThrow(() -> new NotFoundException(
                         "Quiz not found with ID: " + quizId));
         quiz.setName(quizDto.getName());
@@ -69,7 +69,7 @@ public class QuizService {
     // 5. Delete quiz.
     public void deleteQuiz(Long moduleId, Long lessonId, Long quizId) {
         verifyModuleAndLesson(moduleId, lessonId);
-        Quiz quiz = quizRepository.findByQuizAndLessonId(quizId, lessonId)
+        Quiz quiz = quizRepository.findByIdAndLessonId(quizId, lessonId)
                 .orElseThrow(() -> new NotFoundException(
                         "Quiz not found with ID: " + quizId));
         quizRepository.delete(quiz);

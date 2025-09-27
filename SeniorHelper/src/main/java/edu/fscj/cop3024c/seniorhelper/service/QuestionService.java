@@ -98,12 +98,12 @@ public class QuestionService {
         QuestionDto dto = new QuestionDto();
         dto.setId(question.getId());
         dto.setText(question.getText());
-        dto.setAnswers(
-                question.getAnswers()
-                        .stream()
-                        .map(AnswerDto::fromEntity)
-                        .toList()
-        );
+//        dto.setAnswers(
+//                question.getAnswers()
+//                        .stream()
+//                        .map(AnswerDto::fromEntity)
+//                        .toList()
+//        );
         return dto;
     }
 }

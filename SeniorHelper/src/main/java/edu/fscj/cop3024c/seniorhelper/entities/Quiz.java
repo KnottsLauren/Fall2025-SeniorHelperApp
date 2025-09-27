@@ -28,12 +28,16 @@ public class Quiz {
 
     // Constructors
     public Quiz() {}
-    public Quiz(Long id, String name, Lesson lesson, List<Question> questions) {
-        this.id = id;
+    public Quiz(String name, Lesson lesson) {
         this.name = name;
         this.lesson = lesson;
-        this.questions = questions;
     }
+//    public Quiz(Long id, String name, Lesson lesson, List<Question> questions) {
+//        this.id = id;
+//        this.name = name;
+//        this.lesson = lesson;
+//        this.questions = questions;
+//    }
 
     // Getters & Setters
     public Long getId() { return id; }

@@ -23,8 +23,7 @@ public class Answer {
 
     // Constructors
     public Answer() {}
-    public Answer(Long id, String text, boolean isCorrect, Question question) {
-        this.id = id;
+    public Answer(String text, boolean isCorrect, Question question) {
         this.text = text;
         this.isCorrect = isCorrect;
         this.question = question;
