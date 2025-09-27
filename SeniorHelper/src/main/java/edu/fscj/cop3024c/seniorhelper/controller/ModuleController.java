@@ -14,10 +14,7 @@ import java.util.List;
 public class ModuleController {
 
     @Autowired
-    private final ModuleService moduleService;
-    public ModuleController(ModuleService moduleService) {
-        this.moduleService = moduleService;
-    }
+    private ModuleService moduleService;
 
     // Module Endpoints
     // 1. Retrieve all existing modules
@@ -39,14 +36,14 @@ public class ModuleController {
         return ResponseEntity.status(201).body(newModule);
     }
 
-    // 4. Update existing module by its ID
+    // 4. Update module by its ID
     @PutMapping("/{id}")
     public ResponseEntity<ModuleDto> updateModule(@PathVariable Long id, @RequestBody ModuleDto moduleDto) {
         ModuleDto updatedModule = moduleService.update(id, moduleDto);
         return ResponseEntity.ok(updatedModule);
     }
 
-    // 5. Delete existing module by its ID
+    // 5. Delete module by its ID
     @DeleteMapping("/{id}")
     public ResponseEntity<Module> deleteModule(@PathVariable Long id) {
         moduleService.delete(id);
