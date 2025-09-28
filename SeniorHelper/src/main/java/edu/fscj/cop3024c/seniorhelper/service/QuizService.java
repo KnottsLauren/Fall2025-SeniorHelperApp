@@ -94,7 +94,7 @@ public class QuizService {
             throw new NotFoundException("Lesson does not belong to the module.");
         }
     }
-    private QuizDto convertToDto(Quiz quiz) {
+    public QuizDto convertToDto(Quiz quiz) {
         QuizDto dto = new QuizDto();
         dto.setId(quiz.getId());
         dto.setName(quiz.getName());

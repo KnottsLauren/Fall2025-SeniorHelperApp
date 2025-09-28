@@ -52,4 +52,12 @@ public class Module {
             lessons.forEach(l -> l.setModule(this)); // keep back-ref consistent
         }
     }
+    public void addLesson(Lesson lesson) {
+        lessons.add(lesson);
+        lesson.setModule(this);
+    }
+    public void removeLesson(Lesson lesson) {
+        lessons.remove(lesson);
+        lesson.setModule(null);
+    }
 }
