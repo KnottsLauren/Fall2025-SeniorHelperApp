@@ -79,6 +79,8 @@ public class QuizService {
         Quiz quiz = quizRepository.findByIdAndLessonId(quizId, lessonId)
                 .orElseThrow(() -> new NotFoundException(
                         "Quiz not found with ID: " + quizId));
+        Lesson lesson = quiz.getLesson();
+        lesson.getQuizzes().remove(quiz);
         quizRepository.delete(quiz);
     }
     // Private helper methods.

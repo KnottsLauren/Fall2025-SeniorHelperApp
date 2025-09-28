@@ -16,7 +16,7 @@ public class Quiz {
     private String name;
 
     // One quiz belongs to one lesson, one lesson has one quiz.
-    @ManyToOne
+    @ManyToOne(fetch = FetchType.EAGER, cascade = CascadeType.MERGE)
     @JoinColumn(name = "lesson_id")
     private Lesson lesson;
 

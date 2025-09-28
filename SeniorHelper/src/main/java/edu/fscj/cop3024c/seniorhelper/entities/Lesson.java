@@ -3,7 +3,6 @@ package edu.fscj.cop3024c.seniorhelper.entities;
 import jakarta.persistence.*;
 import java.util.ArrayList;
 import java.util.List;
-import jakarta.persistence.*;
 
 @Entity
 @Table(name = "lessons")
@@ -26,8 +25,7 @@ public class Lesson {
     @JoinColumn(name = "module_id", nullable = false)
     private Module module;
 
-    @OneToMany(mappedBy = "lesson", cascade = CascadeType.ALL,
-                orphanRemoval = true, fetch = FetchType.EAGER)
+    @OneToMany(mappedBy = "lesson", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<Quiz> quizzes = new ArrayList<>();
 
     @OneToMany(mappedBy = "lesson", cascade = CascadeType.ALL, orphanRemoval = true)
