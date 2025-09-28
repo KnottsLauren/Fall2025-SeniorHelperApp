@@ -7,11 +7,13 @@ import edu.fscj.cop3024c.seniorhelper.error.NotFoundException;
 import edu.fscj.cop3024c.seniorhelper.model.QuizDto;
 import edu.fscj.cop3024c.seniorhelper.repository.LessonRepository;
 import edu.fscj.cop3024c.seniorhelper.repository.ModuleRepository;
-import edu.fscj.cop3024c.seniorhelper.service.QuestionService;
+//import edu.fscj.cop3024c.seniorhelper.service.QuestionService;
 import edu.fscj.cop3024c.seniorhelper.repository.QuizRepository;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import java.util.*;
+import java.util.stream.Collectors;
 
 @Service
 public class QuizService {
@@ -29,6 +31,7 @@ public class QuizService {
         this.questionService = questionService;
     }
     // 1. Create a new quiz.
+    @Transactional
     public QuizDto createQuiz(Long moduleId, Long lessonId, QuizDto quizDto) {
         verifyModuleAndLesson(moduleId, lessonId);
         Lesson lesson = lessonRepository.findById(lessonId)
@@ -41,6 +44,7 @@ public class QuizService {
         return convertToDto(quiz);
     }
     // 2. Retrieve one quiz.
+    @Transactional(readOnly = true)
     public QuizDto findQuiz(Long moduleId, Long lessonId, Long quizId) {
         verifyModuleAndLesson(moduleId, lessonId);
         Quiz quiz = quizRepository.findByIdAndLessonId(quizId, lessonId)
@@ -49,14 +53,16 @@ public class QuizService {
         return convertToDto(quiz);
     }
     // 3. Retrieve all quizzes.
+    @Transactional(readOnly = true)
     public List<QuizDto> findAllQuizzes(Long moduleId, Long lessonId) {
         verifyModuleAndLesson(moduleId, lessonId);
         return quizRepository.findByLessonId(lessonId)
                 .stream()
                 .map(this::convertToDto)
-                .toList();
+                .collect(Collectors.toList());
     }
     // 4. Update quiz.
+    @Transactional
     public QuizDto updateQuiz(Long moduleId, Long lessonId, Long quizId, QuizDto quizDto) {
         verifyModuleAndLesson(moduleId, lessonId);
         Quiz quiz = quizRepository.findByIdAndLessonId(quizId, lessonId)
@@ -67,6 +73,7 @@ public class QuizService {
         return convertToDto(quiz);
     }
     // 5. Delete quiz.
+    @Transactional
     public void deleteQuiz(Long moduleId, Long lessonId, Long quizId) {
         verifyModuleAndLesson(moduleId, lessonId);
         Quiz quiz = quizRepository.findByIdAndLessonId(quizId, lessonId)
@@ -95,7 +102,7 @@ public class QuizService {
                 quiz.getQuestions()
                         .stream()
                         .map(questionService::convertToDto)
-                        .toList()
+                        .collect(Collectors.toList())
         );
         return dto;
     }

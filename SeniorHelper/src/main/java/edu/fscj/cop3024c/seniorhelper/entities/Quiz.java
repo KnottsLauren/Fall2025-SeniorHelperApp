@@ -21,9 +21,8 @@ public class Quiz {
     private Lesson lesson;
 
     // One quiz has many questions.
-    @OneToMany(mappedBy = "quiz",
-            cascade = CascadeType.ALL,
-            orphanRemoval = true)
+    @OneToMany(mappedBy = "quiz", cascade = CascadeType.ALL,
+            orphanRemoval = true, fetch = FetchType.EAGER)
     private List<Question> questions = new ArrayList<>();
 
     // Constructors

@@ -6,14 +6,15 @@ import edu.fscj.cop3024c.seniorhelper.entities.Question;
 import edu.fscj.cop3024c.seniorhelper.entities.Quiz;
 import edu.fscj.cop3024c.seniorhelper.error.NotFoundException;
 import edu.fscj.cop3024c.seniorhelper.model.QuestionDto;
-import edu.fscj.cop3024c.seniorhelper.model.AnswerDto;
 import edu.fscj.cop3024c.seniorhelper.repository.LessonRepository;
 import edu.fscj.cop3024c.seniorhelper.repository.ModuleRepository;
 import edu.fscj.cop3024c.seniorhelper.repository.QuizRepository;
 import edu.fscj.cop3024c.seniorhelper.repository.QuestionRepository;
+//import edu.fscj.cop3024c.seniorhelper.service.AnswerService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import java.util.*;
+import java.util.stream.Collectors;
 
 @Service
 public class QuestionService {
@@ -22,13 +23,16 @@ public class QuestionService {
     @Autowired private LessonRepository lessonRepository;
     @Autowired private QuizRepository quizRepository;
     @Autowired private QuestionRepository questionRepository;
+    @Autowired private AnswerService answerService;
 
     public QuestionService(ModuleRepository moduleRepository, LessonRepository lessonRepository,
-                           QuizRepository quizRepository, QuestionRepository questionRepository) {
+                           QuizRepository quizRepository, QuestionRepository questionRepository,
+                           AnswerService answerService) {
         this.moduleRepository = moduleRepository;
         this.lessonRepository = lessonRepository;
         this.quizRepository = quizRepository;
         this.questionRepository = questionRepository;
+        this.answerService = answerService;
     }
     // 1. Create a new question.
     public QuestionDto createQuestion(Long moduleId, Long lessonId,
@@ -49,7 +53,7 @@ public class QuestionService {
         List<Question> questions = questionRepository.findByQuizId(quizId);
         return questions.stream()
                 .map(this::convertToDto)
-                .toList();
+                .collect(Collectors.toList());
     }
     // 3. Update a question.
     public QuestionDto updateQuestion(Long moduleId, Long lessonId, Long quizId,
@@ -64,7 +68,6 @@ public class QuestionService {
         Question question = verifyQuestionExists(moduleId, lessonId, quizId, questionId);
         questionRepository.delete(question);
     }
-
     // Helper methods.
     private void verifyModuleLessonQuiz(Long moduleId, Long lessonId, Long quizId) {
         Module module = moduleRepository.findById(moduleId)
@@ -98,12 +101,12 @@ public class QuestionService {
         QuestionDto dto = new QuestionDto();
         dto.setId(question.getId());
         dto.setText(question.getText());
-//        dto.setAnswers(
-//                question.getAnswers()
-//                        .stream()
-//                        .map(AnswerDto::fromEntity)
-//                        .toList()
-//        );
+        dto.setAnswers(
+                question.getAnswers()
+                        .stream()
+                        .map(answerService::convertToDto)
+                        .collect(Collectors.toList())
+        );
         return dto;
     }
 }
