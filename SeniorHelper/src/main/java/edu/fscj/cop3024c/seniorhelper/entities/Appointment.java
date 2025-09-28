@@ -50,7 +50,7 @@ public class Appointment {
 
     public Appointment(String title, String notes, LocalDateTime start, LocalDateTime end, String location, User senior) {
         this(title, notes, start, end, location);
-        this.senior = senior; // ADDED
+        this.senior = senior; 
     }
 
     // Getters and setters
@@ -75,7 +75,6 @@ public class Appointment {
     // public Set<User> getUsers() { return appointments; }
     // public void setUsers(Set<User> users) { this.appointments = users; }
 
-    // ADDED: owner accessors
     public User getSenior() { return senior; }
     public void setSenior(User senior) { this.senior = senior; }
 }
