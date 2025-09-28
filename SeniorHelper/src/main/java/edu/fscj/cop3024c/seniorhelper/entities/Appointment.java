@@ -2,15 +2,17 @@ package edu.fscj.cop3024c.seniorhelper.entities;
 
 import jakarta.persistence.*;
 import java.time.LocalDateTime;
-import java.util.LinkedHashSet;
-import java.util.Set;
+// import java.util.LinkedHashSet;
+// import java.util.Set;
+
+import edu.fscj.cop3024c.seniorhelper.entities.User;
 
 @Entity
 @Table(name = "appointments")
 public class Appointment {
 
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY) // Auto-increment ID
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "apt_id", nullable = false)
     private Integer id;
 
@@ -29,18 +31,26 @@ public class Appointment {
     @Column(name = "location", length = 255)
     private String location;
 
-    @ManyToMany(mappedBy = "appointments")
-    private Set<User> appointments = new LinkedHashSet<>();
-    // JPA requires a no-args constructor
+    // @ManyToMany(mappedBy = "appointments")
+    // private Set<User> appointments = new LinkedHashSet<>();
+
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = "senior_id", nullable = false)
+    private User senior;
+
     public Appointment() { }
 
-    // Constructor without ID (JPA will generate it)
     public Appointment(String title, String notes, LocalDateTime start, LocalDateTime end, String location) {
         this.title = title;
         this.notes = notes;
         this.start = start;
         this.end = end;
         this.location = location;
+    }
+
+    public Appointment(String title, String notes, LocalDateTime start, LocalDateTime end, String location, User senior) {
+        this(title, notes, start, end, location);
+        this.senior = senior; // ADDED
     }
 
     // Getters and setters
@@ -62,12 +72,10 @@ public class Appointment {
     public String getLocation() { return location; }
     public void setLocation(String location) { this.location = location; }
 
+    // public Set<User> getUsers() { return appointments; }
+    // public void setUsers(Set<User> users) { this.appointments = users; }
 
-    public Set<User> getUsers() {
-        return appointments;
-    }
-
-    public void setUsers(Set<User> users) {
-        this.appointments = users;
-    }
+    // ADDED: owner accessors
+    public User getSenior() { return senior; }
+    public void setSenior(User senior) { this.senior = senior; }
 }
