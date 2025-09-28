@@ -50,7 +50,7 @@ public class Appointment {
 
     public Appointment(String title, String notes, LocalDateTime start, LocalDateTime end, String location, User senior) {
         this(title, notes, start, end, location);
-        this.senior = senior; 
+        this.senior = senior;
     }
 
     // Getters and setters
