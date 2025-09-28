@@ -21,19 +21,22 @@ public class Quiz {
     private Lesson lesson;
 
     // One quiz has many questions.
-    @OneToMany(mappedBy = "quiz",
-            cascade = CascadeType.ALL,
-            orphanRemoval = true)
+    @OneToMany(mappedBy = "quiz", cascade = CascadeType.ALL,
+            orphanRemoval = true, fetch = FetchType.EAGER)
     private List<Question> questions = new ArrayList<>();
 
     // Constructors
     public Quiz() {}
-    public Quiz(Long id, String name, Lesson lesson, List<Question> questions) {
-        this.id = id;
+    public Quiz(String name, Lesson lesson) {
         this.name = name;
         this.lesson = lesson;
-        this.questions = questions;
     }
+//    public Quiz(Long id, String name, Lesson lesson, List<Question> questions) {
+//        this.id = id;
+//        this.name = name;
+//        this.lesson = lesson;
+//        this.questions = questions;
+//    }
 
     // Getters & Setters
     public Long getId() { return id; }
