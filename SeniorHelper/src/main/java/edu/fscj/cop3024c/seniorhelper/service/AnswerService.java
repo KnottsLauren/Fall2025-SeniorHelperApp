@@ -8,6 +8,7 @@ import edu.fscj.cop3024c.seniorhelper.entities.Question;
 import edu.fscj.cop3024c.seniorhelper.error.NotFoundException;
 import edu.fscj.cop3024c.seniorhelper.model.AnswerDto;
 import edu.fscj.cop3024c.seniorhelper.repository.*;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import java.util.stream.Collectors;
@@ -30,8 +31,8 @@ public class AnswerService {
         this.quizRepository = quizRepository;
         this.questionRepository = questionRepository;
     }
-
     // 1. Create a new answer.
+    @Transactional
     public AnswerDto createAnswer(Long moduleId, Long lessonId, Long quizId, Long questionId, AnswerDto dto) {
         verify(moduleId, lessonId, quizId, questionId);
         Question question = questionRepository.findById(questionId)
@@ -45,6 +46,7 @@ public class AnswerService {
         return convertToDto(saved);
     }
     // 2. Get all answers.
+    @Transactional(readOnly = true)
     public List<AnswerDto> getAllAnswers(Long moduleId, Long lessonId, Long quizId, Long questionId) {
         verify(moduleId, lessonId, quizId, questionId);
         return answerRepository.findAllByQuestionId(questionId)
@@ -53,6 +55,7 @@ public class AnswerService {
                 .collect(Collectors.toList()); // Works in Java 8+ vs .toList();
     }
     // 3. Get one answer.
+    @Transactional(readOnly = true)
     public AnswerDto getAnswer(Long moduleId, Long lessonId, Long quizId, Long questionId, Long answerId) {
         verify(moduleId, lessonId, quizId, questionId);
         Answer answer = answerRepository.findById(answerId)
@@ -64,6 +67,7 @@ public class AnswerService {
         return convertToDto(answer);
     }
     // 4. Update an answer.
+    @Transactional
     public AnswerDto updateAnswer(Long moduleId, Long lessonId, Long quizId, Long questionId, Long answerId, AnswerDto dto) {
         verify(moduleId, lessonId, quizId, questionId);
         Answer answer = answerRepository.findById(answerId)
@@ -78,6 +82,7 @@ public class AnswerService {
         return convertToDto(saved);
     }
     // 5. Delete an answer.
+    @Transactional
     public void deleteAnswer(Long moduleId, Long lessonId, Long quizId, Long questionId, Long answerId) {
         verify(moduleId, lessonId, quizId, questionId);
         Answer answer = answerRepository.findById(answerId)
@@ -87,7 +92,6 @@ public class AnswerService {
         }
         answerRepository.delete(answer);
     }
-
     // Helper methods.
     private void verify(Long moduleId, Long lessonId, Long quizId, Long questionId) {
         Module module = moduleRepository.findById(moduleId)
@@ -99,13 +103,13 @@ public class AnswerService {
         Question question = questionRepository.findById(questionId)
                 .orElseThrow(() -> new NotFoundException("Question not found with ID: " + questionId));
 
-        if (!lesson.getModule().getId().equals(moduleId)) {
+        if (!lesson.getModule().getId().equals(module.getId())) {
             throw new NotFoundException("Lesson does not belong to module");
         }
-        if (!quiz.getLesson().getId().equals(lessonId)) {
+        if (!quiz.getLesson().getId().equals(lesson.getId())) {
             throw new NotFoundException("Quiz does not belong to lesson");
         }
-        if (!question.getQuiz().getId().equals(quizId)) {
+        if (!question.getQuiz().getId().equals(quiz.getId())) {
             throw new NotFoundException("Question does not belong to quiz");
         }
     }

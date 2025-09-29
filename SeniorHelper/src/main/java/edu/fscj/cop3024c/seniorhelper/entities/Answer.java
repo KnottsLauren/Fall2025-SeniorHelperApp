@@ -14,10 +14,10 @@ public class Answer {
     @Column(name = "text", nullable = false)
     private String text;
 
-    @Column(name = "isCorrect")
-    private boolean isCorrect;
+    @Column(name = "correct")
+    private boolean correct;
 
-    @ManyToOne
+    @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "question_id")
     private Question question;
 
@@ -25,7 +25,7 @@ public class Answer {
     public Answer() {}
     public Answer(String text, boolean isCorrect, Question question) {
         this.text = text;
-        this.isCorrect = isCorrect;
+        this.correct = correct;
         this.question = question;
     }
 
@@ -36,8 +36,8 @@ public class Answer {
     public String getText() { return text; }
     public void setText(String text) { this.text = text; }
 
-    public boolean isCorrect() { return isCorrect; }
-    public void setCorrect(boolean correct) { isCorrect = correct; }
+    public boolean isCorrect() { return correct; }
+    public void setCorrect(boolean correct) { this.correct = correct; }
 
     public Question getQuestion() { return question; }
     public void setQuestion(Question question) { this.question = question; }

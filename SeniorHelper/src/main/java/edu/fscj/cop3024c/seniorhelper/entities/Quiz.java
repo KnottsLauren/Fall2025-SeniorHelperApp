@@ -16,13 +16,14 @@ public class Quiz {
     private String name;
 
     // One quiz belongs to one lesson, one lesson has one quiz.
-    @OneToOne
+    @ManyToOne(fetch = FetchType.EAGER, cascade = CascadeType.MERGE)
     @JoinColumn(name = "lesson_id")
     private Lesson lesson;
 
     // One quiz has many questions.
     @OneToMany(mappedBy = "quiz", cascade = CascadeType.ALL,
-            orphanRemoval = true, fetch = FetchType.EAGER)
+            orphanRemoval = true)
+            //, fetch = FetchType.EAGER)
     private List<Question> questions = new ArrayList<>();
 
     // Constructors
@@ -31,13 +32,6 @@ public class Quiz {
         this.name = name;
         this.lesson = lesson;
     }
-//    public Quiz(Long id, String name, Lesson lesson, List<Question> questions) {
-//        this.id = id;
-//        this.name = name;
-//        this.lesson = lesson;
-//        this.questions = questions;
-//    }
-
     // Getters & Setters
     public Long getId() { return id; }
     public void setId(Long id) { this.id = id; }

@@ -11,6 +11,7 @@ import edu.fscj.cop3024c.seniorhelper.repository.ModuleRepository;
 import edu.fscj.cop3024c.seniorhelper.repository.QuizRepository;
 import edu.fscj.cop3024c.seniorhelper.repository.QuestionRepository;
 //import edu.fscj.cop3024c.seniorhelper.service.AnswerService;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import java.util.*;
@@ -35,6 +36,7 @@ public class QuestionService {
         this.answerService = answerService;
     }
     // 1. Create a new question.
+    @Transactional
     public QuestionDto createQuestion(Long moduleId, Long lessonId,
                                       Long quizId, QuestionDto questionDto) {
         verifyModuleLessonQuiz(moduleId, lessonId, quizId);
@@ -48,6 +50,7 @@ public class QuestionService {
         return convertToDto(question);
     }
     // 2. Retrieve all questions.
+    @Transactional(readOnly = true)
     public List<QuestionDto> findAllQuestions(Long moduleId, Long lessonId, Long quizId) {
         verifyModuleLessonQuiz(moduleId, lessonId, quizId);
         List<Question> questions = questionRepository.findByQuizId(quizId);
@@ -56,6 +59,7 @@ public class QuestionService {
                 .collect(Collectors.toList());
     }
     // 3. Update a question.
+    @Transactional
     public QuestionDto updateQuestion(Long moduleId, Long lessonId, Long quizId,
                                       Long questionId, QuestionDto questionDto) {
         Question question = verifyQuestionExists(moduleId, lessonId, quizId, questionId);
@@ -64,9 +68,17 @@ public class QuestionService {
         return convertToDto(question);
     }
     // 4. Delete a question.
+    @Transactional
     public void deleteQuestion(Long moduleId, Long lessonId, Long quizId, Long questionId) {
-        Question question = verifyQuestionExists(moduleId, lessonId, quizId, questionId);
+        verifyModuleLessonQuiz(moduleId, lessonId, quizId);
+        Question question = questionRepository.findByIdAndQuizId(questionId, quizId)
+                .orElseThrow(() -> new NotFoundException(
+                        "Question not found with ID: " + questionId));
+        Quiz quiz = question.getQuiz();
+        quiz.getQuestions().remove(question);
         questionRepository.delete(question);
+//        Question question = verifyQuestionExists(moduleId, lessonId, quizId, questionId);
+//        questionRepository.delete(question);
     }
     // Helper methods.
     private void verifyModuleLessonQuiz(Long moduleId, Long lessonId, Long quizId) {
