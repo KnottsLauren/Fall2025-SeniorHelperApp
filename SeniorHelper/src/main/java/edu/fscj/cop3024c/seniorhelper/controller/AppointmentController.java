@@ -13,32 +13,41 @@ import java.util.List;
 @RestController
 @RequestMapping("/api/appointments")
 public class AppointmentController {
+
     private final AppointmentService service;
     private static final ZoneId Z = ZoneId.of("America/New_York");
 
-    //  Connects the controller to the AppointmentService
-    public AppointmentController(AppointmentService service) { this.service = service; }
+    public AppointmentController(AppointmentService service) {
+        this.service = service;
+    }
 
-    // gets appointments between 2 dates
+    /** List appointments in a given date range (inclusive) */
     @GetMapping
     public List<Appointment> listRange(
             @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate start,
             @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate end) {
+
         return service.listBetween(start, end);
     }
 
-    // get all appointments for the week of the given date. Uses current date if nothing is given
-    // Get all appointments for the week of the given date (current date if none provided)
+    /** List appointments for the week (Mon-Sun) of the given date (or current week if none provided) */
     @GetMapping("/week")
-    public List<Appointment> listWeek(@RequestParam(required = false)
-                                      @DateTimeFormat(iso = DateTimeFormat.ISO.DATE)
-                                      LocalDate anchor) {
-        return service.listWeek(anchor); // now uses service.listWeek()
+    public List<Appointment> listWeek(
+            @RequestParam(required = false)
+            @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate anchor) {
+
+        return service.listWeek(anchor);
     }
-    // Create a new appointment
+
+    /** Create a new appointment */
     @PostMapping
     public Appointment create(@Valid @RequestBody Appointment a) {
-        return service.createAppointment(a); // call DB-backed method
+        return service.createAppointment(a);
     }
-}
 
+    // You can later add:
+    // @GetMapping("/{id}")
+    // @PutMapping("/{id}")
+    // @DeleteMapping("/{id}")
+    // @GetMapping("/senior/{seniorId}")
+}
