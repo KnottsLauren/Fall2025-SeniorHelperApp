@@ -70,8 +70,15 @@ public class QuestionService {
     // 4. Delete a question.
     @Transactional
     public void deleteQuestion(Long moduleId, Long lessonId, Long quizId, Long questionId) {
-        Question question = verifyQuestionExists(moduleId, lessonId, quizId, questionId);
+        verifyModuleLessonQuiz(moduleId, lessonId, quizId);
+        Question question = questionRepository.findByIdAndQuizId(questionId, quizId)
+                .orElseThrow(() -> new NotFoundException(
+                        "Question not found with ID: " + questionId));
+        Quiz quiz = question.getQuiz();
+        quiz.getQuestions().remove(question);
         questionRepository.delete(question);
+//        Question question = verifyQuestionExists(moduleId, lessonId, quizId, questionId);
+//        questionRepository.delete(question);
     }
     // Helper methods.
     private void verifyModuleLessonQuiz(Long moduleId, Long lessonId, Long quizId) {
