@@ -42,6 +42,8 @@ curl -i -X POST http://localhost:8080/api/modules/1/lessons/1/quizzes/999/questi
 RESULT:  HTTP/1.1 404
     Content-Type: application/json
     Transfer-Encoding: chunked
+
+{"path":"/api/modules/1/lessons/1/quizzes/999/questions","message":"Quiz not found with ID: 999","status":404,"timestamp":"2025-09-29T01:04:55.550097800Z"}
 ***
 2. Retrieve non-existent list of questions                  -> EXPECT 404
 curl -i -X GET http://localhost:8080/api/modules/1/lessons/1/quizzes/999/questions
@@ -49,6 +51,8 @@ curl -i -X GET http://localhost:8080/api/modules/1/lessons/1/quizzes/999/questio
 RESULT: HTTP/1.1 404
     Content-Type: application/json
     Transfer-Encoding: chunked
+
+{"path":"/api/modules/1/lessons/1/quizzes/999/questions","message":"Quiz not found with ID: 999","status":404,"timestamp":"2025-09-29T01:04:43.157129700Z"}
 ***
 3. Update a question that does not exist.                   -> EXPECT 404
 curl -i -X PUT http://localhost:8080/api/modules/1/lessons/1/quizzes/1/questions/999 -H "Content-Type: application/json" -d "{\"text\": \"Update Question Test!\"}"
@@ -56,6 +60,8 @@ curl -i -X PUT http://localhost:8080/api/modules/1/lessons/1/quizzes/1/questions
 RESULT: HTTP/1.1 404
     Content-Type: application/json
     Transfer-Encoding: chunked
+
+{"path":"/api/modules/1/lessons/1/quizzes/1/questions/999","message":"Question not found with ID: 999","status":404,"timestamp":"2025-09-29T01:04:15.369033600Z"}
 ***
 4. Delete a question that is not part of a valid quiz.      -> EXPECT 404
 curl -i -X DELETE http://localhost:8080/api/modules/1/lessons/1/quizzes/999/questions/1
@@ -63,3 +69,5 @@ curl -i -X DELETE http://localhost:8080/api/modules/1/lessons/1/quizzes/999/ques
 RESULT: HTTP/1.1 404
     Content-Type: application/json
     Transfer-Encoding: chunked
+
+{"path":"/api/modules/1/lessons/1/quizzes/999/questions/1","message":"Quiz not found with ID: 999","status":404,"timestamp":"2025-09-29T01:03:17.535714400Z"}
