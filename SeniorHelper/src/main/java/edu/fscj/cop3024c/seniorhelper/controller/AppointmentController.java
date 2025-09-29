@@ -26,7 +26,6 @@ public class AppointmentController {
     public List<Appointment> listRange(
             @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate start,
             @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate end) {
-
         return service.listBetween(start, end);
     }
 
@@ -35,19 +34,38 @@ public class AppointmentController {
     public List<Appointment> listWeek(
             @RequestParam(required = false)
             @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate anchor) {
-
         return service.listWeek(anchor);
     }
 
-    /** Create a new appointment */
+    /** Create a new appointment (requires seniorId to set the owner) */
     @PostMapping
-    public Appointment create(@Valid @RequestBody Appointment a) {
-        return service.createAppointment(a);
+    public Appointment create(@Valid @RequestBody Appointment a,
+                              @RequestParam Integer seniorId) {
+        return service.createAppointment(a, seniorId);
     }
 
-    // You can later add:
-    // @GetMapping("/{id}")
-    // @PutMapping("/{id}")
-    // @DeleteMapping("/{id}")
-    // @GetMapping("/senior/{seniorId}")
+    /** Get one appointment by ID */
+    @GetMapping("/{id}")
+    public Appointment getOne(@PathVariable Integer id) {
+        return service.findById(id);
+    }
+
+    /** Update an appointment (owner stays the same) */
+    @PutMapping("/{id}")
+    public Appointment update(@PathVariable Integer id,
+                              @Valid @RequestBody Appointment a) {
+        return service.updateAppointment(id, a);
+    }
+
+    /** Delete an appointment */
+    @DeleteMapping("/{id}")
+    public void delete(@PathVariable Integer id) {
+        service.deleteAppointment(id);
+    }
+
+    /** List all appointments for a given senior */
+    @GetMapping("/by-senior/{seniorId}")
+    public List<Appointment> bySenior(@PathVariable Integer seniorId) {
+        return service.findBySenior(seniorId);
+    }
 }
