@@ -3,11 +3,13 @@ package edu.fscj.cop3024c.seniorhelper.service;
 import edu.fscj.cop3024c.seniorhelper.entities.Appointment;
 import edu.fscj.cop3024c.seniorhelper.repository.AppointmentRepository;
 import org.springframework.stereotype.Service;
-
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.ZoneId;
 import java.util.List;
+import edu.fscj.cop3024c.seniorhelper.entities.User;
+import edu.fscj.cop3024c.seniorhelper.repository.UserRepository;
+import jakarta.persistence.EntityNotFoundException;
 
 @Service
 public class AppointmentService {
@@ -15,13 +17,55 @@ public class AppointmentService {
     private final AppointmentRepository appointmentRepository;
     private static final ZoneId Z = ZoneId.of("America/New_York");
 
-    public AppointmentService(AppointmentRepository appointmentRepository) {
+
+    private final UserRepository userRepository;
+
+    public AppointmentService(AppointmentRepository appointmentRepository,
+                              UserRepository userRepository) {
+
         this.appointmentRepository = appointmentRepository;
+
+        this.userRepository = userRepository;
     }
 
     /** Create a new appointment in the DB */
     public Appointment createAppointment(Appointment appointment) {
         return appointmentRepository.save(appointment);
+    }
+
+    /**Create with explicit owner*/
+    public Appointment createAppointment(Appointment appointment, Integer seniorId) {
+        User senior = userRepository.findById(seniorId)
+                .orElseThrow(() -> new EntityNotFoundException("Senior not found"));
+        appointment.setSenior(senior);
+        return appointmentRepository.save(appointment);
+    }
+
+    /** Read one*/
+    public Appointment findById(Integer id) {
+        return appointmentRepository.findById(id)
+                .orElseThrow(() -> new EntityNotFoundException("Appointment not found"));
+    }
+
+    /** Update */
+    public Appointment updateAppointment(Integer id, Appointment updated) {
+        Appointment appt = appointmentRepository.findById(id)
+                .orElseThrow(() -> new EntityNotFoundException("Appointment not found"));
+
+        appt.setTitle(updated.getTitle());
+        appt.setNotes(updated.getNotes());
+        appt.setLocation(updated.getLocation());
+        appt.setStart(updated.getStart());
+        appt.setEnd(updated.getEnd());
+
+        return appointmentRepository.save(appt);
+    }
+
+    /** Delete*/
+    public void deleteAppointment(Integer id) {
+        Appointment appt = appointmentRepository.findById(id)
+                .orElseThrow(() -> new EntityNotFoundException("Appointment not found"));
+        appointmentRepository.delete(appt);
     }
 
     /** Return appointments overlapping the given date range */
@@ -37,6 +81,11 @@ public class AppointmentService {
         LocalDate startOfWeek = ref.with(java.time.temporal.TemporalAdjusters.previousOrSame(java.time.DayOfWeek.MONDAY));
         LocalDate endOfWeek = ref.with(java.time.temporal.TemporalAdjusters.nextOrSame(java.time.DayOfWeek.SUNDAY));
         return listBetween(startOfWeek, endOfWeek);
+    }
+
+    /**List all appointments owned by a specific senior*/
+    public List<Appointment> findBySenior(Integer seniorId) {
+        return appointmentRepository.findBySeniorId(seniorId);
     }
 
     /** Optional: populate sample appointments if DB is empty */

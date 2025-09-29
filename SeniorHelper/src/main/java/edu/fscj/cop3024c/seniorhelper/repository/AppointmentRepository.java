@@ -20,5 +20,7 @@ public interface AppointmentRepository extends JpaRepository<Appointment, Intege
     /** Eager-load senior relationship when fetching by ID */
     @EntityGraph(attributePaths = "senior")
     Optional<Appointment> findById(Integer id);
-}
 
+    /** Find all appointments owned by a given senior */
+    List<Appointment> findBySeniorId(Integer seniorId);
+}
