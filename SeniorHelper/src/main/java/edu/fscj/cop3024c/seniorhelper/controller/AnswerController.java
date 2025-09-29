@@ -12,7 +12,7 @@ import java.util.*;
 @RequestMapping("/api/modules/{moduleId}/lessons/{lessonId}/quizzes/{quizId}/questions/{questionId}/answers")
 public class AnswerController {
 
-    @Autowired private final AnswerService answerService;
+    @Autowired private AnswerService answerService;
     public AnswerController(AnswerService answerService) { this.answerService = answerService; }
 
     // Answer Endpoints

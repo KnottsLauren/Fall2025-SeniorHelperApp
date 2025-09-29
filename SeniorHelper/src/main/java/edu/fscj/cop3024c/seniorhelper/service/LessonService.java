@@ -14,10 +14,16 @@ import java.util.stream.Collectors;
 
 @Service
 public class LessonService {
-    @Autowired
-    private LessonRepository lessonRepository;
-    @Autowired
-    private ModuleRepository moduleRepository;
+
+    @Autowired private LessonRepository lessonRepository;
+    @Autowired private ModuleRepository moduleRepository;
+    @Autowired QuizService quizService;
+
+    public LessonService(LessonRepository lessonRepository, ModuleRepository moduleRepository, QuizService quizService) {
+        this.lessonRepository = lessonRepository;
+        this.moduleRepository = moduleRepository;
+        this.quizService = quizService;
+    }
 
     // 1. Retrieve all lessons within a module.
     @Transactional(readOnly = true)
@@ -79,14 +85,28 @@ public class LessonService {
                     "Unable to locate 'Lesson' " + lessonId + " within 'Module' " + moduleId);
         }
     }
-
-    // 6) ConvertToDto (safe inside @Transactional methods)
-    private LessonDto convertToDto(Lesson lesson) {
+    // 6. ConvertToDto
+    public LessonDto convertToDto(Lesson lesson) {
         LessonDto dto = new LessonDto();
         dto.setId(lesson.getId());
         dto.setTitle(lesson.getTitle());
         dto.setDescription(lesson.getDescription());
-        dto.setModuleId(lesson.getModule().getId());
+        dto.setQuizzes(
+                lesson.getQuizzes()
+                        .stream()
+                        .map(quizService::convertToDto)
+                        .collect(Collectors.toList())
+        );
         return dto;
     }
+
+    // 6) ConvertToDto (safe inside @Transactional methods)
+//    private LessonDto convertToDto(Lesson lesson) {
+//        LessonDto dto = new LessonDto();
+//        dto.setId(lesson.getId());
+//        dto.setTitle(lesson.getTitle());
+//        dto.setDescription(lesson.getDescription());
+//        dto.setModuleId(lesson.getModule().getId());
+//        return dto;
+//    }
 }

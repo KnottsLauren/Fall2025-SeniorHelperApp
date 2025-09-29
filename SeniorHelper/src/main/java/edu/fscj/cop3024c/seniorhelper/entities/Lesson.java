@@ -3,7 +3,6 @@ package edu.fscj.cop3024c.seniorhelper.entities;
 import jakarta.persistence.*;
 import java.util.ArrayList;
 import java.util.List;
-import jakarta.persistence.*;
 
 @Entity
 @Table(name = "lessons")
@@ -25,6 +24,9 @@ public class Lesson {
                 cascade = CascadeType.MERGE)
     @JoinColumn(name = "module_id", nullable = false)
     private Module module;
+
+    @OneToMany(mappedBy = "lesson", cascade = CascadeType.ALL, orphanRemoval = true)
+    private List<Quiz> quizzes = new ArrayList<>();
 
     @OneToMany(mappedBy = "lesson", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<LessonCompletion> completions = new ArrayList<>();
@@ -54,4 +56,7 @@ public class Lesson {
 
     public Module getModule() { return module; }
     public void setModule(Module module) { this.module = module; }
+
+    public List<Quiz> getQuizzes() { return quizzes; }
+    public void setQuizzes(List<Quiz> quizzes) { this.quizzes = quizzes; }
 }

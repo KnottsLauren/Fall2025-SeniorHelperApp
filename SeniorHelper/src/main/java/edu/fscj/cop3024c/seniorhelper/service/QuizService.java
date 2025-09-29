@@ -79,6 +79,8 @@ public class QuizService {
         Quiz quiz = quizRepository.findByIdAndLessonId(quizId, lessonId)
                 .orElseThrow(() -> new NotFoundException(
                         "Quiz not found with ID: " + quizId));
+        Lesson lesson = quiz.getLesson();
+        lesson.getQuizzes().remove(quiz);
         quizRepository.delete(quiz);
     }
     // Private helper methods.
@@ -94,7 +96,7 @@ public class QuizService {
             throw new NotFoundException("Lesson does not belong to the module.");
         }
     }
-    private QuizDto convertToDto(Quiz quiz) {
+    public QuizDto convertToDto(Quiz quiz) {
         QuizDto dto = new QuizDto();
         dto.setId(quiz.getId());
         dto.setName(quiz.getName());

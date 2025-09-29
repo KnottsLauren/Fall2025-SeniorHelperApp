@@ -1,5 +1,7 @@
 package edu.fscj.cop3024c.seniorhelper.model;
+
 import jakarta.validation.constraints.NotBlank;
+import java.util.*;
 
 public class LessonDto {
     private Long id;
@@ -8,7 +10,7 @@ public class LessonDto {
     private String title;
 
     private String description;
-    private Long moduleId;
+    private List<QuizDto> quizzes;
 
     // Getters & Setters
     public Long getId() { return id; }
@@ -20,7 +22,6 @@ public class LessonDto {
     public String getDescription() { return description; }
     public void setDescription(String description) { this.description = description; }
 
-    public Long getModuleId() { return moduleId; }
-    public void setModuleId(Long moduleId) { this.moduleId = moduleId; }
-
+    public List<QuizDto> getQuizzes() { return quizzes; }
+    public void setQuizzes(List<QuizDto> quizzes) { this.quizzes = quizzes; }
 }

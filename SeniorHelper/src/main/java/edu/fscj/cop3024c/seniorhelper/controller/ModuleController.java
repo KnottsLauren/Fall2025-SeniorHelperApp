@@ -15,6 +15,7 @@ public class ModuleController {
 
     @Autowired
     private ModuleService moduleService;
+    public ModuleController(ModuleService moduleService) { this.moduleService = moduleService; }
 
     // Module Endpoints
     // 1. Retrieve all existing modules
@@ -31,17 +32,27 @@ public class ModuleController {
 
     // 3. Create a new module
     @PostMapping
-    public ResponseEntity<ModuleDto> createModule(@Valid @RequestBody ModuleDto moduleDto) {
-        ModuleDto newModule = moduleService.save(moduleDto);
-        return ResponseEntity.status(201).body(newModule);
+    public ResponseEntity<ModuleDto> create(@RequestBody ModuleDto moduleDto) {
+        ModuleDto module = moduleService.createModule(moduleDto);
+        return ResponseEntity.ok(module);
     }
+//    @PostMapping
+//    public ResponseEntity<ModuleDto> createModule(@Valid @RequestBody ModuleDto moduleDto) {
+//        ModuleDto newModule = moduleService.save(moduleDto);
+//        return ResponseEntity.status(201).body(newModule);
+//    }
 
     // 4. Update module by its ID
-    @PutMapping("/{id}")
-    public ResponseEntity<ModuleDto> updateModule(@PathVariable Long id, @RequestBody ModuleDto moduleDto) {
-        ModuleDto updatedModule = moduleService.update(id, moduleDto);
-        return ResponseEntity.ok(updatedModule);
+    @PutMapping("/{moduleId}")
+    public ResponseEntity<ModuleDto> update(@PathVariable Long moduleId, @RequestBody ModuleDto moduleDto) {
+        ModuleDto module = moduleService.updateModule(moduleId, moduleDto);
+        return ResponseEntity.ok(module);
     }
+//    @PutMapping("/{id}")
+//    public ResponseEntity<ModuleDto> updateModule(@PathVariable Long id, @RequestBody ModuleDto moduleDto) {
+//        ModuleDto updatedModule = moduleService.update(id, moduleDto);
+//        return ResponseEntity.ok(updatedModule);
+//    }
 
     // 5. Delete module by its ID
     @DeleteMapping("/{id}")
