@@ -2,6 +2,7 @@ package edu.fscj.cop3024c.seniorhelper.controller;
 
 import org.springframework.web.bind.annotation.*;
 
+import edu.fscj.cop3024c.seniorhelper.entities.User;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.atomic.AtomicInteger;
