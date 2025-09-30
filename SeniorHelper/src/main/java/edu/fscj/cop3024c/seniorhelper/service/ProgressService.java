@@ -39,7 +39,7 @@ public class ProgressService {
         List<Module> allModules = moduleRepository.findAll();
 
         // All completions for this user → set of lesson IDs
-        Set<Long> completedIds = lessonCompletionRepository.findAllByUserId(user.getId())
+        Set<Long> completedIds = lessonCompletionRepository.findAllByUser(user)
                 .stream()
                 .map(c -> c.getLesson().getId())
                 .collect(Collectors.toSet());
@@ -87,10 +87,10 @@ public class ProgressService {
             throw new NotFoundException("Lesson " + lessonId + " is not part of Module " + moduleId);
         }
 
-        boolean already = lessonCompletionRepository.existsByUserIdAndLessonId(user.getId(), lesson.getId());
+        boolean already = lessonCompletionRepository.existsByUserAndLesson(user, lesson);
         if (!already) {
             LessonCompletion lc = new LessonCompletion();
-            lc.setUserId(user.getId());         // matches your entity (Integer userId)
+            lc.setUser(user);         // matches your entity (Integer userId)
             lc.setLesson(lesson);
             lc.setCompletedAt(Instant.now());
             lessonCompletionRepository.save(lc);
