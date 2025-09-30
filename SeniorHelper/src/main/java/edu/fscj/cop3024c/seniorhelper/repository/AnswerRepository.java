@@ -8,4 +8,5 @@ import java.util.*;
 @Repository
 public interface AnswerRepository extends JpaRepository<Answer, Long> {
     List<Answer> findAllByQuestionId(Long questionId);
+    Optional<Answer> findByIdAndQuestionId(Long quizId, Long questionId);
 }

@@ -23,7 +23,7 @@ public class Answer {
 
     // Constructors
     public Answer() {}
-    public Answer(String text, boolean isCorrect, Question question) {
+    public Answer(String text, boolean correct, Question question) {
         this.text = text;
         this.correct = correct;
         this.question = question;
