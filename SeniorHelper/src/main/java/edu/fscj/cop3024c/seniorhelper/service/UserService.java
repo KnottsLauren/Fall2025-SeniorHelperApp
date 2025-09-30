@@ -1,5 +1,6 @@
 package edu.fscj.cop3024c.seniorhelper.service;
 
+import edu.fscj.cop3024c.seniorhelper.entities.User;
 import java.util.List;
 
 public interface UserService {
