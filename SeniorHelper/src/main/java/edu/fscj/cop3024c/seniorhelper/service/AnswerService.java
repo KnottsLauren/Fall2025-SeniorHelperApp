@@ -91,13 +91,6 @@ public class AnswerService {
         Question question = answer.getQuestion();
         question.getAnswers().remove(answer);
         answerRepository.delete(answer);
-//        verify(moduleId, lessonId, quizId, questionId);
-//        Answer answer = answerRepository.findById(answerId)
-//                .orElseThrow(() -> new NotFoundException("Answer not found with ID: " + answerId));
-//        if (!answer.getQuestion().getId().equals(questionId)) {
-//            throw new NotFoundException("Answer does not belong to this question");
-//        }
-//        answerRepository.delete(answer);
     }
     // Helper methods.
     private void verify(Long moduleId, Long lessonId, Long quizId, Long questionId) {
