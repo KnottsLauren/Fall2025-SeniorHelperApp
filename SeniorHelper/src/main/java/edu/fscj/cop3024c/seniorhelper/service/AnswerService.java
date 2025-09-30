@@ -85,11 +85,11 @@ public class AnswerService {
     @Transactional
     public void deleteAnswer(Long moduleId, Long lessonId, Long quizId, Long questionId, Long answerId) {
         verify(moduleId, lessonId, quizId, questionId);
-        Answer answer = answerRepository.findById(answerId)
-                .orElseThrow(() -> new NotFoundException("Answer not found with ID: " + answerId));
-        if (!answer.getQuestion().getId().equals(questionId)) {
-            throw new NotFoundException("Answer does not belong to this question");
-        }
+        Answer answer = answerRepository.findByIdAndQuestionId(answerId, questionId)
+                        .orElseThrow(() -> new NotFoundException(
+                                "Answer not found with ID: " + answerId));
+        Question question = answer.getQuestion();
+        question.getAnswers().remove(answer);
         answerRepository.delete(answer);
     }
     // Helper methods.

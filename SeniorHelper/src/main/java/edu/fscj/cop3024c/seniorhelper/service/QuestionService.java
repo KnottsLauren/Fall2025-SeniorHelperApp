@@ -10,7 +10,7 @@ import edu.fscj.cop3024c.seniorhelper.repository.LessonRepository;
 import edu.fscj.cop3024c.seniorhelper.repository.ModuleRepository;
 import edu.fscj.cop3024c.seniorhelper.repository.QuizRepository;
 import edu.fscj.cop3024c.seniorhelper.repository.QuestionRepository;
-//import edu.fscj.cop3024c.seniorhelper.service.AnswerService;
+// import edu.fscj.cop3024c.seniorhelper.service.AnswerService;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -77,8 +77,6 @@ public class QuestionService {
         Quiz quiz = question.getQuiz();
         quiz.getQuestions().remove(question);
         questionRepository.delete(question);
-//        Question question = verifyQuestionExists(moduleId, lessonId, quizId, questionId);
-//        questionRepository.delete(question);
     }
     // Helper methods.
     private void verifyModuleLessonQuiz(Long moduleId, Long lessonId, Long quizId) {
