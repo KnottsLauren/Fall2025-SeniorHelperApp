@@ -20,12 +20,8 @@ public class Module {
     private String description;
 
     // One Module has many Lessons
-    @OneToMany(
-            mappedBy = "module",
-            fetch = FetchType.EAGER,
-            cascade = CascadeType.ALL,
-            orphanRemoval = true
-    )
+    @OneToMany(mappedBy = "module", fetch = FetchType.EAGER,
+            cascade = CascadeType.ALL, orphanRemoval = true)
     private List<Lesson> lessons = new ArrayList<>();
 
     // Constructors

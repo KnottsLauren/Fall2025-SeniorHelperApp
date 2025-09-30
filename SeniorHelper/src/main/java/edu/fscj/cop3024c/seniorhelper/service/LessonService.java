@@ -24,7 +24,6 @@ public class LessonService {
         this.moduleRepository = moduleRepository;
         this.quizService = quizService;
     }
-
     // 1. Retrieve all lessons within a module.
     @Transactional(readOnly = true)
     public List<LessonDto> findLessonsByModuleId(Long moduleId) {
@@ -32,7 +31,6 @@ public class LessonService {
                 .map(this::convertToDto)
                 .collect(Collectors.toList());
     }
-
     // 2. Retrieve lesson within a module.
     @Transactional(readOnly = true)
     public LessonDto findLessonById(Long moduleId, Long lessonId) {
@@ -41,7 +39,6 @@ public class LessonService {
                         "Unable to locate 'Lesson' " + lessonId + " within 'Module' " + moduleId));
         return convertToDto(lesson);
     }
-
     // 3. Create a new lesson.
     @Transactional
     public LessonDto createLesson(Long moduleId, LessonDto lessonDto) {
@@ -57,8 +54,7 @@ public class LessonService {
         Lesson savedLesson = lessonRepository.save(newLesson);
         return convertToDto(savedLesson);
     }
-
-    // 4) Update existing lesson
+    // 4. Update existing lesson
     @Transactional
     public LessonDto updateLesson(Long moduleId, Long lessonId, LessonDto lessonDto) {
         Lesson lesson = lessonRepository.findByIdAndModuleId(lessonId, moduleId)
@@ -75,8 +71,7 @@ public class LessonService {
         Lesson saved = lessonRepository.save(lesson);
         return convertToDto(saved);
     }
-
-    // 5) Delete lesson by its ID
+    // 5. Delete lesson by its ID
     @Transactional
     public void deleteById(Long moduleId, Long lessonId) {
         long deleted = lessonRepository.deleteByIdAndModuleId(lessonId, moduleId);
@@ -99,14 +94,4 @@ public class LessonService {
         );
         return dto;
     }
-
-    // 6) ConvertToDto (safe inside @Transactional methods)
-//    private LessonDto convertToDto(Lesson lesson) {
-//        LessonDto dto = new LessonDto();
-//        dto.setId(lesson.getId());
-//        dto.setTitle(lesson.getTitle());
-//        dto.setDescription(lesson.getDescription());
-//        dto.setModuleId(lesson.getModule().getId());
-//        return dto;
-//    }
 }
