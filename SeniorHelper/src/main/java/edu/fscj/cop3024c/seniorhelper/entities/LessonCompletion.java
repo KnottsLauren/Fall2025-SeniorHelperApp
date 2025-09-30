@@ -1,9 +1,10 @@
 package edu.fscj.cop3024c.seniorhelper.entities;
 
 import jakarta.persistence.*;
-import java.time.Instant;
 import org.hibernate.annotations.OnDelete;
 import org.hibernate.annotations.OnDeleteAction;
+
+import java.time.Instant;
 
 @Entity
 @Table(
@@ -17,8 +18,9 @@ public class LessonCompletion {
     @Column(name = "completion_id", nullable = false)
     private Integer id;
 
-    @Column(name = "user_id", nullable = false)
-    private Integer userId;
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "user_id", nullable = false)
+    private User user;
 
     @ManyToOne(fetch = FetchType.EAGER, optional = false)
     @JoinColumn(name = "lesson_id", nullable = false)
@@ -30,15 +32,15 @@ public class LessonCompletion {
 
     public LessonCompletion() { }
 
-    public LessonCompletion(Integer userId, Lesson lesson) {
-        this.userId = userId;
+    public LessonCompletion(User user, Lesson lesson) {
+        this.user = user;
         this.lesson = lesson;
         this.completedAt = Instant.now();
     }
 
     public Integer getId() { return id; }
-    public Integer getUserId() { return userId; }
-    public void setUserId(Integer userId) { this.userId = userId; }
+    public User getUser() { return user; }
+    public void setUser(User user) { this.user = user; }
     public Lesson getLesson() { return lesson; }
     public void setLesson(Lesson lesson) { this.lesson = lesson; }
     public Instant getCompletedAt() { return completedAt; }
