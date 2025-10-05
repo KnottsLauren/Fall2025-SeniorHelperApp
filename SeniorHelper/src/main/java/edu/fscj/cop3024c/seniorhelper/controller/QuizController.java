@@ -7,6 +7,8 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import java.util.*;
+import edu.fscj.cop3024c.seniorhelper.entities.User;
+import edu.fscj.cop3024c.seniorhelper.service.AuthService;
 
 @RestController
 @RequestMapping("/api/modules/{moduleId}/lessons/{lessonId}/quizzes")
@@ -14,6 +16,9 @@ public class QuizController {
 
     @Autowired
     private QuizService quizService;
+    @Autowired
+    private AuthService authService;
+
     public QuizController(QuizService quizService) {
         this.quizService = quizService;
     }
@@ -57,6 +62,18 @@ public class QuizController {
                                        @PathVariable Long lessonId,
                                        @PathVariable Long quizId) {
         quizService.deleteQuiz(moduleId, lessonId, quizId);
+        return ResponseEntity.noContent().build();
+    }
+    // 6. Complete Quiz
+    @PostMapping("/{quizId}/complete")
+    public ResponseEntity<Void> completeQuiz(
+            @PathVariable Long moduleId,
+            @PathVariable Long lessonId,
+            @PathVariable Long quizId,
+            @RequestHeader(name = "X-AUTH-TOKEN", required = false) String token
+    ) {
+        User me = authService.me(token);
+        quizService.completeQuiz(moduleId, lessonId, quizId, me);
         return ResponseEntity.noContent().build();
     }
 }
