@@ -1,11 +1,11 @@
 package edu.fscj.cop3024c.seniorhelper.model;
 
-public class LessonBriefDto {
+public class LessonProgressDto {
     private Long id;
     private String title;
 
-    public LessonBriefDto() { }
-    public LessonBriefDto(Long id, String title) {
+    public LessonProgressDto() { }
+    public LessonProgressDto(Long id, String title) {
         this.id = id;
         this.title = title;
     }

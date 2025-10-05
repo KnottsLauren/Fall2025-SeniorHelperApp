@@ -5,7 +5,7 @@ import edu.fscj.cop3024c.seniorhelper.entities.LessonCompletion;
 import edu.fscj.cop3024c.seniorhelper.entities.Module;
 import edu.fscj.cop3024c.seniorhelper.entities.User;
 import edu.fscj.cop3024c.seniorhelper.error.NotFoundException;
-import edu.fscj.cop3024c.seniorhelper.model.LessonBriefDto;
+import edu.fscj.cop3024c.seniorhelper.model.LessonProgressDto;
 import edu.fscj.cop3024c.seniorhelper.model.ModuleProgressDto;
 import edu.fscj.cop3024c.seniorhelper.model.OverallProgressDto;
 import edu.fscj.cop3024c.seniorhelper.repository.LessonCompletionRepository;
@@ -49,14 +49,14 @@ public class ProgressService {
         for (Module m : allModules) {
             List<Lesson> lessons = (m.getLessons() != null) ? m.getLessons() : List.of();
 
-            List<LessonBriefDto> completed = lessons.stream()
+            List<LessonProgressDto> completed = lessons.stream()
                     .filter(lsn -> completedIds.contains(lsn.getId()))
-                    .map(lsn -> new LessonBriefDto(lsn.getId(), lsn.getTitle()))
+                    .map(lsn -> new LessonProgressDto(lsn.getId(), lsn.getTitle()))
                     .collect(Collectors.toList());
 
-            List<LessonBriefDto> remaining = lessons.stream()
+            List<LessonProgressDto> remaining = lessons.stream()
                     .filter(lsn -> !completedIds.contains(lsn.getId()))
-                    .map(lsn -> new LessonBriefDto(lsn.getId(), lsn.getTitle()))
+                    .map(lsn -> new LessonProgressDto(lsn.getId(), lsn.getTitle()))
                     .collect(Collectors.toList());
 
             ModuleProgressDto mp = new ModuleProgressDto();
