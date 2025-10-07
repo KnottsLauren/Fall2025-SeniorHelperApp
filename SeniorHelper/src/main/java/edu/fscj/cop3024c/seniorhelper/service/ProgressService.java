@@ -5,7 +5,7 @@ import edu.fscj.cop3024c.seniorhelper.entities.LessonCompletion;
 import edu.fscj.cop3024c.seniorhelper.entities.Module;
 import edu.fscj.cop3024c.seniorhelper.entities.User;
 import edu.fscj.cop3024c.seniorhelper.error.NotFoundException;
-import edu.fscj.cop3024c.seniorhelper.model.LessonBriefDto;
+import edu.fscj.cop3024c.seniorhelper.model.LessonProgressDto;
 import edu.fscj.cop3024c.seniorhelper.model.ModuleProgressDto;
 import edu.fscj.cop3024c.seniorhelper.model.OverallProgressDto;
 import edu.fscj.cop3024c.seniorhelper.repository.LessonCompletionRepository;
@@ -33,11 +33,10 @@ public class ProgressService {
         this.lessonCompletionRepository = lessonCompletionRepository;
     }
 
-    /** Overall progress: modules with completed/remaining lessons (id + title only). */
+    // Overall progress: modules with completed/remaining lessons
     @Transactional(readOnly = true)
     public OverallProgressDto overall(User user) {
         List<Module> allModules = moduleRepository.findAll();
-
         // All completions for this user → set of lesson IDs
         Set<Long> completedIds = lessonCompletionRepository.findAllByUser(user)
                 .stream()
@@ -49,14 +48,14 @@ public class ProgressService {
         for (Module m : allModules) {
             List<Lesson> lessons = (m.getLessons() != null) ? m.getLessons() : List.of();
 
-            List<LessonBriefDto> completed = lessons.stream()
+            List<LessonProgressDto> completed = lessons.stream()
                     .filter(lsn -> completedIds.contains(lsn.getId()))
-                    .map(lsn -> new LessonBriefDto(lsn.getId(), lsn.getTitle()))
+                    .map(lsn -> new LessonProgressDto(lsn.getId(), lsn.getTitle()))
                     .collect(Collectors.toList());
 
-            List<LessonBriefDto> remaining = lessons.stream()
+            List<LessonProgressDto> remaining = lessons.stream()
                     .filter(lsn -> !completedIds.contains(lsn.getId()))
-                    .map(lsn -> new LessonBriefDto(lsn.getId(), lsn.getTitle()))
+                    .map(lsn -> new LessonProgressDto(lsn.getId(), lsn.getTitle()))
                     .collect(Collectors.toList());
 
             ModuleProgressDto mp = new ModuleProgressDto();
@@ -64,7 +63,6 @@ public class ProgressService {
             mp.setModuleTitle(m.getTitle());
             mp.setCompletedLessons(completed);
             mp.setRemainingLessons(remaining);
-
             modules.add(mp);
         }
 
@@ -74,23 +72,24 @@ public class ProgressService {
         return dto;
     }
 
-    /** Mark a lesson complete (idempotent), still need moduleId + lessonId. */
+    // Mark a lesson complete
     @Transactional
     public void complete(Long moduleId, Long lessonId, User user) {
+        // find module
         Module module = moduleRepository.findById(moduleId)
                 .orElseThrow(() -> new NotFoundException("Unable to locate 'Module' associated with ID: " + moduleId));
-
+        // find lesson
         Lesson lesson = lessonRepository.findById(lessonId)
                 .orElseThrow(() -> new NotFoundException("Unable to locate 'Lesson' associated with ID: " + lessonId));
-
+        // make sure lesson belongs to module
         if (lesson.getModule() == null || !Objects.equals(lesson.getModule().getId(), module.getId())) {
             throw new NotFoundException("Lesson " + lessonId + " is not part of Module " + moduleId);
         }
-
+        // check if completion already exists, if not, set the completion
         boolean already = lessonCompletionRepository.existsByUserAndLesson(user, lesson);
         if (!already) {
             LessonCompletion lc = new LessonCompletion();
-            lc.setUser(user);         // matches your entity (Integer userId)
+            lc.setUser(user);
             lc.setLesson(lesson);
             lc.setCompletedAt(Instant.now());
             lessonCompletionRepository.save(lc);

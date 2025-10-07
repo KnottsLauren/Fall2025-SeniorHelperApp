@@ -14,21 +14,24 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import java.util.*;
 import java.util.stream.Collectors;
+import edu.fscj.cop3024c.seniorhelper.entities.User;
 
 @Service
 public class QuizService {
 
+    private final ProgressService progressService;
     @Autowired private QuizRepository quizRepository;
     @Autowired private ModuleRepository moduleRepository;
     @Autowired private LessonRepository lessonRepository;
     @Autowired private QuestionService questionService;
 
     public QuizService(QuizRepository quizRepository, ModuleRepository moduleRepository,
-                       LessonRepository lessonRepository, QuestionService questionService) {
+                       LessonRepository lessonRepository, QuestionService questionService, ProgressService progressService) {
         this.quizRepository = quizRepository;
         this.moduleRepository = moduleRepository;
         this.lessonRepository = lessonRepository;
         this.questionService = questionService;
+        this.progressService = progressService;
     }
     // 1. Create a new quiz.
     @Transactional
@@ -83,7 +86,7 @@ public class QuizService {
         lesson.getQuizzes().remove(quiz);
         quizRepository.delete(quiz);
     }
-    // Private helper methods.
+    // 6. Verify that a lesson belongs to a module.
     private void verifyModuleAndLesson(Long moduleId, Long lessonId) {
         Module module = moduleRepository.findById(moduleId)
                 .orElseThrow(() -> new NotFoundException(
@@ -96,6 +99,7 @@ public class QuizService {
             throw new NotFoundException("Lesson does not belong to the module.");
         }
     }
+    // 7. ConvertToDto.
     public QuizDto convertToDto(Quiz quiz) {
         QuizDto dto = new QuizDto();
         dto.setId(quiz.getId());
@@ -107,5 +111,17 @@ public class QuizService {
                         .collect(Collectors.toList())
         );
         return dto;
+    }
+    // 8. Complete Quiz.
+    @Transactional
+    public void completeQuiz(Long moduleId, Long lessonId, Long quizId, User user) {
+        verifyModuleAndLesson(moduleId, lessonId);
+
+        // Ensure the quiz belongs to the lesson
+        Quiz quiz = quizRepository.findByIdAndLessonId(quizId, lessonId)
+                .orElseThrow(() -> new NotFoundException("Quiz not found with ID: " + quizId));
+
+        // Mark the lesson complete using existing ProgressService logic
+        progressService.complete(moduleId, lessonId, user);
     }
 }

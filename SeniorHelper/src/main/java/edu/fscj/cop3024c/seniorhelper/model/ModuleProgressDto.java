@@ -5,8 +5,8 @@ import java.util.List;
 public class ModuleProgressDto {
     private Long moduleId;
     private String moduleTitle;
-    private List<LessonBriefDto> completedLessons;
-    private List<LessonBriefDto> remainingLessons;
+    private List<LessonProgressDto> completedLessons;
+    private List<LessonProgressDto> remainingLessons;
 
     public Long getModuleId() { return moduleId; }
     public void setModuleId(Long moduleId) { this.moduleId = moduleId; }
@@ -14,9 +14,9 @@ public class ModuleProgressDto {
     public String getModuleTitle() { return moduleTitle; }
     public void setModuleTitle(String moduleTitle) { this.moduleTitle = moduleTitle; }
 
-    public List<LessonBriefDto> getCompletedLessons() { return completedLessons; }
-    public void setCompletedLessons(List<LessonBriefDto> completedLessons) { this.completedLessons = completedLessons; }
+    public List<LessonProgressDto> getCompletedLessons() { return completedLessons; }
+    public void setCompletedLessons(List<LessonProgressDto> completedLessons) { this.completedLessons = completedLessons; }
 
-    public List<LessonBriefDto> getRemainingLessons() { return remainingLessons; }
-    public void setRemainingLessons(List<LessonBriefDto> remainingLessons) { this.remainingLessons = remainingLessons; }
+    public List<LessonProgressDto> getRemainingLessons() { return remainingLessons; }
+    public void setRemainingLessons(List<LessonProgressDto> remainingLessons) { this.remainingLessons = remainingLessons; }
 }
