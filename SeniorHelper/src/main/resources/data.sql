@@ -2,41 +2,40 @@
 -- Insert modules
 INSERT INTO modules (title, description)
 VALUES
-    ('Module 1', 'Module 1 description'),
-    ('Module 2', 'Module 2 description');
+    ('Module 1', 'Recognizing Common Scam Tactics'),
+    ('Module 2', 'Password Safety and Account Protection');
 
 -- Insert lessons related to module
 INSERT INTO lessons (title, description, module_id)
 VALUES
-    ('Lesson 1', 'Lesson 1 description', 1),
-    ('Lesson 2', 'Lesson 2 description', 2);
+    ('Lesson 1', 'What are Email and Text Scams?', 1),
+    ('Lesson 2', 'Creating Strong Passwords', 2);
 
 -- Insert quizzes related to lesson
 INSERT INTO quizzes (name, lesson_id)
 VALUES
-    ('Quiz 1 - Lesson 1', 1),
-    ('Quiz 2 - Lesson 2', 2);
+    ('Quiz 1 - Recognizing Common Email and Text Scams', 1),
+    ('Quiz 2 - Weak vs. Strong Passwords', 2);
 
 -- Insert questions related to quiz
 INSERT INTO questions (text, quiz_id)
 VALUES
-    ('What is 1 + 1?', 1),
-    ('What is a group of flamingos called?', 2),
-    ('What is the name for the dot above the letters i and j?', 2);
+    ('What is one clue that a text message might be fake?', 1),
+    ('What should a strong password include?', 2),
+    ('Which of these is the strongest password?', 2);
 
 -- Insert answers related to quiz
 INSERT INTO answers (text, correct, question_id)
 VALUES
-    ('0', false, 1),
-    ('1', false, 1),
-    ('2', true, 1),
-    ('3', false, 1),
+    ('A. It uses your first and last name.', false, 1),
+    ('B. It comes from a known number.', false, 1),
+    ('C. It contains spelling mistakes', true, 1),
 
-    ('A parliament', false, 2),
-    ('A flock', false, 2),
-    ('A gaggle', false, 2),
-    ('A flamboyance', true, 2),
+    ('A. Your favorite color.', false, 2),
+    ('B. The name of your pet.', false, 2),
+    ('C. "password", "abc", or "123"', false, 2),
+    ('D. A mix of letters, numbers, and symbols.', true, 2),
 
-    ('A tittle', true, 3),
-    ('A dot', false, 3),
-    ('A speck', false, 3);
+    ('A. p@ssword!*2025', true, 3),
+    ('B. abc123', false, 3),
+    ('C. rememberMyPassword', false, 3);
