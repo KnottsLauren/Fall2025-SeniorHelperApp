@@ -73,12 +73,13 @@ public class LessonService {
     }
     // 5. Delete lesson by its ID
     @Transactional
-    public void deleteById(Long moduleId, Long lessonId) {
-        long deleted = lessonRepository.deleteByIdAndModuleId(lessonId, moduleId);
-        if (deleted == 0) {
-            throw new NotFoundException(
-                    "Unable to locate 'Lesson' " + lessonId + " within 'Module' " + moduleId);
-        }
+    public void deleteLesson(Long moduleId, Long lessonId) {
+        Lesson lesson = lessonRepository.findByIdAndModuleId(lessonId, moduleId)
+                .orElseThrow(() -> new NotFoundException(
+                        "Lesson not found with ID: " + lessonId + " in Module with ID: " + moduleId));
+        Module module = lesson.getModule();
+        module.getLessons().remove(lesson);
+        lessonRepository.delete(lesson);
     }
     // 6. ConvertToDto
     public LessonDto convertToDto(Lesson lesson) {

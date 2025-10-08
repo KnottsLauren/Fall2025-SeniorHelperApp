@@ -47,9 +47,9 @@ public class LessonController {
     }
     // 5. Delete lesson by its ID.
     @DeleteMapping("/{lessonId}")
-    public ResponseEntity<Void> deleteLesson(@PathVariable Long moduleId,
+    public ResponseEntity<Void> delete(@PathVariable Long moduleId,
                                              @PathVariable Long lessonId) {
-        lessonService.deleteById(moduleId, lessonId);
+        lessonService.deleteLesson(moduleId, lessonId);
         return ResponseEntity.noContent().build();
     }
 }
