@@ -4,15 +4,17 @@ import edu.fscj.cop3024c.seniorhelper.entities.CareLink;
 import org.springframework.data.jpa.repository.JpaRepository;
 
 import java.util.List;
+import java.util.Optional;
 
-public interface CareLinkRepository extends JpaRepository<CareLink, Long> {
+public interface CareLinkRepository extends JpaRepository<CareLink, Integer> {
 
-    /** Check if a caretaker–senior link already exists */
-    boolean existsByCaretakerIdAndSeniorId(Long caretakerId, Long seniorId);
+    boolean existsByCaregiver_IdAndSenior_Id(Integer caregiverId, Integer seniorId);
 
-    /** Find all links for a caretaker */
-    List<CareLink> findByCaretakerId(Integer caretakerId);
+    Optional<CareLink> findByCaregiver_IdAndSenior_Id(Integer caregiverId, Integer seniorId);
 
-    /** Find all links for a senior */
-    List<CareLink> findBySeniorId(Integer seniorId);
+    List<CareLink> findAllByCaregiver_Id(Integer caregiverId);
+
+    List<CareLink> findAllBySenior_Id(Integer seniorId);
+
+    long deleteByCaregiver_IdAndSenior_Id(Integer caregiverId, Integer seniorId);
 }

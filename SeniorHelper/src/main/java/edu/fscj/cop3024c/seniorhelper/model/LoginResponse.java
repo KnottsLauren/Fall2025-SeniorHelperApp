@@ -1,21 +1,16 @@
 package edu.fscj.cop3024c.seniorhelper.model;
 
-import edu.fscj.cop3024c.seniorhelper.entities.User;
-
-import java.time.Instant;
-
 public class LoginResponse {
     private String token;
-    private Instant expiresAt;
-    private UserDto user;
+    private String message;
 
-    public LoginResponse(String token, Instant expiresAt, UserDto user) {
-        this.token = token;
-        this.expiresAt = expiresAt;
-        this.user = user;
-    }
+    public LoginResponse() {}
+    public LoginResponse(String token) { this.token = token; }
+    public LoginResponse(String token, String message) { this.token = token; this.message = message; }
 
     public String getToken() { return token; }
-    public Instant getExpiresAt() { return expiresAt; }
-    public UserDto getUser() { return user; }
+    public void setToken(String token) { this.token = token; }
+
+    public String getMessage() { return message; }
+    public void setMessage(String message) { this.message = message; }
 }

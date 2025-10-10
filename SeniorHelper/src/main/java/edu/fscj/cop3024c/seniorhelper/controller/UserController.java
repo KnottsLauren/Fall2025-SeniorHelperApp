@@ -1,42 +1,39 @@
 package edu.fscj.cop3024c.seniorhelper.controller;
 
+import edu.fscj.cop3024c.seniorhelper.entities.User;
+import edu.fscj.cop3024c.seniorhelper.repository.UserRepository;
+import org.springframework.http.*;
 import org.springframework.web.bind.annotation.*;
 
-import edu.fscj.cop3024c.seniorhelper.entities.User;
-import java.util.ArrayList;
 import java.util.List;
-import java.util.concurrent.atomic.AtomicInteger;
 
 @RestController
 @RequestMapping("/users")
 public class UserController {
 
-    private List<User> users = new ArrayList<>();
-    private AtomicInteger idCounter = new AtomicInteger(0);
+    private final UserRepository repo;
 
-    // List all users
+    public UserController(UserRepository repo) {
+        this.repo = repo;
+    }
+
     @GetMapping
-    public List<User> getAllUsers() {
-        return users;
+    public List<User> getAll() {
+        return repo.findAll();
     }
 
-    // Create a new user
     @PostMapping
-    public User createUser(@RequestBody User user) {
-        user.setId(idCounter.incrementAndGet()); // assign unique ID
-        users.add(user);
-        return user;
+    public ResponseEntity<User> create(@RequestBody User user) {
+        User saved = repo.save(user);
+        return ResponseEntity.status(HttpStatus.CREATED).body(saved);
     }
 
-    // Delete a user by ID
     @DeleteMapping("/{id}")
-    public String deleteUser(@PathVariable int id) {
-        boolean removed = users.removeIf(u -> u.getId() == id);
-        if (removed) {
-            return "Deleted user with ID " + id;
-        } else {
-            return "User with ID " + id + " not found.";
+    public ResponseEntity<Void> delete(@PathVariable Integer id) {
+        if (!repo.existsById(id)) {
+            return ResponseEntity.notFound().build();
         }
+        repo.deleteById(id);
+        return ResponseEntity.noContent().build();
     }
 }
-
