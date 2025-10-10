@@ -1,11 +1,11 @@
 -- =========================
 -- Users (seniors, caregiver, admin)
 -- =========================
-INSERT INTO users (user_id, username, password, role) VALUES
-      (1, 'john_senior',   'password123', 'SENIOR'),
-      (2, 'alice_senior',  'password123', 'SENIOR'),
-      (3, 'mary_caregiver','password123', 'CAREGIVER'),
-      (4, 'admin_tom',     'adminpass',   'ADMIN');
+INSERT INTO users (username, password, role) VALUES
+      ('john_senior',   'password123', 'SENIOR'),
+      ('alice_senior',  'password123', 'SENIOR'),
+      ('mary_caregiver','password123', 'CAREGIVER'),
+      ('admin_tom',     'adminpass',   'ADMIN');
 
 -- =========================
 -- Modules (2)
