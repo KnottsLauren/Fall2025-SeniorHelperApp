@@ -1,13 +1,17 @@
 package edu.fscj.cop3024c.seniorhelper.controller;
 
 import edu.fscj.cop3024c.seniorhelper.entities.Appointment;
+import edu.fscj.cop3024c.seniorhelper.model.AppointmentDto;
+import edu.fscj.cop3024c.seniorhelper.model.AppointmentMapper;
 import edu.fscj.cop3024c.seniorhelper.service.AppointmentService;
 import edu.fscj.cop3024c.seniorhelper.service.PermissionChecker;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.server.ResponseStatusException;
 
+import jakarta.validation.Valid;
 import java.util.List;
+import java.util.stream.Collectors;
 
 @RestController
 @RequestMapping("/api/appointments")
@@ -33,38 +37,44 @@ public class AppointmentController {
         }
     }
 
-    /** List appointments for a senior */
+    /** List appointments for a senior*/
     @GetMapping
-    public List<Appointment> list(
+    public List<AppointmentDto> list(
             @RequestParam Integer seniorId,
             @RequestParam Integer requesterId
     ) {
         requireView(requesterId, seniorId);
-        return appointments.findBySeniorId(seniorId);
+        List<Appointment> list = appointments.findBySeniorId(seniorId);
+        return list.stream().map(AppointmentMapper::toDto).collect(Collectors.toList());
     }
 
-    /** Create an appointment for a senior */
+    /** Create an appointment for a senior*/
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public Appointment create(
+    public AppointmentDto create(
             @RequestParam Integer seniorId,
             @RequestParam Integer requesterId,
-            @RequestBody Appointment body
+            @Valid @RequestBody AppointmentDto body
     ) {
         requireManage(requesterId, seniorId);
-        return appointments.create(seniorId, body);
+        Appointment entity = AppointmentMapper.toEntity(body);   // senior set in service
+        Appointment saved = appointments.create(seniorId, entity);
+        return AppointmentMapper.toDto(saved);
     }
 
     /** Update an appointment */
     @PutMapping("/{appointmentId}")
-    public Appointment update(
+    public AppointmentDto update(
             @PathVariable Integer appointmentId,
             @RequestParam Integer seniorId,
             @RequestParam Integer requesterId,
-            @RequestBody Appointment body
+            @Valid @RequestBody AppointmentDto body
     ) {
         requireManage(requesterId, seniorId);
-        return appointments.update(appointmentId, seniorId, body);
+        // Service enforces ownership; we just pass the entity fields along
+        Appointment updatedFields = AppointmentMapper.toEntity(body);
+        Appointment saved = appointments.update(appointmentId, seniorId, updatedFields);
+        return AppointmentMapper.toDto(saved);
     }
 
     /** Delete an appointment */
