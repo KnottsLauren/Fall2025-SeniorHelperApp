@@ -1,4 +1,4 @@
-package edu.fscj.cop3024c.seniorhelper.service;
+/*package edu.fscj.cop3024c.seniorhelper.service;
 
 import edu.fscj.cop3024c.seniorhelper.entities.User;
 import edu.fscj.cop3024c.seniorhelper.error.NotFoundException;
@@ -122,4 +122,4 @@ public class AuthService {
             userRepository.save(senior2);
         }
     }
-}
+}*/

@@ -1,14 +1,20 @@
 package edu.fscj.cop3024c.seniorhelper.model;
 
+import java.util.Set;
+
 public class UserDto {
+    private Set<String> appointmentTitles;
     private Integer id;
     private String username;
+    private String password;
     private String role;
 
-    public UserDto(Integer id, String username, String role) {
+    public UserDto() {}
+    public UserDto(Integer id, String username, String role, Set<String> appointmentTitles) {
         this.id = id;
         this.username = username;
         this.role = role;
+        this.appointmentTitles =appointmentTitles;
     }
 
     public Integer getId() { return id; }
@@ -19,4 +25,10 @@ public class UserDto {
 
     public String getRole() { return role; }
     public void setRole(String role) { this.role = role; }
+
+    public Set<String> setAppointmentTitles() { return appointmentTitles; }
+    public Set<String> getAppointmentTitles() { return appointmentTitles; }
+
+    public String getPassword() { return password; }
+    public void setPassword(String password) { this.password = password; }
 }

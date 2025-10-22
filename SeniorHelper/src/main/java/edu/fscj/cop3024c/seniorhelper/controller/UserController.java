@@ -1,42 +1,46 @@
 package edu.fscj.cop3024c.seniorhelper.controller;
 
-import org.springframework.web.bind.annotation.*;
-
 import edu.fscj.cop3024c.seniorhelper.entities.User;
-import java.util.ArrayList;
+import edu.fscj.cop3024c.seniorhelper.model.UserDto;
+import edu.fscj.cop3024c.seniorhelper.service.UserService;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
 import java.util.List;
-import java.util.concurrent.atomic.AtomicInteger;
 
 @RestController
-@RequestMapping("/users")
+@RequestMapping("/api/users")
 public class UserController {
 
-    private List<User> users = new ArrayList<>();
-    private AtomicInteger idCounter = new AtomicInteger(0);
+    @Autowired
+    private UserService userService;
 
-    // List all users
+
+    @CrossOrigin(origins = {"http://example.com", "http://localhost"})
     @GetMapping
-    public List<User> getAllUsers() {
-        return users;
+    public List<UserDto> getAllUsers() {
+        return userService.findAll();
     }
 
-    // Create a new user
+
+    @GetMapping("/{id}")
+    public UserDto getUserById(@PathVariable Integer id) {
+        return userService.findById(id);
+    }
+    // POST /api/users  (return 201 Created)
     @PostMapping
-    public User createUser(@RequestBody User user) {
-        user.setId(idCounter.incrementAndGet()); // assign unique ID
-        users.add(user);
-        return user;
+    public UserDto createUser(@RequestBody UserDto dto) {
+        User savedUser = UserService.save(dto);
+        return UserService.convertToDTO(savedUser);
     }
 
-    // Delete a user by ID
+    @PutMapping("/{id}")
+    public UserDto updateUser(@PathVariable Integer id, @RequestBody UserDto userDTO) {
+        return userService.updateUser(id, userDTO);
+    }
     @DeleteMapping("/{id}")
-    public String deleteUser(@PathVariable int id) {
-        boolean removed = users.removeIf(u -> u.getId() == id);
-        if (removed) {
-            return "Deleted user with ID " + id;
-        } else {
-            return "User with ID " + id + " not found.";
-        }
+    public ResponseEntity<Void> deleteUser(@PathVariable Integer id) {
+        userService.deleteById(id);
+        return ResponseEntity.noContent().build();
     }
 }
-

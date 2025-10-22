@@ -1,4 +1,4 @@
-package edu.fscj.cop3024c.seniorhelper.controller;
+/*package edu.fscj.cop3024c.seniorhelper.controller;
 
 import edu.fscj.cop3024c.seniorhelper.entities.User;
 import edu.fscj.cop3024c.seniorhelper.model.LoginRequest;
@@ -58,4 +58,4 @@ public class AuthController {
     public ResponseEntity<List<User>> listUsers() {
         return ResponseEntity.ok(authService.findAll());
     }
-}
+}*/
