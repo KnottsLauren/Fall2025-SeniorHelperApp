@@ -70,8 +70,9 @@ public class QuizController {
             @PathVariable Long moduleId,
             @PathVariable Long lessonId,
             @PathVariable Long quizId,
-            @RequestHeader(name = "X-AUTH-TOKEN", required = false) String token
-    ) {
+           // @RequestHeader(name = "X-AUTH-TOKEN", required = false) String token
+    )
+    /*{
         User me = authService.me(token);
         quizService.completeQuiz(moduleId, lessonId, quizId, me);
         return ResponseEntity.noContent().build();

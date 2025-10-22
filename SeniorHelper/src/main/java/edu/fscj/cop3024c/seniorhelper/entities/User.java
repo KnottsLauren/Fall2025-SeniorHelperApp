@@ -3,7 +3,13 @@ package edu.fscj.cop3024c.seniorhelper.entities;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import edu.fscj.cop3024c.seniorhelper.enums.Role;
 import jakarta.persistence.*;
+import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Past;
+import jakarta.validation.constraints.Size;
+import java.util.LinkedHashSet;
+import java.time.LocalDate;
+import java.util.Set;
 
 @Entity
 @Table(name = "users", uniqueConstraints = @UniqueConstraint(columnNames = "username"))
@@ -26,15 +32,49 @@ public class User {
     @Enumerated(EnumType.STRING)
     @Column(nullable = false)
     private Role role;
+    @Column
+    @Size(max = 60)
+    private String firstName;//optional
 
+    @Column
+    @Size(max = 60)
+    private String lastName;//optional
+
+    @Column
+    @Email
+    @Size(max = 120)
+    private String email; // optional
+
+    @Column
+    @Size(max = 25)
+    private String phone; // optional
+
+    @Column
+    @Past
+    private LocalDate dateOfBirth; // optional
+
+    @Column
+    @Size(max = 500)
+    private String notes; // optional
+
+    @Column
+    private String storedHash;
+
+    @Column
+    private String storedSalt;
+    // Constructors
     public User() {}
-
-    public User(Integer id, String username, String password, Role role) {
-        this.id = id;
+    public User(String username, String storedHash, String storedSalt) {
         this.username = username;
-        this.password = password;
-        this.role = role;
+        this.storedHash = storedHash;
+        this.storedSalt = storedSalt;
     }
+
+    @ManyToMany(fetch = FetchType.EAGER)
+    @JoinTable(name = "user_appointments",
+            joinColumns = @JoinColumn(name = "user_id"),
+            inverseJoinColumns = @JoinColumn(name = "apt_id"))
+    private Set<Appointment> appointments = new LinkedHashSet<>();
 
     public Integer getId() { return id; }
     public void setId(Integer id) { this.id = id; }
@@ -45,7 +85,15 @@ public class User {
     public String getPassword() { return password; }
     public void setPassword(String password) { this.password = password; }
 
-    public void setAppointments(Set<Appointment> appointments) {
+
+    public Role getRole() { return role; }
+    public void setRole(Role role) { this.role = role; }
+
+    public Set<Appointment> getAppointments() {
+        return appointments;
+    }
+
+    public void setAppointment(Set<Appointment> appointments) {
         this.appointments = appointments;
     }
     public String getFirstName() { return firstName; }
