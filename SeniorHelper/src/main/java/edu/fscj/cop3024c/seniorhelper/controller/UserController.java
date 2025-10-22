@@ -8,32 +8,38 @@ import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
 @RestController
-@RequestMapping("/users")
+@RequestMapping("/api/users")
 public class UserController {
 
-    private final UserRepository repo;
+    @Autowired
+    private UserService userService;
 
-    public UserController(UserRepository repo) {
-        this.repo = repo;
-    }
 
+    @CrossOrigin(origins = {"http://example.com", "http://localhost"})
     @GetMapping
-    public List<User> getAll() {
-        return repo.findAll();
+    public List<UserDto> getAllUsers() {
+        return userService.findAll();
     }
 
+
+    @GetMapping("/{id}")
+    public UserDto getUserById(@PathVariable Integer id) {
+        return userService.findById(id);
+    }
+    // POST /api/users  (return 201 Created)
     @PostMapping
-    public ResponseEntity<User> create(@RequestBody User user) {
-        User saved = repo.save(user);
-        return ResponseEntity.status(HttpStatus.CREATED).body(saved);
+    public UserDto createUser(@RequestBody UserDto dto) {
+        User savedUser = UserService.save(dto);
+        return UserService.convertToDTO(savedUser);
     }
 
+    @PutMapping("/{id}")
+    public UserDto updateUser(@PathVariable Integer id, @RequestBody UserDto userDTO) {
+        return userService.updateUser(id, userDTO);
+    }
     @DeleteMapping("/{id}")
-    public ResponseEntity<Void> delete(@PathVariable Integer id) {
-        if (!repo.existsById(id)) {
-            return ResponseEntity.notFound().build();
-        }
-        repo.deleteById(id);
+    public ResponseEntity<Void> deleteUser(@PathVariable Integer id) {
+        userService.deleteById(id);
         return ResponseEntity.noContent().build();
     }
 }

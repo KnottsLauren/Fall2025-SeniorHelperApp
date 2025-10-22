@@ -1,4 +1,4 @@
-package edu.fscj.cop3024c.seniorhelper.service;
+/*package edu.fscj.cop3024c.seniorhelper.service;
 
 import edu.fscj.cop3024c.seniorhelper.entities.User;
 import edu.fscj.cop3024c.seniorhelper.enums.Role;
@@ -75,4 +75,4 @@ public class AuthService {
 
         return userRepository.saveAll(Arrays.asList(s1, c1, f1, a1));
     }
-}
+}*/
