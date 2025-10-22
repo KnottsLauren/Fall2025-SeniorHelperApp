@@ -9,7 +9,7 @@ public class UserDto {
     private Integer id;
     private String username;
     private String password;
-
+    private Role role;
 
     public UserDto() {}
     public UserDto(Integer id, String username, Role role, Set<String> appointmentTitles) {
@@ -28,7 +28,8 @@ public class UserDto {
     public Role getRole() { return role; }
     public void setRole(Role role) { this.role = role; }
 
-    public Set<String> setAppointmentTitles() { return appointmentTitles; }
+    public void setAppointmentTitles(Set<String> appointmentTitles) { this.appointmentTitles = appointmentTitles; }
+    // Old version. public Set<String> setAppointmentTitles() { return appointmentTitles; }
     public Set<String> getAppointmentTitles() { return appointmentTitles; }
 
     public String getPassword() { return password; }

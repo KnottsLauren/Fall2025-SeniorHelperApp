@@ -32,8 +32,8 @@ public class UserController {
     // POST /api/users  (return 201 Created)
     @PostMapping
     public UserDto createUser(@RequestBody UserDto dto) {
-        User savedUser = UserService.save(dto);
-        return UserService.convertToDTO(savedUser);
+        User savedUser = userService.save(dto);
+        return userService.convertToDTO(savedUser);
     }
 
     @PutMapping("/{id}")
