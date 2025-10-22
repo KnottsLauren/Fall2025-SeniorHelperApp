@@ -25,17 +25,23 @@ public class ProgressController {
     @GetMapping("/progress")
     public ResponseEntity<OverallProgressDto> overallProgress(
             @RequestHeader(name = AUTH_HEADER, required = false) String token) {
-        User me = authService.me(token);
+
+        // Require a valid user for this token (throws 401 if invalid/missing)
+        User me = authService.requireUserByToken(token);
+
         return ResponseEntity.ok(progressService.overall(me));
     }
 
-    // Mark a lesson complete (idempotent) → 204 No Content
+    // Mark a lesson complete → 204 No Content
     @PostMapping("/modules/{moduleId}/lessons/{lessonId}/complete")
     public ResponseEntity<Void> completeLesson(
             @PathVariable Long moduleId,
             @PathVariable Long lessonId,
             @RequestHeader(name = AUTH_HEADER, required = false) String token) {
-        User me = authService.me(token);
+
+        // Require a valid user for this token
+        User me = authService.requireUserByToken(token);
+
         progressService.complete(moduleId, lessonId, me);
         return ResponseEntity.noContent().build();
     }
