@@ -1,111 +1,49 @@
 package edu.fscj.cop3024c.seniorhelper.entities;
 
+import com.fasterxml.jackson.annotation.JsonProperty;
+import edu.fscj.cop3024c.seniorhelper.enums.Role;
 import jakarta.persistence.*;
-import jakarta.validation.constraints.*;
-
-import java.time.Instant;
-import java.time.LocalDate;
-import java.util.LinkedHashSet;
-import java.util.List;
-import java.util.Set;
+import jakarta.validation.constraints.NotBlank;
 
 @Entity
-@Table(name = "users")
+@Table(name = "users", uniqueConstraints = @UniqueConstraint(columnNames = "username"))
 public class User {
+
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @Column(name = "user_id", nullable = false)
+    @JsonProperty(access = JsonProperty.Access.READ_ONLY) // id is server-managed
     private Integer id;
 
-    @NotNull
-    @Column(name = "password", nullable = false, length = Integer.MAX_VALUE)
-    private String password;
-
-    @NotNull
-    @Column(name = "username", nullable = false, length = Integer.MAX_VALUE)
+    @NotBlank
+    @Column(nullable = false)
     private String username;
 
-    @Column(name = "role", length = Integer.MAX_VALUE)
-    private String role;
+    @NotBlank
+    @Column(nullable = false)
+    @JsonProperty(access = JsonProperty.Access.WRITE_ONLY) // never send back to clients
+    private String password;
 
-    @Column
-    @Size(max = 60)
-    private String firstName;//optional
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false)
+    private Role role;
 
-    @Column
-    @Size(max = 60)
-    private String lastName;//optional
-
-    @Column
-    @Email
-    @Size(max = 120)
-    private String email; // optional
-
-    @Column
-    @Size(max = 25)
-    private String phone; // optional
-
-    @Column
-    @Past
-    private LocalDate dateOfBirth; // optional
-
-    @Column
-    @Size(max = 500)
-    private String notes; // optional
-
-    @Column
-    private String storedHash;
-
-    @Column
-    private String storedSalt;
-    // Constructors
     public User() {}
-    public User(String username, String storedHash, String storedSalt) {
-        this.username = username;
-        this.storedHash = storedHash;
-        this.storedSalt = storedSalt;
-    }
 
-    @ManyToMany(fetch = FetchType.EAGER)
-    @JoinTable(name = "user_appointments",
-            joinColumns = @JoinColumn(name = "user_id"),
-            inverseJoinColumns = @JoinColumn(name = "apt_id"))
-    private Set<Appointment> appointments = new LinkedHashSet<>();
-    public Integer getId() {
-        return id;
-    }
-
-    public void setId(Integer id) {
+    public User(Integer id, String username, String password, Role role) {
         this.id = id;
-    }
-
-    public String getPassword() {
-        return password;
-    }
-
-    public void setPassword(String password) {
-        this.password = password;
-    }
-
-    public String getUsername() {
-        return username;
-    }
-
-    public void setUsername(String username) {
         this.username = username;
-    }
-
-    public String getRole() {
-        return role;
-    }
-
-    public void setRole(String role) {
+        this.password = password;
         this.role = role;
     }
 
-    public Set<Appointment> getAppointments() {
-        return appointments;
-    }
+    public Integer getId() { return id; }
+    public void setId(Integer id) { this.id = id; }
+
+    public String getUsername() { return username; }
+    public void setUsername(String username) { this.username = username; }
+
+    public String getPassword() { return password; }
+    public void setPassword(String password) { this.password = password; }
 
     public void setAppointments(Set<Appointment> appointments) {
         this.appointments = appointments;
