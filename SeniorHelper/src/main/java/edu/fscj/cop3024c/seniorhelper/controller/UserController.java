@@ -1,7 +1,10 @@
 package edu.fscj.cop3024c.seniorhelper.controller;
 
 import edu.fscj.cop3024c.seniorhelper.entities.User;
+import edu.fscj.cop3024c.seniorhelper.model.UserDto;
 import edu.fscj.cop3024c.seniorhelper.repository.UserRepository;
+import edu.fscj.cop3024c.seniorhelper.service.UserService;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.*;
 import org.springframework.web.bind.annotation.*;
 
