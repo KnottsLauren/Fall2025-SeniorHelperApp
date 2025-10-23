@@ -4,6 +4,7 @@ import jakarta.persistence.*;
 import java.util.LinkedHashSet;
 import java.util.Set;
 import edu.fscj.cop3024c.seniorhelper.enums.Role;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 
 @Entity
 @Table(name = "users") // avoid 'user' in postgreSQL
@@ -17,11 +18,14 @@ public class User {
     private String username;
 
     @Enumerated(EnumType.STRING)
+    @Column(nullable = false)
     private Role role;
 
+    @JsonIgnore
     @Column(name = "salt", nullable = true)
     private String salt;
 
+    @JsonIgnore
     @Column(name = "hash", nullable = true)
     private String hash;
 

@@ -93,11 +93,6 @@ public class AuthService {
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.UNAUTHORIZED, "Invalid or missing token"));
     }
 
-    @Transactional(readOnly = true)
-    public java.util.List<User> findAll() {
-        return userRepository.findAll();
-    }
-
     // ---------- Internals ----------
     private String issueTokenForUser(String username) {
         String token = UUID.randomUUID().toString();

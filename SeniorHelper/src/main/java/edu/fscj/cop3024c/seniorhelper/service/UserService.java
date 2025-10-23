@@ -50,6 +50,7 @@ public class UserService {
                 .orElseThrow(() -> new NotFoundException(id));
     }
 
+    @Transactional
     public User save(UserDto dto) {
         User user = new User();
         user.setUsername(dto.getUsername());
@@ -99,6 +100,7 @@ public class UserService {
         return convertToDTO(updatedUser);
     }
 
+    @Transactional
     public void deleteById(Integer id) {
         if (!userRepository.existsById(id)) {
             throw new NotFoundException(id);
