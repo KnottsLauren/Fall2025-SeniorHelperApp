@@ -13,14 +13,15 @@ public class CareLink {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Integer id;
 
-    @ManyToOne(optional = false)
+    @ManyToOne(optional = false, fetch = FetchType.EAGER)
     @JoinColumn(name = "caregiver_id", nullable = false)
     private User caregiver;
 
-    @ManyToOne(optional = false)
+    @ManyToOne(optional = false, fetch = FetchType.EAGER)
     @JoinColumn(name = "senior_id", nullable = false)
     private User senior;
 
+    // Getters / Setters
     public Integer getId() { return id; }
     public void setId(Integer id) { this.id = id; }
 

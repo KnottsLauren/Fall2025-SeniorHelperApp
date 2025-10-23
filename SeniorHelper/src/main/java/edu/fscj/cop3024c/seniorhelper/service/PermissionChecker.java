@@ -42,6 +42,9 @@ public class PermissionChecker {
         if (u.getRole() == Role.CAREGIVER) {
             return links.existsByCaregiver_IdAndSenior_Id(u.getId(), seniorId);
         }
+        if (u.getRole() == Role.FAMILY) {
+            return links.existsByCaregiver_IdAndSenior_Id(u.getId(), seniorId);
+        }
         return false;
     }
 
