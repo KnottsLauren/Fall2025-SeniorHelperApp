@@ -1,11 +1,11 @@
 -- =========================
 -- Users (seniors, caregiver, admin)
 -- =========================
-INSERT INTO users (username, password, role) VALUES
-      ('john_senior',   'password123', 'SENIOR'),
-      ('alice_senior',  'password123', 'SENIOR'),
-      ('mary_caregiver','password123', 'CAREGIVER'),
-      ('admin_tom',     'adminpass',   'ADMIN');
+-- INSERT INTO users (username, password, role) VALUES
+--       ('john_senior',   'password123', 'SENIOR'),
+--       ('alice_senior',  'password123', 'SENIOR'),
+--       ('mary_caregiver','password123', 'CAREGIVER'),
+--       ('admin_tom',     'adminpass',   'ADMIN');
 
 -- =========================
 -- Modules (2)
@@ -146,15 +146,15 @@ INSERT INTO answers (text, correct, question_id) VALUES
 -- =========================
 -- Lesson Completions
 -- =========================
-INSERT INTO lesson_completions (user_id, lesson_id, completed_at)
-VALUES
-    -- John finishes both Module 1 lessons
-    (1, 1, CURRENT_TIMESTAMP - INTERVAL '5 days'),
-    (1, 2, CURRENT_TIMESTAMP - INTERVAL '4 days'),
-
-    -- John starts Module 2 Lesson 1
-    (1, 3, CURRENT_TIMESTAMP - INTERVAL '1 day'),
-
-    -- Alice completes Module 1 Lesson 1 and Module 2 Lesson 1
-    (2, 1, CURRENT_TIMESTAMP - INTERVAL '3 days'),
-    (2, 3, CURRENT_TIMESTAMP - INTERVAL '2 days');
+-- INSERT INTO lesson_completions (user_id, lesson_id, completed_at)
+-- VALUES
+--     -- John finishes both Module 1 lessons
+--     (1, 1, CURRENT_TIMESTAMP - INTERVAL '5 days'),
+--     (1, 2, CURRENT_TIMESTAMP - INTERVAL '4 days'),
+--
+--     -- John starts Module 2 Lesson 1
+--     (1, 3, CURRENT_TIMESTAMP - INTERVAL '1 day'),
+--
+--     -- Alice completes Module 1 Lesson 1 and Module 2 Lesson 1
+--     (2, 1, CURRENT_TIMESTAMP - INTERVAL '3 days'),
+--     (2, 3, CURRENT_TIMESTAMP - INTERVAL '2 days');

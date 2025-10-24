@@ -5,87 +5,107 @@ import edu.fscj.cop3024c.seniorhelper.model.AppointmentDto;
 import edu.fscj.cop3024c.seniorhelper.model.AppointmentMapper;
 import edu.fscj.cop3024c.seniorhelper.service.AppointmentService;
 import edu.fscj.cop3024c.seniorhelper.service.PermissionChecker;
-import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
-import org.springframework.web.server.ResponseStatusException;
-
-import jakarta.validation.Valid;
+import edu.fscj.cop3024c.seniorhelper.service.AuthService;
 import java.util.List;
 import java.util.stream.Collectors;
 
 @RestController
 @RequestMapping("/api/appointments")
 public class AppointmentController {
+    private static final String AUTH_HEADER = "X-AUTH-TOKEN";
 
     private final AppointmentService appointments;
-    private final PermissionChecker permissionChecker;
+    private final PermissionChecker permissions;
+    private final AuthService authService;
 
-    public AppointmentController(AppointmentService appointments, PermissionChecker permissionChecker) {
+    public AppointmentController(AppointmentService appointments,
+                                 PermissionChecker permissions,
+                                 AuthService authService) {
         this.appointments = appointments;
-        this.permissionChecker = permissionChecker;
-    }
-
-    private void requireView(Integer requesterId, Integer seniorId) {
-        if (!permissionChecker.hasViewPermission(requesterId, seniorId)) {
-            throw new ResponseStatusException(HttpStatus.FORBIDDEN, "Not authorized to view this senior");
-        }
+        this.permissions = permissions;
+        this.authService = authService;
     }
 
     private void requireManage(Integer requesterId, Integer seniorId) {
-        if (!permissionChecker.hasManageAppointmentPermission(requesterId, seniorId)) {
-            throw new ResponseStatusException(HttpStatus.FORBIDDEN, "Not authorized to manage this senior’s appointments");
+        if (!permissions.canManageAppointment(requesterId, seniorId)) {
+            throw new org.springframework.web.server.ResponseStatusException(
+                    org.springframework.http.HttpStatus.FORBIDDEN, "Not allowed");
         }
     }
 
-    /** List appointments for a senior*/
+    private void requireView(Integer requesterId, Integer seniorId) {
+        if (!permissions.canViewSenior(requesterId, seniorId)) {
+            throw new org.springframework.web.server.ResponseStatusException(
+                    org.springframework.http.HttpStatus.FORBIDDEN, "Not allowed");
+        }
+    }
+
+    // ---------- LIST (token-based) ----------
     @GetMapping
     public List<AppointmentDto> list(
             @RequestParam Integer seniorId,
-            @RequestParam Integer requesterId
+            @RequestHeader(AUTH_HEADER) String token
     ) {
+        Integer requesterId = authService.requireUserByToken(token).getId();
         requireView(requesterId, seniorId);
-        List<Appointment> list = appointments.findBySeniorId(seniorId);
-        return list.stream().map(AppointmentMapper::toDto).collect(Collectors.toList());
+        return appointments.findBySeniorId(seniorId)
+                .stream()
+                .map(AppointmentMapper::toDto)
+                .collect(Collectors.toList());
     }
 
-    /** Create an appointment for a senior*/
+    // ---------- CREATE (token-based) ----------
     @PostMapping
-    @ResponseStatus(HttpStatus.CREATED)
     public AppointmentDto create(
             @RequestParam Integer seniorId,
-            @RequestParam Integer requesterId,
-            @Valid @RequestBody AppointmentDto body
+            @RequestHeader(AUTH_HEADER) String token,
+            @RequestBody AppointmentDto body
     ) {
+        Integer requesterId = authService.requireUserByToken(token).getId();
         requireManage(requesterId, seniorId);
-        Appointment entity = AppointmentMapper.toEntity(body);   // senior set in service
-        Appointment saved = appointments.create(seniorId, entity);
-        return AppointmentMapper.toDto(saved);
+        var created = appointments.create(seniorId, dtoToEntityForCreate(body));
+        return AppointmentMapper.toDto(created);
     }
 
-    /** Update an appointment */
+    // ---------- UPDATE (token-based) ----------
     @PutMapping("/{appointmentId}")
     public AppointmentDto update(
             @PathVariable Integer appointmentId,
             @RequestParam Integer seniorId,
-            @RequestParam Integer requesterId,
-            @Valid @RequestBody AppointmentDto body
+            @RequestHeader(AUTH_HEADER) String token,
+            @RequestBody AppointmentDto body
     ) {
+        Integer requesterId = authService.requireUserByToken(token).getId();
         requireManage(requesterId, seniorId);
-        // Service enforces ownership; we just pass the entity fields along
-        Appointment updatedFields = AppointmentMapper.toEntity(body);
-        Appointment saved = appointments.update(appointmentId, seniorId, updatedFields);
-        return AppointmentMapper.toDto(saved);
+        var updated = appointments.update(appointmentId, seniorId, dtoToEntityForUpdate(body));
+        return AppointmentMapper.toDto(updated);
     }
 
-    /** Delete an appointment */
+    // ---------- DELETE (token-based) ----------
     @DeleteMapping("/{appointmentId}")
-    @ResponseStatus(HttpStatus.NO_CONTENT)
+    @ResponseStatus(org.springframework.http.HttpStatus.NO_CONTENT)
     public void delete(
             @PathVariable Integer appointmentId,
             @RequestParam Integer seniorId,
-            @RequestParam Integer requesterId
+            @RequestHeader(AUTH_HEADER) String token
     ) {
+        Integer requesterId = authService.requireUserByToken(token).getId();
         requireManage(requesterId, seniorId);
         appointments.delete(appointmentId, seniorId);
+    }
+
+    // ---------- Mapping helpers ----------
+    private Appointment dtoToEntityForCreate(AppointmentDto dto) {
+        var a = new Appointment();
+        AppointmentMapper.copyUpdateFields(a, dto);
+        // senior is set in the service to ensure the link is valid
+        return a;
+    }
+
+    private Appointment dtoToEntityForUpdate(AppointmentDto dto) {
+        var a = new Appointment();
+        AppointmentMapper.copyUpdateFields(a, dto);
+        return a;
     }
 }

@@ -3,7 +3,6 @@ package edu.fscj.cop3024c.seniorhelper.entities;
 import jakarta.persistence.*;
 import org.hibernate.annotations.OnDelete;
 import org.hibernate.annotations.OnDeleteAction;
-
 import java.time.Instant;
 
 @Entity
@@ -18,13 +17,14 @@ public class LessonCompletion {
     @Column(name = "completion_id", nullable = false)
     private Integer id;
 
-    @ManyToOne(fetch = FetchType.LAZY)
+    @ManyToOne(fetch = FetchType.EAGER)
     @JoinColumn(name = "user_id", nullable = false)
+    @org.hibernate.annotations.OnDelete(action = org.hibernate.annotations.OnDeleteAction.CASCADE)
     private User user;
 
     @ManyToOne(fetch = FetchType.EAGER, optional = false)
     @JoinColumn(name = "lesson_id", nullable = false)
-    @OnDelete(action = OnDeleteAction.CASCADE)   // <- DB will remove completions when lesson is deleted
+    @OnDelete(action = OnDeleteAction.CASCADE)
     private Lesson lesson;
 
     @Column(name = "completed_at", nullable = false, updatable = false)

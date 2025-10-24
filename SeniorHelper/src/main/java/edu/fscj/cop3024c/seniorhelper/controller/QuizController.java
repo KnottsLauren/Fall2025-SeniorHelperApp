@@ -64,17 +64,4 @@ public class QuizController {
         quizService.deleteQuiz(moduleId, lessonId, quizId);
         return ResponseEntity.noContent().build();
     }
-    // 6. Complete Quiz
-    @PostMapping("/{quizId}/complete")
-    public ResponseEntity<Void> completeQuiz(
-            @PathVariable Long moduleId,
-            @PathVariable Long lessonId,
-            @PathVariable Long quizId,
-           // @RequestHeader(name = "X-AUTH-TOKEN", required = false) String token
-    )
-    /*{
-        User me = authService.me(token);
-        quizService.completeQuiz(moduleId, lessonId, quizId, me);
-        return ResponseEntity.noContent().build();
-    }
 }

@@ -2,10 +2,8 @@ package edu.fscj.cop3024c.seniorhelper.entities;
 
 import jakarta.persistence.*;
 import java.time.LocalDateTime;
-// import java.util.LinkedHashSet;
-// import java.util.Set;
-
-import edu.fscj.cop3024c.seniorhelper.entities.User;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
 
 @Entity
 @Table(name = "appointments")
@@ -16,25 +14,25 @@ public class Appointment {
     @Column(name = "apt_id", nullable = false)
     private Integer id;
 
+    @NotBlank
     @Column(name = "title", length = 255)
     private String title;
 
     @Column(name = "notes", length = 1000)
     private String notes;
 
+    @NotNull
     @Column(name = "start")
     private LocalDateTime start;
 
+    @NotNull
     @Column(name = "\"end\"")
     private LocalDateTime end;
 
     @Column(name = "location", length = 255)
     private String location;
 
-    // @ManyToMany(mappedBy = "appointments")
-    // private Set<User> appointments = new LinkedHashSet<>();
-
-    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @ManyToOne(fetch = FetchType.EAGER, optional = false)
     @JoinColumn(name = "senior_id", nullable = false)
     private User senior;
 
@@ -71,9 +69,6 @@ public class Appointment {
 
     public String getLocation() { return location; }
     public void setLocation(String location) { this.location = location; }
-
-    // public Set<User> getUsers() { return appointments; }
-    // public void setUsers(Set<User> users) { this.appointments = users; }
 
     public User getSenior() { return senior; }
     public void setSenior(User senior) { this.senior = senior; }
