@@ -121,13 +121,13 @@ public class UserService {
     private static final int KEY_LENGTH = 256; // bits
     private static final int SALT_LEN_BYTES = 32;
 
-    private String generateSalt() {
+    public static String generateSalt() {
         byte[] salt = new byte[SALT_LEN_BYTES];
         new SecureRandom().nextBytes(salt);
         return Base64.getEncoder().encodeToString(salt);
     }
 
-    private String hashPassword(String password, String base64Salt) {
+    public static String hashPassword(String password, String base64Salt) {
         try {
             char[] chars = password.toCharArray();
             byte[] salt = Base64.getDecoder().decode(base64Salt);
