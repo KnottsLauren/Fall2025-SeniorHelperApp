@@ -1,6 +1,7 @@
 package edu.fscj.cop3024c.seniorhelper.model;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
+import io.swagger.v3.oas.annotations.media.Schema;
 import java.time.LocalDateTime;
 
 public class AppointmentDto {
@@ -8,14 +9,14 @@ public class AppointmentDto {
     @JsonProperty(access = JsonProperty.Access.READ_ONLY)
     private Integer id;
 
+    // schema read-only so that it doesn't show up in the swagger request body
+    @Schema(accessMode = Schema.AccessMode.READ_ONLY)
     private Integer seniorId;
     private String title;
     private String notes;
     private String location;
     private LocalDateTime start;
     private LocalDateTime end;
-
-    public AppointmentDto() {}
 
     public AppointmentDto(Integer id, Integer seniorId, String title, String notes,
                           String location, LocalDateTime start, LocalDateTime end) {
@@ -31,9 +32,6 @@ public class AppointmentDto {
     // getters & setters
     public Integer getId() { return id; }
     public void setId(Integer id) { this.id = id; }
-
-    public Integer getSeniorId() { return seniorId; }
-    public void setSeniorId(Integer seniorId) { this.seniorId = seniorId; }
 
     public String getTitle() { return title; }
     public void setTitle(String title) { this.title = title; }
