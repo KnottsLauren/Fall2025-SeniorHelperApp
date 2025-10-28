@@ -8,12 +8,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.server.ResponseStatusException;
-import javax.crypto.SecretKeyFactory;
-import javax.crypto.spec.PBEKeySpec;
-import java.security.NoSuchAlgorithmException;
-import java.security.spec.InvalidKeySpecException;
 import java.time.Instant;
-import java.util.Base64;
 import java.util.Map;
 import java.util.Optional;
 import java.util.UUID;
@@ -30,10 +25,6 @@ public class AuthService {
 
     // 12 hours TTL
     private static final long TOKEN_TTL_MS = 12L * 60 * 60 * 1000;
-
-    // PBKDF2 params (matches what you're already using in UserService)
-    private static final int ITERATIONS = 65536;
-    private static final int KEY_LENGTH = 256; // bits
 
     public AuthService(UserRepository userRepository) {
         this.userRepository = userRepository;
@@ -54,7 +45,7 @@ public class AuthService {
             throw new ResponseStatusException(HttpStatus.UNAUTHORIZED, "Account not password-enabled");
         }
         // Hash incoming password with stored salt and compare
-        String computedHash = hashPassword(password, user.getSalt());
+        String computedHash = UserService.hashPassword(password, user.getSalt());
         if (!computedHash.equals(user.getHash())) {
             throw new ResponseStatusException(HttpStatus.UNAUTHORIZED, "Invalid credentials");
         }
@@ -93,24 +84,10 @@ public class AuthService {
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.UNAUTHORIZED, "Invalid or missing token"));
     }
 
-    // ---------- Internals ----------
     private String issueTokenForUser(String username) {
         String token = UUID.randomUUID().toString();
         tokenToUser.put(token, username);
         tokenExpiry.put(token, Instant.now().toEpochMilli() + TOKEN_TTL_MS);
         return token;
-    }
-
-    private String hashPassword(String password, String base64Salt) {
-        try {
-            char[] chars = password.toCharArray();
-            byte[] salt = Base64.getDecoder().decode(base64Salt);
-            PBEKeySpec spec = new PBEKeySpec(chars, salt, ITERATIONS, KEY_LENGTH);
-            SecretKeyFactory skf = SecretKeyFactory.getInstance("PBKDF2WithHmacSHA1");
-            byte[] hash = skf.generateSecret(spec).getEncoded();
-            return Base64.getEncoder().encodeToString(hash);
-        } catch (NoSuchAlgorithmException | InvalidKeySpecException e) {
-            throw new RuntimeException("Password hashing failed", e);
-        }
     }
 }
