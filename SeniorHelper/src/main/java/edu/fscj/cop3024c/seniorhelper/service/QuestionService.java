@@ -21,92 +21,67 @@ import java.util.stream.Collectors;
 public class QuestionService {
 
     @Autowired private ModuleRepository moduleRepository;
-    @Autowired private LessonRepository lessonRepository;
+//    @Autowired private LessonRepository lessonRepository;
     @Autowired private QuizRepository quizRepository;
     @Autowired private QuestionRepository questionRepository;
     @Autowired private AnswerService answerService;
 
-    public QuestionService(ModuleRepository moduleRepository, LessonRepository lessonRepository,
-                           QuizRepository quizRepository, QuestionRepository questionRepository,
-                           AnswerService answerService) {
+    public QuestionService(ModuleRepository moduleRepository, QuizRepository quizRepository,
+                           QuestionRepository questionRepository, AnswerService answerService) {
         this.moduleRepository = moduleRepository;
-        this.lessonRepository = lessonRepository;
         this.quizRepository = quizRepository;
         this.questionRepository = questionRepository;
         this.answerService = answerService;
     }
-    // 1. Create a new question.
+
     @Transactional
-    public QuestionDto createQuestion(Long moduleId, Long lessonId,
-                                      Long quizId, QuestionDto questionDto) {
-        verifyModuleLessonQuiz(moduleId, lessonId, quizId);
-        Quiz quiz = quizRepository.findById(quizId)
-                .orElseThrow(() -> new NotFoundException("Quiz not found"));
+    public QuestionDto createQuestion(Long moduleId, QuestionDto dto) {
+        Quiz quiz = verifyModuleQuiz(moduleId);
 
         Question question = new Question();
-        question.setText(questionDto.getText());
+        question.setText(dto.getText());
         question.setQuiz(quiz);
-        question = questionRepository.save(question);
-        return convertToDto(question);
+        Question saved = questionRepository.save(question);
+        return convertToDto(saved);
     }
-    // 2. Retrieve all questions.
+
     @Transactional(readOnly = true)
-    public List<QuestionDto> findAllQuestions(Long moduleId, Long lessonId, Long quizId) {
-        verifyModuleLessonQuiz(moduleId, lessonId, quizId);
-        List<Question> questions = questionRepository.findByQuizId(quizId);
-        return questions.stream()
+    public List<QuestionDto> findAllQuestions(Long moduleId) {
+        Quiz quiz = verifyModuleQuiz(moduleId);
+        return questionRepository.findByQuizId(quiz.getId())
+                .stream()
                 .map(this::convertToDto)
                 .collect(Collectors.toList());
     }
-    // 3. Update a question.
+
     @Transactional
-    public QuestionDto updateQuestion(Long moduleId, Long lessonId, Long quizId,
-                                      Long questionId, QuestionDto questionDto) {
-        Question question = verifyQuestionExists(moduleId, lessonId, quizId, questionId);
-        question.setText(questionDto.getText());
-        question = questionRepository.save(question);
-        return convertToDto(question);
+    public QuestionDto updateQuestion(Long moduleId, Long questionId, QuestionDto dto) {
+        Quiz quiz = verifyModuleQuiz(moduleId);
+        Question question = questionRepository.findByIdAndQuizId(questionId, quiz.getId())
+                .orElseThrow(() -> new NotFoundException("Question not found"));
+
+        question.setText(dto.getText());
+        Question updated = questionRepository.save(question);
+        return convertToDto(updated);
     }
-    // 4. Delete a question.
+
     @Transactional
-    public void deleteQuestion(Long moduleId, Long lessonId, Long quizId, Long questionId) {
-        verifyModuleLessonQuiz(moduleId, lessonId, quizId);
-        Question question = questionRepository.findByIdAndQuizId(questionId, quizId)
-                .orElseThrow(() -> new NotFoundException(
-                        "Question not found with ID: " + questionId));
-        Quiz quiz = question.getQuiz();
-        quiz.getQuestions().remove(question);
+    public void deleteQuestion(Long moduleId, Long questionId) {
+        Quiz quiz = verifyModuleQuiz(moduleId);
+        Question question = questionRepository.findByIdAndQuizId(questionId, quiz.getId())
+                .orElseThrow(() -> new NotFoundException("Question not found"));
+
         questionRepository.delete(question);
     }
-    // Helper methods.
-    private void verifyModuleLessonQuiz(Long moduleId, Long lessonId, Long quizId) {
+
+    private Quiz verifyModuleQuiz(Long moduleId) {
         Module module = moduleRepository.findById(moduleId)
-                .orElseThrow(() -> new NotFoundException(
-                        "Module not found with ID: " + moduleId));
-        Lesson lesson = lessonRepository.findById(lessonId)
-                .orElseThrow(() -> new NotFoundException(
-                        "Lesson not found with ID: " + lessonId));
-        Quiz quiz = quizRepository.findById(quizId)
-                .orElseThrow(() -> new NotFoundException(
-                        "Quiz not found with ID: " + quizId));
+                .orElseThrow(() -> new NotFoundException("Module not found"));
 
-        if(!lesson.getModule().getId().equals(module.getId())) {
-            throw new NotFoundException("Lesson does not belong to the module;");
-        }
-        if(!quiz.getLesson().getId().equals(lesson.getId())) {
-            throw new NotFoundException("Quiz does not belong to the lesson.");
-        }
+        return quizRepository.findByModuleId(module.getId())
+                .orElseThrow(() -> new NotFoundException("Quiz not found for module"));
     }
-    private Question verifyQuestionExists(Long moduleId, Long lessonId, Long quizId, Long questionId) {
-        verifyModuleLessonQuiz(moduleId, lessonId, quizId);
-        Question question = questionRepository.findById(questionId)
-                .orElseThrow(() -> new NotFoundException("Question not found with ID: " + questionId));
 
-        if(!question.getQuiz().getId().equals(quizId)) {
-            throw new NotFoundException("Question does not belong to the quiz.");
-        }
-        return question;
-    }
     public QuestionDto convertToDto(Question question) {
         QuestionDto dto = new QuestionDto();
         dto.setId(question.getId());
@@ -119,4 +94,78 @@ public class QuestionService {
         );
         return dto;
     }
+
+    // 1. Create a new question.
+//    @Transactional
+//    public QuestionDto createQuestion(Long moduleId, Long lessonId,
+//                                      Long quizId, QuestionDto questionDto) {
+//        verifyModuleLessonQuiz(moduleId, lessonId, quizId);
+//        Quiz quiz = quizRepository.findById(quizId)
+//                .orElseThrow(() -> new NotFoundException("Quiz not found"));
+//
+//        Question question = new Question();
+//        question.setText(questionDto.getText());
+//        question.setQuiz(quiz);
+//        question = questionRepository.save(question);
+//        return convertToDto(question);
+//    }
+//    // 2. Retrieve all questions.
+//    @Transactional(readOnly = true)
+//    public List<QuestionDto> findAllQuestions(Long moduleId, Long lessonId, Long quizId) {
+//        verifyModuleLessonQuiz(moduleId, lessonId, quizId);
+//        List<Question> questions = questionRepository.findByQuizId(quizId);
+//        return questions.stream()
+//                .map(this::convertToDto)
+//                .collect(Collectors.toList());
+//    }
+//    // 3. Update a question.
+//    @Transactional
+//    public QuestionDto updateQuestion(Long moduleId, Long lessonId, Long quizId,
+//                                      Long questionId, QuestionDto questionDto) {
+//        Question question = verifyQuestionExists(moduleId, lessonId, quizId, questionId);
+//        question.setText(questionDto.getText());
+//        question = questionRepository.save(question);
+//        return convertToDto(question);
+//    }
+//    // 4. Delete a question.
+//    @Transactional
+//    public void deleteQuestion(Long moduleId, Long lessonId, Long quizId, Long questionId) {
+//        verifyModuleLessonQuiz(moduleId, lessonId, quizId);
+//        Question question = questionRepository.findByIdAndQuizId(questionId, quizId)
+//                .orElseThrow(() -> new NotFoundException(
+//                        "Question not found with ID: " + questionId));
+//        Quiz quiz = question.getQuiz();
+//        quiz.getQuestions().remove(question);
+//        questionRepository.delete(question);
+//    }
+//    // Helper methods.
+//    private void verifyModuleLessonQuiz(Long moduleId, Long lessonId, Long quizId) {
+//        Module module = moduleRepository.findById(moduleId)
+//                .orElseThrow(() -> new NotFoundException(
+//                        "Module not found with ID: " + moduleId));
+//        Lesson lesson = lessonRepository.findById(lessonId)
+//                .orElseThrow(() -> new NotFoundException(
+//                        "Lesson not found with ID: " + lessonId));
+//        Quiz quiz = quizRepository.findById(quizId)
+//                .orElseThrow(() -> new NotFoundException(
+//                        "Quiz not found with ID: " + quizId));
+//
+//        if(!lesson.getModule().getId().equals(module.getId())) {
+//            throw new NotFoundException("Lesson does not belong to the module;");
+//        }
+//        if(!quiz.getLesson().getId().equals(lesson.getId())) {
+//            throw new NotFoundException("Quiz does not belong to the lesson.");
+//        }
+//    }
+//    private Question verifyQuestionExists(Long moduleId, Long lessonId, Long quizId, Long questionId) {
+//        verifyModuleLessonQuiz(moduleId, lessonId, quizId);
+//        Question question = questionRepository.findById(questionId)
+//                .orElseThrow(() -> new NotFoundException("Question not found with ID: " + questionId));
+//
+//        if(!question.getQuiz().getId().equals(quizId)) {
+//            throw new NotFoundException("Question does not belong to the quiz.");
+//        }
+//        return question;
+//    }
+
 }

@@ -17,12 +17,10 @@ public class LessonService {
 
     @Autowired private LessonRepository lessonRepository;
     @Autowired private ModuleRepository moduleRepository;
-    @Autowired QuizService quizService;
 
-    public LessonService(LessonRepository lessonRepository, ModuleRepository moduleRepository, QuizService quizService) {
+    public LessonService(LessonRepository lessonRepository, ModuleRepository moduleRepository) {
         this.lessonRepository = lessonRepository;
         this.moduleRepository = moduleRepository;
-        this.quizService = quizService;
     }
     // 1. Retrieve all lessons within a module.
     @Transactional(readOnly = true)
@@ -87,12 +85,6 @@ public class LessonService {
         dto.setId(lesson.getId());
         dto.setTitle(lesson.getTitle());
         dto.setDescription(lesson.getDescription());
-        dto.setQuizzes(
-                lesson.getQuizzes()
-                        .stream()
-                        .map(quizService::convertToDto)
-                        .collect(Collectors.toList())
-        );
         return dto;
     }
 }

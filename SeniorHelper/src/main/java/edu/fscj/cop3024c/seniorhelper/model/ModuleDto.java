@@ -11,6 +11,7 @@ public class ModuleDto {
 
     private String description;
     private List<LessonDto> lessons;
+    private QuizDto quiz;
 
     // Getters & Setters
     public Long getId() { return id; }
@@ -24,4 +25,7 @@ public class ModuleDto {
 
     public List<LessonDto> getLessons() { return lessons; }
     public void setLessons(List<LessonDto> lessons) { this.lessons = lessons; }
+
+    public QuizDto getQuiz() { return quiz; }
+    public void setQuiz(QuizDto quiz) { this.quiz = quiz; }
 }
