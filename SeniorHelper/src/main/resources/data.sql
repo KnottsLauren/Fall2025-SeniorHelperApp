@@ -29,42 +29,27 @@ VALUES
 ('Lesson 2', 'Two-Factor Authentication: Why it matters and how to set it up safely.', 2);
 
 -- =========================
--- Quizzes (1 per lesson)
+-- Quizzes (1 per module)
 -- =========================
-INSERT INTO quizzes (name, lesson_id)
+INSERT INTO quizzes (name, module_id)
 VALUES
-('Quiz 1 - Recognizing Common Email and Text Scams', 1),
-('Quiz 2 - Spotting Phishing Websites',              2),
-('Quiz 3 - Creating Strong Passwords',               3),
-('Quiz 4 - Two-Factor Authentication',               4);
+    ('Quiz - Recognizing Common Scam Tactics', 1),
+    ('Quiz - Password Safety and Account Protection', 2);
 
 -- =========================
 -- Questions
 -- =========================
-
--- Quiz 1 (Lesson 1): Email & Text Scams
+-- Module 1 Quiz Questions
 INSERT INTO questions (text, quiz_id) VALUES
-('What is one clue that a text message might be fake?', 1),
-('A friend asks for gift cards urgently by text. What should you do?', 1),
-('Which behavior helps reduce text scam risk?', 1);
+    ('What is one clue that a text message might be fake?', 1),
+    ('A friend asks for gift cards urgently by text. What should you do?', 1),
+    ('Which behavior helps reduce text scam risk?', 1);
 
--- Quiz 2 (Lesson 2): Phishing Websites
+-- Module 2 Quiz Questions
 INSERT INTO questions (text, quiz_id) VALUES
-('Which URL looks the most legitimate for your bank?', 2),
-('What does the lock icon (HTTPS) actually mean?',     2),
-('Which of these is a red flag on a shopping site?',   2);
-
--- Quiz 3 (Lesson 1 / Module 2): Strong Passwords
-INSERT INTO questions (text, quiz_id) VALUES
-('What should a strong password include?', 3),
-('Which of these is the strongest password?', 3),
-('What is a good strategy for passwords you can remember?', 3);
-
--- Quiz 4 (Lesson 2 / Module 2): MFA
-INSERT INTO questions (text, quiz_id) VALUES
-('What is the main benefit of MFA?', 4),
-('Which MFA method is generally more secure?', 4),
-('You get an unexpected MFA prompt—what should you do?', 4);
+    ('Which URL looks the most legitimate for your bank?', 2),
+    ('What does the lock icon (HTTPS) actually mean?',     2),
+    ('Which of these is a red flag on a shopping site?',   2);
 
 -- =========================
 -- Answers
@@ -105,43 +90,6 @@ INSERT INTO answers (text, correct, question_id) VALUES
 ('A. Typosquatted domain and unrealistic discounts', TRUE, (SELECT question_id FROM questions WHERE text = 'Which of these is a red flag on a shopping site?' AND quiz_id = 2)),
 ('B. Clear return policy and known payment options', FALSE, (SELECT question_id FROM questions WHERE text = 'Which of these is a red flag on a shopping site?' AND quiz_id = 2)),
 ('C. Contact information that matches official channels', FALSE, (SELECT question_id FROM questions WHERE text = 'Which of these is a red flag on a shopping site?' AND quiz_id = 2));
-
--- Quiz 3, Q1
-INSERT INTO answers (text, correct, question_id) VALUES
-('A. Your favorite color.', FALSE, (SELECT question_id FROM questions WHERE text = 'What should a strong password include?' AND quiz_id = 3)),
-('B. The name of your pet.', FALSE, (SELECT question_id FROM questions WHERE text = 'What should a strong password include?' AND quiz_id = 3)),
-('C. "password", "abc", or "123"', FALSE, (SELECT question_id FROM questions WHERE text = 'What should a strong password include?' AND quiz_id = 3)),
-('D. A mix of letters, numbers, and symbols.', TRUE, (SELECT question_id FROM questions WHERE text = 'What should a strong password include?' AND quiz_id = 3));
-
--- Quiz 3, Q2
-INSERT INTO answers (text, correct, question_id) VALUES
-('A. p@ssword!*2025', TRUE, (SELECT question_id FROM questions WHERE text = 'Which of these is the strongest password?' AND quiz_id = 3)),
-('B. abc123', FALSE, (SELECT question_id FROM questions WHERE text = 'Which of these is the strongest password?' AND quiz_id = 3)),
-('C. rememberMyPassword', FALSE, (SELECT question_id FROM questions WHERE text = 'Which of these is the strongest password?' AND quiz_id = 3));
-
--- Quiz 3, Q3
-INSERT INTO answers (text, correct, question_id) VALUES
-('A. Use a long passphrase you can recall', TRUE, (SELECT question_id FROM questions WHERE text = 'What is a good strategy for passwords you can remember?' AND quiz_id = 3)),
-('B. Keep it short but complex', FALSE, (SELECT question_id FROM questions WHERE text = 'What is a good strategy for passwords you can remember?' AND quiz_id = 3)),
-('C. Use the same password with a number', FALSE, (SELECT question_id FROM questions WHERE text = 'What is a good strategy for passwords you can remember?' AND quiz_id = 3));
-
--- Quiz 4, Q1
-INSERT INTO answers (text, correct, question_id) VALUES
-('A. Extra verification an attacker likely lacks', TRUE, (SELECT question_id FROM questions WHERE text = 'What is the main benefit of MFA?' AND quiz_id = 4)),
-('B. No need for passwords anymore', FALSE, (SELECT question_id FROM questions WHERE text = 'What is the main benefit of MFA?' AND quiz_id = 4)),
-('C. It speeds up logins', FALSE, (SELECT question_id FROM questions WHERE text = 'What is the main benefit of MFA?' AND quiz_id = 4));
-
--- Quiz 4, Q2
-INSERT INTO answers (text, correct, question_id) VALUES
-('A. Authenticator app or hardware key', TRUE, (SELECT question_id FROM questions WHERE text = 'Which MFA method is generally more secure?' AND quiz_id = 4)),
-('B. Email code', FALSE, (SELECT question_id FROM questions WHERE text = 'Which MFA method is generally more secure?' AND quiz_id = 4)),
-('C. SMS/text code', FALSE, (SELECT question_id FROM questions WHERE text = 'Which MFA method is generally more secure?' AND quiz_id = 4));
-
--- Quiz 4, Q3
-INSERT INTO answers (text, correct, question_id) VALUES
-('A. Deny it and change your password', TRUE, (SELECT question_id FROM questions WHERE text = 'You get an unexpected MFA prompt—what should you do?' AND quiz_id = 4)),
-('B. Approve it to make it go away', FALSE, (SELECT question_id FROM questions WHERE text = 'You get an unexpected MFA prompt—what should you do?' AND quiz_id = 4)),
-('C. Ignore and do nothing', FALSE, (SELECT question_id FROM questions WHERE text = 'You get an unexpected MFA prompt—what should you do?' AND quiz_id = 4));
 
 -- =========================
 -- Lesson Completions

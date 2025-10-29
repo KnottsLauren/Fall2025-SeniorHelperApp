@@ -18,10 +18,13 @@ public class ModuleService {
 
     private final ModuleRepository moduleRepository;
     private LessonService lessonService;
+    private final QuizService quizService;
 
-    public ModuleService(ModuleRepository moduleRepository, LessonService lessonService) {
+    public ModuleService(ModuleRepository moduleRepository, LessonService lessonService,
+                         QuizService quizService) {
         this.moduleRepository = moduleRepository;
         this.lessonService = lessonService;
+        this.quizService = quizService;
     }
     // Find all modules.
     @Transactional(readOnly = true)
@@ -93,6 +96,10 @@ public class ModuleService {
                         .map(lessonService::convertToDto)
                         .collect(Collectors.toList())
         );
+
+        if (module.getQuiz() != null) {
+            dto.setQuiz(quizService.convertToDto(module.getQuiz()));
+        }
         return dto;
     }
 }

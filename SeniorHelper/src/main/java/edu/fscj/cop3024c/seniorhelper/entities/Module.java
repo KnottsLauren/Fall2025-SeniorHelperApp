@@ -24,6 +24,11 @@ public class Module {
             cascade = CascadeType.ALL, orphanRemoval = true)
     private List<Lesson> lessons = new ArrayList<>();
 
+    // One Module has one Quiz
+    @OneToOne(mappedBy = "module", cascade = CascadeType.ALL,
+            fetch = FetchType.EAGER, orphanRemoval = true)
+    private Quiz quiz;
+
     // Constructors
     public Module() {}
     public Module(String title, String description) {
@@ -48,6 +53,13 @@ public class Module {
             lessons.forEach(l -> l.setModule(this)); // keep back-ref consistent
         }
     }
+
+    public Quiz getQuiz() { return quiz; }
+    public void setQuiz(Quiz quiz) {
+        this.quiz = quiz;
+        if (quiz != null) quiz.setModule(this);
+    }
+
     public void addLesson(Lesson lesson) {
         lessons.add(lesson);
         lesson.setModule(this);
