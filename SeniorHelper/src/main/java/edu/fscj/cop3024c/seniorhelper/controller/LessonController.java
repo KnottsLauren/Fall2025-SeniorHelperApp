@@ -17,7 +17,7 @@ public class LessonController {
         this.lessonService = lessonService;
     }
 
-    // Lesson Endpoints
+    /* ----- Lesson Endpoints ----- */
     // 1. Retrieve existing lessons by module.
     @GetMapping
     public List<LessonDto> getLessonsByModuleId(@PathVariable Long moduleId) {

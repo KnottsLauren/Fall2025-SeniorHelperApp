@@ -10,7 +10,6 @@ public class LessonDto {
     private String title;
 
     private String description;
-    // private List<QuizDto> quizzes;
 
     // Getters & Setters
     public Long getId() { return id; }
@@ -21,7 +20,4 @@ public class LessonDto {
 
     public String getDescription() { return description; }
     public void setDescription(String description) { this.description = description; }
-
-//    public List<QuizDto> getQuizzes() { return quizzes; }
-//    public void setQuizzes(List<QuizDto> quizzes) { this.quizzes = quizzes; }
 }

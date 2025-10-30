@@ -11,7 +11,4 @@ public interface QuizRepository extends JpaRepository<Quiz, Long> {
     Optional<Quiz> findByModuleId(Long moduleId);
     void deleteByModuleId(Long moduleId);
     boolean existsByModuleId(Long moduleId);
-
-//    List<Quiz> findByLessonId(Long lessonId);
-//    Optional<Quiz> findByIdAndLessonId(Long quizId, Long lessonId);
 }

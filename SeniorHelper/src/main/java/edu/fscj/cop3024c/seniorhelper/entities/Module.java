@@ -59,13 +59,4 @@ public class Module {
         this.quiz = quiz;
         if (quiz != null) quiz.setModule(this);
     }
-
-    public void addLesson(Lesson lesson) {
-        lessons.add(lesson);
-        lesson.setModule(this);
-    }
-    public void removeLesson(Lesson lesson) {
-        lessons.remove(lesson);
-        lesson.setModule(null);
-    }
 }

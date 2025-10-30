@@ -16,7 +16,7 @@ public class ModuleController {
     private ModuleService moduleService;
     public ModuleController(ModuleService moduleService) { this.moduleService = moduleService; }
 
-    // Module Endpoints
+    /* ----- Module Endpoints ----- */
     // 1. Retrieve all existing modules
     @GetMapping
     public List<ModuleDto> getAllModules() {
