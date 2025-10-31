@@ -1,10 +1,19 @@
 package edu.fscj.cop3024c.seniorhelper.model;
 
+import com.fasterxml.jackson.annotation.JsonProperty;
+import io.swagger.v3.oas.annotations.media.Schema;
+
 import java.util.List;
 
 public class QuestionDto {
+    @Schema(accessMode = Schema.AccessMode.READ_ONLY)
+    @JsonProperty(access = JsonProperty.Access.READ_ONLY)
     public Long id;
+
     public String text;
+
+    @Schema(accessMode = Schema.AccessMode.READ_ONLY)
+    @JsonProperty(access = JsonProperty.Access.READ_ONLY)
     public List<AnswerDto> answers;
 
     // Getters & Setters
