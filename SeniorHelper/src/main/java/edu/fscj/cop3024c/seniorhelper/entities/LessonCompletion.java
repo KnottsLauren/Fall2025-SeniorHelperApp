@@ -8,8 +8,9 @@ import java.time.Instant;
 @Entity
 @Table(
         name = "lesson_completions",
-        uniqueConstraints = @UniqueConstraint(columnNames = {"user_id", "lesson_id"})
+        uniqueConstraints = @UniqueConstraint(name = "uq_user_lesson", columnNames = {"user_id", "lesson_id"})
 )
+
 public class LessonCompletion {
 
     @Id
@@ -39,10 +40,13 @@ public class LessonCompletion {
     }
 
     public Integer getId() { return id; }
+
     public User getUser() { return user; }
     public void setUser(User user) { this.user = user; }
+
     public Lesson getLesson() { return lesson; }
     public void setLesson(Lesson lesson) { this.lesson = lesson; }
+
     public Instant getCompletedAt() { return completedAt; }
     public void setCompletedAt(Instant completedAt) { this.completedAt = completedAt; }
 }

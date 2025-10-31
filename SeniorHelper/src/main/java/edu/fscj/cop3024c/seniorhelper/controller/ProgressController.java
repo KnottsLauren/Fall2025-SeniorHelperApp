@@ -1,7 +1,7 @@
 package edu.fscj.cop3024c.seniorhelper.controller;
 
 import edu.fscj.cop3024c.seniorhelper.entities.User;
-import edu.fscj.cop3024c.seniorhelper.model.OverallProgressDto;
+import edu.fscj.cop3024c.seniorhelper.model.ProgressDto;
 import edu.fscj.cop3024c.seniorhelper.service.AuthService;
 import edu.fscj.cop3024c.seniorhelper.service.ProgressService;
 import org.springframework.http.ResponseEntity;
@@ -12,7 +12,6 @@ import org.springframework.web.bind.annotation.*;
 public class ProgressController {
 
     private static final String AUTH_HEADER = "X-AUTH-TOKEN";
-
     private final ProgressService progressService;
     private final AuthService authService;
 
@@ -21,28 +20,57 @@ public class ProgressController {
         this.authService = authService;
     }
 
-    // Overall: modules with completed + remaining lessons
+    // Return full lesson/quiz list for the user (with flags that indicate if they're completed or not).
     @GetMapping("/progress")
-    public ResponseEntity<OverallProgressDto> overallProgress(
+    public ResponseEntity<ProgressDto> overallProgress(
             @RequestHeader(name = AUTH_HEADER, required = false) String token) {
-
-        // Require a valid user for this token (throws 401 if invalid/missing)
         User me = authService.requireUserByToken(token);
-
         return ResponseEntity.ok(progressService.overall(me));
     }
 
-    // Mark a lesson complete → 204 No Content
+    // Complete a lesson
     @PostMapping("/modules/{moduleId}/lessons/{lessonId}/complete")
     public ResponseEntity<Void> completeLesson(
             @PathVariable Long moduleId,
             @PathVariable Long lessonId,
             @RequestHeader(name = AUTH_HEADER, required = false) String token) {
-
-        // Require a valid user for this token
         User me = authService.requireUserByToken(token);
-
         progressService.complete(moduleId, lessonId, me);
+        return ResponseEntity.noContent().build();
+    }
+
+    // Un-complete a lesson
+    @DeleteMapping("/modules/{moduleId}/lessons/{lessonId}/complete")
+    public ResponseEntity<Void> uncompleteLesson(
+            @PathVariable Long moduleId,
+            @PathVariable Long lessonId,
+            @RequestHeader(name = AUTH_HEADER, required = false) String token) {
+        User me = authService.requireUserByToken(token);
+        progressService.uncomplete(moduleId, lessonId, me);
+        return ResponseEntity.noContent().build();
+    }
+
+    // Complete a quiz
+    @PostMapping("/modules/{moduleId}/quiz/{quizId}/complete")
+    public ResponseEntity<Void> completeQuiz(
+            @PathVariable Long moduleId,
+            @PathVariable Long quizId,
+            @RequestHeader(name = AUTH_HEADER, required = false) String token) {
+
+        User me = authService.requireUserByToken(token);
+        progressService.completeQuiz(moduleId, quizId, me);
+        return ResponseEntity.noContent().build();
+    }
+
+    // Un-complete a quiz
+    @DeleteMapping("/modules/{moduleId}/quiz/{quizId}/complete")
+    public ResponseEntity<Void> uncompleteQuiz(
+            @PathVariable Long moduleId,
+            @PathVariable Long quizId,
+            @RequestHeader(name = AUTH_HEADER, required = false) String token) {
+
+        User me = authService.requireUserByToken(token);
+        progressService.uncompleteQuiz(moduleId, quizId, me);
         return ResponseEntity.noContent().build();
     }
 }
