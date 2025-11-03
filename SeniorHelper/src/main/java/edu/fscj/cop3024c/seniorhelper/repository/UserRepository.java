@@ -10,8 +10,6 @@ public interface UserRepository extends JpaRepository<User, Integer> {
 
     Optional<User> findByUsername(String username);
 
-    boolean existsByUsername(String username);
-
     // find all users by role
     List<User> findByRole(Role role);
 }

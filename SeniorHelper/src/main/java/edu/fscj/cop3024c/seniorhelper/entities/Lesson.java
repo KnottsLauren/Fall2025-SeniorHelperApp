@@ -20,8 +20,7 @@ public class Lesson {
     private String description;
 
     // Many Lessons belong to One Module
-    @ManyToOne(fetch = FetchType.EAGER,
-                cascade = CascadeType.MERGE)
+    @ManyToOne(fetch = FetchType.EAGER, cascade = CascadeType.MERGE)
     @JoinColumn(name = "module_id", nullable = false)
     private Module module;
 

@@ -7,7 +7,7 @@ import edu.fscj.cop3024c.seniorhelper.enums.Role;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 
 @Entity
-@Table(name = "users") // avoid 'user' in postgreSQL
+@Table(name = "users") // avoid 'user' in postgres
 public class User {
 
     @Id
@@ -22,11 +22,11 @@ public class User {
     private Role role;
 
     @JsonIgnore
-    @Column(name = "salt", nullable = true)
+    @Column(name = "salt")
     private String salt;
 
     @JsonIgnore
-    @Column(name = "hash", nullable = true)
+    @Column(name = "hash")
     private String hash;
 
     // Constructors

@@ -17,7 +17,7 @@ public class ProgressController {
     private static final String AUTH_HEADER = "X-AUTH-TOKEN";
     private final ProgressService progressService;
     private final AuthService authService;
-    private static final Logger logger = LoggerFactory.getLogger(AuthController.class);
+    private static final Logger logger = LoggerFactory.getLogger(ProgressController.class);
     public ProgressController(ProgressService progressService, AuthService authService) {
         this.progressService = progressService;
         this.authService = authService;
