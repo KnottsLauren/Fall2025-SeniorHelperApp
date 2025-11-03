@@ -29,7 +29,6 @@ public class ModuleController {
         List<ModuleDto> modules = moduleService.findAll();
         logger.debug("Successfully fetched {} modules", modules.size());
         return modules;
-        // return moduleService.findAll();
     }
     // 2. Retrieve an existing module
     @GetMapping("/{id}")
