@@ -8,8 +8,6 @@ import org.springframework.web.bind.annotation.*;
 import org.springframework.web.server.ResponseStatusException;
 import org.springframework.http.HttpStatus;
 import java.util.Map;
-import java.util.Optional;
-import edu.fscj.cop3024c.seniorhelper.entities.User;
 import jakarta.validation.Valid;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -27,13 +25,7 @@ public class AuthController {
         this.authService = authService;
     }
 
-    // old login
-//    @PostMapping("/login")
-//    public ResponseEntity<LoginResponse> login(@RequestBody LoginRequest req) {
-//        return ResponseEntity.ok(authService.login(req));
-//    }
-
-    // new login with Logging added
+    // Login (with logging)
     @PostMapping("/login")
     public ResponseEntity<LoginResponse> login(@Valid @RequestBody LoginRequest req) {
         final String username = req.getUsername(); // dont log passwords
@@ -52,47 +44,30 @@ public class AuthController {
         }
     }
 
-    // old logout
-//    @PostMapping("/logout")
-//    public ResponseEntity<Map<String, String>> logout(
-//            @RequestHeader(name = AUTH_HEADER, required = true) String token) {
-//        if (token == null || token.isBlank()) {
-//            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Missing X-AUTH-TOKEN header");
-//        }
-//        Optional<User> maybeUser = authService.findUserByToken(token);
-//        if (maybeUser.isEmpty()) {
-//            // Token not found or expired → not a successful logout
-//            return ResponseEntity.status(HttpStatus.UNAUTHORIZED)
-//                    .body(Map.of("message", "Invalid or expired token"));
-//        }
-//        String username = maybeUser.get().getUsername();
-//        authService.logout(token); // invalidate
-//        return ResponseEntity.ok(Map.of("message", username + " logged out successfully"));
-//    }
-
-    //new logout with logging added
+    // Logout (with logging)
     @PostMapping("/logout")
     public ResponseEntity<Map<String, String>> logout(
-            @RequestHeader(name = AUTH_HEADER, required = true) String token) {
+            @RequestHeader(name = AUTH_HEADER, required = false) String token) {
         Profiler profiler = new Profiler("logout");
         profiler.start("authService.logout");
         try {
             if (token == null || token.isBlank()) {
-                logger.warn("Logout attempt with missing or blank token");
-                throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Missing X-AUTH-TOKEN header");
+                logger.warn("Logout attempt with missing/blank token");
+                throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Missing or blank X-AUTH-TOKEN header");
             }
-            Optional<User> maybeUser = authService.findUserByToken(token);
-            if (maybeUser.isEmpty()) {
-                logger.warn("Logout failed — invalid or expired token");
-                return ResponseEntity.status(HttpStatus.UNAUTHORIZED)
-                        .body(Map.of("message", "Invalid or expired token"));
-            }
-            String username = maybeUser.get().getUsername();
-            authService.logout(token);
-            logger.info("User logged out successfully: {}", username);
-            return ResponseEntity.ok(Map.of("message", username + " logged out successfully"));
+            return authService.findUserByToken(token)
+                    .map(user -> {
+                        authService.logout(token);
+                        logger.info("Logout successful for user: {}", user.getUsername());
+                        return ResponseEntity.ok(
+                                Map.of("message", user.getUsername() + " logged out successfully"));
+                    })
+                    .orElseThrow(() -> {
+                        logger.warn("Logout failed — invalid or expired token");
+                        return new ResponseStatusException(HttpStatus.UNAUTHORIZED, "Invalid or expired token");
+                    });
         } catch (Exception e) {
-            logger.error("Error during logout: {}", e.getMessage());
+            logger.error("Error during logout", e);
             throw e;
         } finally {
             TimeInstrument ti = profiler.stop();

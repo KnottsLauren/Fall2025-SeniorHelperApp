@@ -6,15 +6,18 @@ import edu.fscj.cop3024c.seniorhelper.service.AuthService;
 import edu.fscj.cop3024c.seniorhelper.service.ProgressService;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.slf4j.profiler.Profiler;
+import org.slf4j.profiler.TimeInstrument;
 
 @RestController
 @RequestMapping("/api")
 public class ProgressController {
-
     private static final String AUTH_HEADER = "X-AUTH-TOKEN";
     private final ProgressService progressService;
     private final AuthService authService;
-
+    private static final Logger logger = LoggerFactory.getLogger(AuthController.class);
     public ProgressController(ProgressService progressService, AuthService authService) {
         this.progressService = progressService;
         this.authService = authService;
@@ -28,15 +31,31 @@ public class ProgressController {
         return ResponseEntity.ok(progressService.overall(me));
     }
 
-    // Complete a lesson
+    // Complete a lesson (with logging)
     @PostMapping("/modules/{moduleId}/lessons/{lessonId}/complete")
     public ResponseEntity<Void> completeLesson(
             @PathVariable Long moduleId,
             @PathVariable Long lessonId,
             @RequestHeader(name = AUTH_HEADER, required = false) String token) {
-        User me = authService.requireUserByToken(token);
-        progressService.complete(moduleId, lessonId, me);
-        return ResponseEntity.noContent().build();
+        Profiler profiler = new Profiler("completeLesson");
+        profiler.start("progressService.complete");
+        try {
+            // Require a valid user for this token
+            User me = authService.requireUserByToken(token);
+            logger.info("Lesson completion requested by user: {} (moduleId={}, lessonId={})",
+                    me.getUsername(), moduleId, lessonId);
+            progressService.complete(moduleId, lessonId, me);
+            logger.info("Lesson marked complete successfully: user={}, moduleId={}, lessonId={}",
+                    me.getUsername(), moduleId, lessonId);
+            return ResponseEntity.noContent().build();
+        } catch (Exception e) {
+            logger.error("Error completing lesson (moduleId={}, lessonId={}): {}",
+                    moduleId, lessonId, e.getMessage());
+            throw e;
+        } finally {
+            TimeInstrument ti = profiler.stop();
+            ti.print();
+        }
     }
 
     // Un-complete a lesson
@@ -45,9 +64,25 @@ public class ProgressController {
             @PathVariable Long moduleId,
             @PathVariable Long lessonId,
             @RequestHeader(name = AUTH_HEADER, required = false) String token) {
-        User me = authService.requireUserByToken(token);
-        progressService.uncomplete(moduleId, lessonId, me);
-        return ResponseEntity.noContent().build();
+        Profiler profiler = new Profiler("uncompleteLesson");
+        profiler.start("progressService.uncomplete");
+        try {
+            // Require a valid user for this token
+            User me = authService.requireUserByToken(token);
+            logger.info("Lesson un-completion requested by user: {} (moduleId={}, lessonId={})",
+                    me.getUsername(), moduleId, lessonId);
+            progressService.uncomplete(moduleId, lessonId, me);
+            logger.info("Lesson marked un-complete successfully: user={}, moduleId={}, lessonId={}",
+                    me.getUsername(), moduleId, lessonId);
+            return ResponseEntity.noContent().build();
+        } catch (Exception e) {
+            logger.error("Error un-completing lesson (moduleId={}, lessonId={}): {}",
+                    moduleId, lessonId, e.getMessage());
+            throw e;
+        } finally {
+            TimeInstrument ti = profiler.stop();
+            ti.print();
+        }
     }
 
     // Complete a quiz
@@ -56,7 +91,6 @@ public class ProgressController {
             @PathVariable Long moduleId,
             @PathVariable Long quizId,
             @RequestHeader(name = AUTH_HEADER, required = false) String token) {
-
         User me = authService.requireUserByToken(token);
         progressService.completeQuiz(moduleId, quizId, me);
         return ResponseEntity.noContent().build();
@@ -68,7 +102,6 @@ public class ProgressController {
             @PathVariable Long moduleId,
             @PathVariable Long quizId,
             @RequestHeader(name = AUTH_HEADER, required = false) String token) {
-
         User me = authService.requireUserByToken(token);
         progressService.uncompleteQuiz(moduleId, quizId, me);
         return ResponseEntity.noContent().build();
