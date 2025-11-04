@@ -11,17 +11,15 @@ public class AppointmentDto {
 
     // schema read-only so that it doesn't show up in the swagger request body
     @Schema(accessMode = Schema.AccessMode.READ_ONLY)
-    private Integer seniorId;
     private String title;
     private String notes;
     private String location;
     private LocalDateTime start;
     private LocalDateTime end;
 
-    public AppointmentDto(Integer id, Integer seniorId, String title, String notes,
+    public AppointmentDto(Integer id,  String title, String notes,
                           String location, LocalDateTime start, LocalDateTime end) {
         this.id = id;
-        this.seniorId = seniorId;
         this.title = title;
         this.notes = notes;
         this.location = location;

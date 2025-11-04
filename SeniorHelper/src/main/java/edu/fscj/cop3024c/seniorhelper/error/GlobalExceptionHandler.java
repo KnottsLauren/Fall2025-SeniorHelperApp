@@ -2,6 +2,8 @@ package edu.fscj.cop3024c.seniorhelper.error;
 
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.ConstraintViolationException;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.MethodArgumentNotValidException;
@@ -10,7 +12,7 @@ import org.springframework.web.bind.annotation.ExceptionHandler;
 
 @ControllerAdvice
 public class GlobalExceptionHandler {
-
+    private static final Logger logger = LoggerFactory.getLogger(GlobalExceptionHandler.class);
     @ExceptionHandler(NotFoundException.class)
     public ResponseEntity<ApiError> nf(NotFoundException ex, HttpServletRequest req) {
         return ResponseEntity.status(HttpStatus.NOT_FOUND)
@@ -22,6 +24,7 @@ public class GlobalExceptionHandler {
         String msg = ex.getBindingResult().getFieldErrors().stream()
                 .map(e -> e.getField()+": "+e.getDefaultMessage())
                 .findFirst().orElse("Validation error");
+        logger.warn("Validation failed: {}", String.join(", ", msg));
         return ResponseEntity.badRequest().body(new ApiError(req.getRequestURI(), msg, 400));
     }
 
