@@ -2,13 +2,17 @@ package edu.fscj.cop3024c.seniorhelper.model;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
 import io.swagger.v3.oas.annotations.media.Schema;
+import jakarta.validation.constraints.*;
 
 public class AnswerDto {
     @Schema(accessMode = Schema.AccessMode.READ_ONLY)
     @JsonProperty(access = JsonProperty.Access.READ_ONLY)
     public Long id;
 
+    @NotBlank(message = "Answer text cannot be empty or blank")
     public String text;
+
+    @NotNull(message = "Correct field is mandatory")
     public boolean correct;
 
     // Getters & Setters
