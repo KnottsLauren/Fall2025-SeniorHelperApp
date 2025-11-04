@@ -1,11 +1,15 @@
 -- =========================
 -- Users (seniors, caregiver, admin)
 -- =========================
--- INSERT INTO users (username, password, role) VALUES
---       ('john_senior',   'password123', 'SENIOR'),
---       ('alice_senior',  'password123', 'SENIOR'),
---       ('mary_caregiver','password123', 'CAREGIVER'),
---       ('admin_tom',     'adminpass',   'ADMIN');
+INSERT INTO users (username, salt, hash, role) VALUES
+--     password for john_senior is: 'secret'
+      ('john_senior', 'LtCVoshAkJOF0kXJ8yGHD+z+hztNoHgOPiyNTYrwtTQ=', '1WBSr9UjobnB3hSZP4dm6BdY/Ty9KVNm87tQzleFleQ=', 'SENIOR'),
+--     password for marcus_senior is: 'secret'
+      ('marcus_senior', '2XSCnfTcAtmqAz2spFrQ485117zmpm3T0shmb4B1Ekc=', 'erIME0CmHLpgwuqFDNJNlSrGusZOg9VUi3hMheoN5jU=', 'SENIOR'),
+--     password for mary_caregiver is: 'secret'
+      ('mary_caregiver', 'cv0weiNwvybnHCR3YsUzCRrraJ+YiKQlMehm7zr145g=', 'UDOvjdfjxLfGQ/rLQo64McaqTZC6sWFYVg50eQz9ln4=', 'CAREGIVER'),
+--     password for tom_admin is 'password123'
+      ('tom_admin', 'ckdLErrxnNXpPiSXcY+anolzjffKq30SM4Uj7/PO920=', 'REmng8SaDTQd3QIBEqf3dsDEo6IJARoQYmbTdm/YmRc=', 'ADMIN');
 
 -- =========================
 -- Modules (2)
