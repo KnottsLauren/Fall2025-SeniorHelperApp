@@ -49,4 +49,7 @@ public class Quiz {
 
     public List<Question> getQuestions() { return questions; }
     public void setQuestions(List<Question> questions) { this.questions = questions; }
+
+    public List<QuizCompletion> getCompletions() { return completions; }
+    public void setCompletions(List<QuizCompletion> completions) { this.completions = completions; }
 }
