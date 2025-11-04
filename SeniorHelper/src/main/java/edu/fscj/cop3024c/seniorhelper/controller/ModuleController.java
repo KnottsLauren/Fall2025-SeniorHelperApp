@@ -1,22 +1,22 @@
 package edu.fscj.cop3024c.seniorhelper.controller;
 
 import edu.fscj.cop3024c.seniorhelper.entities.Module;
+import edu.fscj.cop3024c.seniorhelper.error.NotFoundException;
 import edu.fscj.cop3024c.seniorhelper.model.ModuleDto;
 import edu.fscj.cop3024c.seniorhelper.service.ModuleService;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import jakarta.validation.Valid;
 import java.util.List;
 
 @RestController
 @RequestMapping("/api/modules")
 public class ModuleController {
 
-    @Autowired
-    private ModuleService moduleService;
+    @Autowired private ModuleService moduleService;
     public ModuleController(ModuleService moduleService) { this.moduleService = moduleService; }
 
     private static final Logger logger = LoggerFactory.getLogger(ModuleController.class);
@@ -25,41 +25,51 @@ public class ModuleController {
     // 1. Retrieve all existing modules
     @GetMapping
     public List<ModuleDto> getAllModules() {
-        logger.info("Fetching all modules...");
-        List<ModuleDto> modules = moduleService.findAll();
-        logger.debug("Successfully fetched {} modules", modules.size());
-        return modules;
+        return moduleService.findAll();
     }
     // 2. Retrieve an existing module
     @GetMapping("/{id}")
     public ResponseEntity<ModuleDto> getModuleById(@PathVariable Long id) {
-        logger.info("Fetching module with ID: {}", id);
         ModuleDto module = moduleService.findById(id);
-        logger.debug("Found module details: {}", module);
         return ResponseEntity.ok(module);
     }
     // 3. Create a new module
     @PostMapping
     public ResponseEntity<ModuleDto> create(@RequestBody ModuleDto moduleDto) {
-        logger.info("Creating new module with title: {}", moduleDto.getTitle());
-        ModuleDto module = moduleService.createModule(moduleDto);
-        logger.info("Successfully created module with ID: {}", module.getId());
-        return ResponseEntity.ok(module);
+        logger.info("Attempting to create a new module with title: {}", moduleDto.getTitle());
+        try {
+            ModuleDto created = moduleService.createModule(moduleDto);
+            logger.info("Successfully created module with ID: {}", created.getId());
+            return new ResponseEntity<>(created, HttpStatus.CREATED);
+        } catch (Exception e) {
+            logger.error("Error creating a new module, {}", e.getMessage());
+            return new ResponseEntity<>(HttpStatus.NOT_FOUND);
+        }
     }
     // 4. Update module by its ID
     @PutMapping("/{moduleId}")
     public ResponseEntity<ModuleDto> update(@PathVariable Long moduleId, @RequestBody ModuleDto moduleDto) {
-        logger.info("Updating module with ID: {}", moduleId);
-        ModuleDto module = moduleService.updateModule(moduleId, moduleDto);
-        logger.info("Successfully updated module with ID: {}", module.getId());
-        return ResponseEntity.ok(module);
+        logger.info("Attempting to update module with ID: {}", moduleId);
+        try {
+            ModuleDto updated = moduleService.updateModule(moduleId, moduleDto);
+            logger.info("Successfully updated module with ID: {}", updated.getId());
+            return ResponseEntity.status(HttpStatus.OK).body(updated);
+        } catch (NotFoundException e) {
+            logger.error("Error updating module with ID {}, {}", moduleId, e.getMessage());
+            return new ResponseEntity<>(HttpStatus.NOT_FOUND);
+        }
     }
     // 5. Delete module by its ID
     @DeleteMapping("/{id}")
     public ResponseEntity<Module> deleteModule(@PathVariable Long id) {
-        logger.debug("Attempting to delete module with ID: {}", id);
-        moduleService.delete(id);
-        logger.info("Successfully deleted module with ID: {}", id);
-        return ResponseEntity.noContent().build();
+        logger.debug("Attempting to delete module with ID {}", id);
+        try {
+            moduleService.delete(id);
+            logger.info("Successfully deleted module with ID {}", id);
+            return ResponseEntity.noContent().build();
+        } catch (NotFoundException e) {
+            logger.error("Error deleting module with ID {}, {}", id, e.getMessage());
+            return new ResponseEntity<>(HttpStatus.NOT_FOUND);
+        }
     }
 }
