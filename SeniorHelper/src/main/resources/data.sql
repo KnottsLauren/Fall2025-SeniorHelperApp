@@ -111,3 +111,10 @@ INSERT INTO lesson_completions (user_id, lesson_id, completed_at) VALUES
 INSERT INTO quiz_completions (user_id, quiz_id, completed_at) VALUES
 -- John finishes Quiz 1 from Module 1
 (1, 1, CURRENT_TIMESTAMP - INTERVAL '2 days');
+
+-- =========================
+-- Appointments
+-- =========================
+INSERT INTO appointments (senior_id, title, location, notes, start, "end") VALUES
+    (1, 'Yearly Physical', 'UF Health North', 'Just a yearly checkup',
+     TIMESTAMP '2025-12-25 13:43:41.373', TIMESTAMP '2025-12-25 14:43:41.373');
