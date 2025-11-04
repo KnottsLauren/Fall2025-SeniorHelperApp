@@ -5,7 +5,6 @@ import edu.fscj.cop3024c.seniorhelper.entities.Module;
 import edu.fscj.cop3024c.seniorhelper.error.NotFoundException;
 import edu.fscj.cop3024c.seniorhelper.model.QuizDto;
 import edu.fscj.cop3024c.seniorhelper.repository.ModuleRepository;
-//import edu.fscj.cop3024c.seniorhelper.service.QuestionService;
 import edu.fscj.cop3024c.seniorhelper.repository.QuizRepository;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -104,97 +103,6 @@ public class QuizService {
         );
         return dto;
     }
-
-//    public QuizService(QuizRepository quizRepository, ModuleRepository moduleRepository,
-//                       LessonRepository lessonRepository, QuestionService questionService, ProgressService progressService) {
-//        this.quizRepository = quizRepository;
-//        this.moduleRepository = moduleRepository;
-//        this.lessonRepository = lessonRepository;
-//        this.questionService = questionService;
-//        this.progressService = progressService;
-//    }
-    // 1. Create a new quiz.
-//    @Transactional
-//    public QuizDto createQuiz(Long moduleId, Long lessonId, QuizDto quizDto) {
-//        verifyModuleAndLesson(moduleId, lessonId);
-//        Lesson lesson = lessonRepository.findById(lessonId)
-//                .orElseThrow(() -> new NotFoundException("Lesson not found"));
-//
-//        Quiz quiz = new Quiz();
-//        quiz.setName(quizDto.getName());
-//        quiz.setLesson(lesson);
-//        quiz = quizRepository.save(quiz);
-//        return convertToDto(quiz);
-//    }
-//    // 2. Retrieve one quiz.
-//    @Transactional(readOnly = true)
-//    public QuizDto findQuiz(Long moduleId, Long lessonId, Long quizId) {
-//        verifyModuleAndLesson(moduleId, lessonId);
-//        Quiz quiz = quizRepository.findByIdAndLessonId(quizId, lessonId)
-//                .orElseThrow(() -> new NotFoundException(
-//                        "Quiz not found with ID: " + quizId));
-//        return convertToDto(quiz);
-//    }
-//    // 3. Retrieve all quizzes.
-//    @Transactional(readOnly = true)
-//    public List<QuizDto> findAllQuizzes(Long moduleId, Long lessonId) {
-//        verifyModuleAndLesson(moduleId, lessonId);
-//        return quizRepository.findByLessonId(lessonId)
-//                .stream()
-//                .map(this::convertToDto)
-//                .collect(Collectors.toList());
-//    }
-//    // 4. Update quiz.
-//    @Transactional
-//    public QuizDto updateQuiz(Long moduleId, Long lessonId, Long quizId, QuizDto quizDto) {
-//        verifyModuleAndLesson(moduleId, lessonId);
-//        Quiz quiz = quizRepository.findByIdAndLessonId(quizId, lessonId)
-//                .orElseThrow(() -> new NotFoundException(
-//                        "Quiz not found with ID: " + quizId));
-//        quiz.setName(quizDto.getName());
-//        quiz = quizRepository.save(quiz);
-//        return convertToDto(quiz);
-//    }
-//    // 5. Delete quiz.
-//    @Transactional
-//    public void deleteQuiz(Long moduleId, Long lessonId, Long quizId) {
-//        verifyModuleAndLesson(moduleId, lessonId);
-//        Quiz quiz = quizRepository.findByIdAndLessonId(quizId, lessonId)
-//                .orElseThrow(() -> new NotFoundException(
-//                        "Quiz not found with ID: " + quizId));
-//        Lesson lesson = quiz.getLesson();
-//        lesson.getQuizzes().remove(quiz);
-//        quizRepository.delete(quiz);
-//    }
-//    // 6. Verify that a lesson belongs to a module.
-//    private void verifyModuleAndLesson(Long moduleId, Long lessonId) {
-//        Module module = moduleRepository.findById(moduleId)
-//                .orElseThrow(() -> new NotFoundException(
-//                        "Module not found with ID: " + moduleId));
-//        Lesson lesson = lessonRepository.findById(lessonId)
-//                .orElseThrow(() -> new NotFoundException(
-//                        "Lesson not found with ID: " + lessonId));
-//
-//        if(!lesson.getModule().getId().equals(module.getId())) {
-//            throw new NotFoundException("Lesson does not belong to the module.");
-//        }
-//    }
-//    // 7. ConvertToDto.
-//    public QuizDto convertToDto(Quiz quiz) {
-//        QuizDto dto = new QuizDto();
-//        dto.setId(quiz.getId());
-//        dto.setName(quiz.getName());
-//        dto.setQuestions(
-//                quiz.getQuestions()
-//                        .stream()
-//                        .map(questionService::convertToDto)
-//                        .collect(Collectors.toList())
-//        );
-//        return dto;
-//    }
-
-
-
     // 8. Complete Quiz.
 //    @Transactional
 //    public void completeQuiz(Long moduleId, Long lessonId, Long quizId, User user) {

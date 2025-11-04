@@ -1,7 +1,13 @@
 package edu.fscj.cop3024c.seniorhelper.model;
 
+import com.fasterxml.jackson.annotation.JsonProperty;
+import io.swagger.v3.oas.annotations.media.Schema;
+
 public class AnswerDto {
+    @Schema(accessMode = Schema.AccessMode.READ_ONLY)
+    @JsonProperty(access = JsonProperty.Access.READ_ONLY)
     public Long id;
+
     public String text;
     public boolean correct;
 

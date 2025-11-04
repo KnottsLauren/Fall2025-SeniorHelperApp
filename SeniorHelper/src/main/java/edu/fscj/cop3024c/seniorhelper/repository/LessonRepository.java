@@ -12,10 +12,4 @@ public interface LessonRepository extends JpaRepository<Lesson, Long> {
 
     // Load a lesson only if it belongs to moduleId
     java.util.Optional<Lesson> findByIdAndModuleId(Long lessonId, Long moduleId);
-
-    long deleteByIdAndModuleId(Long lessonId, Long moduleId);
-
-    // Optional helpers
-    boolean existsByIdAndModuleId(Long lessonId, Long moduleId);
-    long countByModuleId(Long moduleId);
 }
