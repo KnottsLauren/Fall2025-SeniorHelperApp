@@ -2,14 +2,14 @@
 -- Users (seniors, caregiver, admin)
 -- =========================
 INSERT INTO users (username, salt, hash, role) VALUES
---     password for john_senior is: 'secret'
-      ('john_senior', 'LtCVoshAkJOF0kXJ8yGHD+z+hztNoHgOPiyNTYrwtTQ=', '1WBSr9UjobnB3hSZP4dm6BdY/Ty9KVNm87tQzleFleQ=', 'SENIOR'),
---     password for marcus_senior is: 'secret'
-      ('marcus_senior', '2XSCnfTcAtmqAz2spFrQ485117zmpm3T0shmb4B1Ekc=', 'erIME0CmHLpgwuqFDNJNlSrGusZOg9VUi3hMheoN5jU=', 'SENIOR'),
---     password for mary_caregiver is: 'secret'
-      ('mary_caregiver', 'cv0weiNwvybnHCR3YsUzCRrraJ+YiKQlMehm7zr145g=', 'UDOvjdfjxLfGQ/rLQo64McaqTZC6sWFYVg50eQz9ln4=', 'CAREGIVER'),
---     password for tom_admin is 'password123'
-      ('tom_admin', 'ckdLErrxnNXpPiSXcY+anolzjffKq30SM4Uj7/PO920=', 'REmng8SaDTQd3QIBEqf3dsDEo6IJARoQYmbTdm/YmRc=', 'ADMIN');
+--password for john_senior is: 'secret'
+('john_senior', 'LtCVoshAkJOF0kXJ8yGHD+z+hztNoHgOPiyNTYrwtTQ=', '1WBSr9UjobnB3hSZP4dm6BdY/Ty9KVNm87tQzleFleQ=', 'SENIOR'),
+--password for marcus_senior is: 'secret'
+('marcus_senior', '2XSCnfTcAtmqAz2spFrQ485117zmpm3T0shmb4B1Ekc=', 'erIME0CmHLpgwuqFDNJNlSrGusZOg9VUi3hMheoN5jU=', 'SENIOR'),
+--password for mary_caregiver is: 'secret'
+('mary_caregiver', 'cv0weiNwvybnHCR3YsUzCRrraJ+YiKQlMehm7zr145g=', 'UDOvjdfjxLfGQ/rLQo64McaqTZC6sWFYVg50eQz9ln4=', 'CAREGIVER'),
+--password for tom_admin is 'password123'
+('tom_admin', 'ckdLErrxnNXpPiSXcY+anolzjffKq30SM4Uj7/PO920=', 'REmng8SaDTQd3QIBEqf3dsDEo6IJARoQYmbTdm/YmRc=', 'ADMIN');
 
 -- =========================
 -- Modules (2)
@@ -98,15 +98,16 @@ INSERT INTO answers (text, correct, question_id) VALUES
 -- =========================
 -- Lesson Completions
 -- =========================
--- INSERT INTO lesson_completions (user_id, lesson_id, completed_at)
--- VALUES
---     -- John finishes both Module 1 lessons
---     (1, 1, CURRENT_TIMESTAMP - INTERVAL '5 days'),
---     (1, 2, CURRENT_TIMESTAMP - INTERVAL '4 days'),
---
---     -- John starts Module 2 Lesson 1
---     (1, 3, CURRENT_TIMESTAMP - INTERVAL '1 day'),
---
---     -- Alice completes Module 1 Lesson 1 and Module 2 Lesson 1
---     (2, 1, CURRENT_TIMESTAMP - INTERVAL '3 days'),
---     (2, 3, CURRENT_TIMESTAMP - INTERVAL '2 days');
+INSERT INTO lesson_completions (user_id, lesson_id, completed_at) VALUES
+-- John finishes Lesson 1 from Module 1
+(1, 1, CURRENT_TIMESTAMP - INTERVAL '5 days'),
+
+-- Marcus skips ahead and completes Lesson 1 from Module 2
+(2, 3, CURRENT_TIMESTAMP - INTERVAL '3 days');
+
+-- =========================
+-- Quiz Completions
+-- =========================
+INSERT INTO quiz_completions (user_id, quiz_id, completed_at) VALUES
+-- John finishes Quiz 1 from Module 1
+(1, 1, CURRENT_TIMESTAMP - INTERVAL '2 days');
