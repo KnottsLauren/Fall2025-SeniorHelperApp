@@ -1,6 +1,7 @@
 package edu.fscj.cop3024c.seniorhelper.entities;
 
 import jakarta.persistence.*;
+import org.hibernate.annotations.Cascade;
 import org.hibernate.annotations.Fetch;
 
 import java.util.*;
@@ -25,6 +26,9 @@ public class Quiz {
     // One quiz has many questions.
     @OneToMany(mappedBy = "quiz", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<Question> questions = new ArrayList<>();
+
+    @OneToMany(mappedBy = "quiz", cascade = CascadeType.REMOVE, orphanRemoval = true)
+    private List<QuizCompletion> completions = new ArrayList<>();
 
     // Constructors
     public Quiz() {}

@@ -4,6 +4,7 @@ import edu.fscj.cop3024c.seniorhelper.entities.Module;
 import edu.fscj.cop3024c.seniorhelper.error.NotFoundException;
 import edu.fscj.cop3024c.seniorhelper.model.ModuleDto;
 import edu.fscj.cop3024c.seniorhelper.service.ModuleService;
+import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -35,7 +36,7 @@ public class ModuleController {
     }
     // 3. Create a new module
     @PostMapping
-    public ResponseEntity<ModuleDto> create(@RequestBody ModuleDto moduleDto) {
+    public ResponseEntity<ModuleDto> create(@Valid @RequestBody ModuleDto moduleDto) {
         logger.info("Attempting to create a new module with title: {}", moduleDto.getTitle());
         try {
             ModuleDto created = moduleService.createModule(moduleDto);

@@ -10,7 +10,7 @@ public class ModuleDto {
     @JsonProperty(access = JsonProperty.Access.READ_ONLY)
     private Long id;
 
-    @NotBlank(message = "Title is required")
+    @NotBlank(message = "Module title is required")
     private String title;
 
     private String description;
