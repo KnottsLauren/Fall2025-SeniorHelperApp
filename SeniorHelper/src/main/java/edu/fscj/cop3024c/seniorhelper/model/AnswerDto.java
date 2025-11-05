@@ -12,6 +12,7 @@ public class AnswerDto {
     @NotBlank(message = "Answer text cannot be empty or blank")
     public String text;
 
+
     @NotNull(message = "Correct field is mandatory")
     public boolean correct;
 
