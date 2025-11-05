@@ -115,6 +115,7 @@ INSERT INTO quiz_completions (user_id, quiz_id, completed_at) VALUES
 -- =========================
 -- Appointments
 -- =========================
-INSERT INTO appointments (senior_id, title, location, notes, start, "end") VALUES
+INSERT INTO appointments (senior_id, title, location, notes, date_start, date_end, time_start, time_end)
+VALUES
     (1, 'Yearly Physical', 'UF Health North', 'Just a yearly checkup',
-     TIMESTAMP '2025-12-25 13:43:41.373', TIMESTAMP '2025-12-25 14:43:41.373');
+     DATE '2025-12-25', DATE '2025-12-25', TIME '13:43:41', TIME '14:43:41');

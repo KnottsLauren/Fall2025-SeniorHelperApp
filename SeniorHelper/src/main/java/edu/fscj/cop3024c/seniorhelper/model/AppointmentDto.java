@@ -2,7 +2,9 @@ package edu.fscj.cop3024c.seniorhelper.model;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
 import io.swagger.v3.oas.annotations.media.Schema;
-import java.time.LocalDateTime;
+
+import java.time.LocalDate;
+import java.time.LocalTime;
 
 public class AppointmentDto {
 
@@ -10,22 +12,28 @@ public class AppointmentDto {
     private Integer id;
 
     // schema read-only so that it doesn't show up in the swagger request body
-    @Schema(accessMode = Schema.AccessMode.READ_ONLY)
+    @Schema(description = "Short description of the appointment", example = "Doctor Visit")
     private String title;
     private String notes;
     private String location;
-    private LocalDateTime start;
-    private LocalDateTime end;
+    private LocalTime start;
+    private LocalTime end;
+    private LocalDate start_date;
+    private LocalDate end_date;
 
-    public AppointmentDto(Integer id,  String title, String notes,
-                          String location, LocalDateTime start, LocalDateTime end) {
+    public AppointmentDto() { }
+
+    public AppointmentDto(Integer id, String title, String notes, String location, LocalDate start_date, LocalDate end_date, LocalTime start, LocalTime end) {
         this.id = id;
         this.title = title;
         this.notes = notes;
-        this.location = location;
+        this.start_date = start_date;
+        this.end_date = end_date;
         this.start = start;
         this.end = end;
+        this.location = location;
     }
+
 
     // getters & setters
     public Integer getId() { return id; }
@@ -40,9 +48,15 @@ public class AppointmentDto {
     public String getLocation() { return location; }
     public void setLocation(String location) { this.location = location; }
 
-    public LocalDateTime getStart() { return start; }
-    public void setStart(LocalDateTime start) { this.start = start; }
+    public LocalDate getStartDate() {return start_date;}
+    public void setStartDate(LocalDate start_date) {this.start_date = start_date;}
 
-    public LocalDateTime getEnd() { return end; }
-    public void setEnd(LocalDateTime end) { this.end = end; }
+    public LocalDate getEndDate() {return end_date;}
+    public void setEndDate(LocalDate end_date) {this.end_date = end_date;}
+
+    public LocalTime getStart() { return start; }
+    public void setStart(LocalTime start) { this.start = start; }
+
+    public LocalTime getEnd() { return end; }
+    public void setEnd(LocalTime end) { this.end = end; }
 }
