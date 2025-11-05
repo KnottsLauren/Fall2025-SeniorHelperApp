@@ -3,6 +3,7 @@ package edu.fscj.cop3024c.seniorhelper.controller;
 import edu.fscj.cop3024c.seniorhelper.error.NotFoundException;
 import edu.fscj.cop3024c.seniorhelper.model.LessonDto;
 import edu.fscj.cop3024c.seniorhelper.service.LessonService;
+import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -40,7 +41,7 @@ public class LessonController {
     // 3. Create a new lesson.
     @PostMapping
     public ResponseEntity<LessonDto> createLesson(@PathVariable Long moduleId,
-                                                  @RequestBody LessonDto lessonDto) {
+                                                  @Valid @RequestBody LessonDto lessonDto) {
         logger.info("Attempting to create a new lesson in module ID {}", moduleId);
         try {
             LessonDto created = lessonService.createLesson(moduleId, lessonDto);

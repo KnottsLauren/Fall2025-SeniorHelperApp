@@ -3,6 +3,7 @@ package edu.fscj.cop3024c.seniorhelper.controller;
 import edu.fscj.cop3024c.seniorhelper.error.NotFoundException;
 import edu.fscj.cop3024c.seniorhelper.model.QuizDto;
 import edu.fscj.cop3024c.seniorhelper.service.QuizService;
+import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -26,7 +27,7 @@ public class QuizController {
     // 1. Create a new quiz.
     @PostMapping
     public ResponseEntity<QuizDto> create(@PathVariable Long moduleId,
-                                          @RequestBody QuizDto quizDto) {
+                                          @Valid @RequestBody QuizDto quizDto) {
         logger.info("Attempting to create a new quiz in module ID {}", moduleId);
         try {
             QuizDto created = quizService.createQuiz(moduleId, quizDto);

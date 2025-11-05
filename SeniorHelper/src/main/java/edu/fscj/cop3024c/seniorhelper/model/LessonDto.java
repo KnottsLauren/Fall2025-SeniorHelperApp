@@ -10,7 +10,7 @@ public class LessonDto {
     @JsonProperty(access = JsonProperty.Access.READ_ONLY)
     private Long id;
 
-    @NotBlank(message = "title is required")
+    @NotBlank(message = "Lesson title is required")
     private String title;
 
     private String description;
