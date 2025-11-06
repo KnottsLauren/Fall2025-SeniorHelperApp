@@ -3,31 +3,27 @@ package edu.fscj.cop3024c.seniorhelper.controller;
 import edu.fscj.cop3024c.seniorhelper.model.AnswerDto;
 import edu.fscj.cop3024c.seniorhelper.service.AnswerService;
 import jakarta.validation.Valid;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import java.util.*;
 
 @RestController
 @RequestMapping("/api/modules/{moduleId}/quiz/questions/{questionId}/answers")
 public class AnswerController {
 
+    @Autowired private final AnswerService answerService;
+    public AnswerController(AnswerService answerService) { this.answerService = answerService; }
+
     private static final Logger logger = LoggerFactory.getLogger(AnswerController.class);
 
-    private final AnswerService answerService;
-
-    public AnswerController(AnswerService answerService) {
-        this.answerService = answerService;
-    }
-
     /* ----- Answer Endpoints ----- */
-
-    // Create Answer with validation & logging
+    // 1. Create a new answer.
     @PostMapping
-    public ResponseEntity<AnswerDto> create(@PathVariable Long moduleId,
-                                            @PathVariable Long questionId,
+    public ResponseEntity<AnswerDto> create(@PathVariable Long moduleId, @PathVariable Long questionId,
                                             @Valid @RequestBody AnswerDto dto) {
         long start = System.currentTimeMillis();
         logger.info("Creating answer for moduleId={}, questionId={}, text='{}'", moduleId, questionId, dto.getText());
@@ -39,20 +35,16 @@ public class AnswerController {
 
         return new ResponseEntity<>(created, HttpStatus.CREATED);
     }
-
-    // Retrieve all answers (logging optional)
+    // 2. Retrieve all answers.
     @GetMapping
     public ResponseEntity<List<AnswerDto>> getAnswers(@PathVariable Long moduleId, @PathVariable Long questionId) {
         List<AnswerDto> answers = answerService.findAnswersByQuestion(moduleId, questionId);
         return new ResponseEntity<>(answers, HttpStatus.OK);
     }
-
-    // Update answer with logging & profiling
+    // 3. Update an existing answer.
     @PutMapping("/{answerId}")
-    public ResponseEntity<AnswerDto> updateAnswer(@PathVariable Long moduleId,
-                                                  @PathVariable Long questionId,
-                                                  @PathVariable Long answerId,
-                                                  @Valid @RequestBody AnswerDto dto) {
+    public ResponseEntity<AnswerDto> updateAnswer(@PathVariable Long moduleId, @PathVariable Long questionId,
+                                                  @PathVariable Long answerId, @Valid @RequestBody AnswerDto dto) {
         long start = System.currentTimeMillis();
         logger.info("Updating answer id={} for moduleId={}, questionId={}", answerId, moduleId, questionId);
 
@@ -63,11 +55,9 @@ public class AnswerController {
 
         return new ResponseEntity<>(updated, HttpStatus.OK);
     }
-
-    // Delete answer with logging & profiling
+    // 4. Delete an answer.
     @DeleteMapping("/{answerId}")
-    public ResponseEntity<Void> deleteAnswer(@PathVariable Long moduleId,
-                                             @PathVariable Long questionId,
+    public ResponseEntity<Void> deleteAnswer(@PathVariable Long moduleId, @PathVariable Long questionId,
                                              @PathVariable Long answerId) {
         long start = System.currentTimeMillis();
         logger.info("Deleting answer id={} for moduleId={}, questionId={}", answerId, moduleId, questionId);

@@ -23,18 +23,18 @@ public class ModuleController {
     private static final Logger logger = LoggerFactory.getLogger(ModuleController.class);
 
     /* ----- Module Endpoints ----- */
-    // 1. Retrieve all existing modules
+    // 1. Retrieve all existing modules.
     @GetMapping
     public List<ModuleDto> getAllModules() {
         return moduleService.findAll();
     }
-    // 2. Retrieve an existing module
+    // 2. Retrieve an existing module.
     @GetMapping("/{id}")
     public ResponseEntity<ModuleDto> getModuleById(@PathVariable Long id) {
         ModuleDto module = moduleService.findById(id);
         return ResponseEntity.ok(module);
     }
-    // 3. Create a new module
+    // 3. Create a new module.
     @PostMapping
     public ResponseEntity<ModuleDto> create(@Valid @RequestBody ModuleDto moduleDto) {
         logger.info("Attempting to create a new module with title: {}", moduleDto.getTitle());
@@ -47,7 +47,7 @@ public class ModuleController {
             return new ResponseEntity<>(HttpStatus.NOT_FOUND);
         }
     }
-    // 4. Update module by its ID
+    // 4. Update module by its ID.
     @PutMapping("/{moduleId}")
     public ResponseEntity<ModuleDto> update(@PathVariable Long moduleId, @RequestBody ModuleDto moduleDto) {
         logger.info("Attempting to update module with ID: {}", moduleId);
@@ -60,7 +60,7 @@ public class ModuleController {
             return new ResponseEntity<>(HttpStatus.NOT_FOUND);
         }
     }
-    // 5. Delete module by its ID
+    // 5. Delete module by its ID.
     @DeleteMapping("/{id}")
     public ResponseEntity<Module> deleteModule(@PathVariable Long id) {
         logger.debug("Attempting to delete module with ID {}", id);

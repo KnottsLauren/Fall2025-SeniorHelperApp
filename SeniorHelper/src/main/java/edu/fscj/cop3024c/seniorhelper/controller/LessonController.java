@@ -28,8 +28,7 @@ public class LessonController {
     // 1. Retrieve existing lessons by module.
     @GetMapping
     public List<LessonDto> getLessonsByModuleId(@PathVariable Long moduleId) {
-        List<LessonDto> lessons = lessonService.findLessonsByModuleId(moduleId);
-        return lessons;
+        return lessonService.findLessonsByModuleId(moduleId);
     }
     // 2. Retrieve lesson within a module.
     @GetMapping("/{lessonId}")
