@@ -1,15 +1,16 @@
 package edu.fscj.cop3024c.seniorhelper.controller;
 
-import edu.fscj.cop3024c.seniorhelper.error.NotFoundException;
 import edu.fscj.cop3024c.seniorhelper.model.QuizDto;
 import edu.fscj.cop3024c.seniorhelper.service.QuizService;
 import jakarta.validation.Valid;
+import org.slf4j.profiler.TimeInstrument;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.slf4j.profiler.Profiler;
 
 @RestController
 @RequestMapping("/api/modules/{moduleId}/quiz")
@@ -26,16 +27,21 @@ public class QuizController {
     /* ----- Quiz Endpoints ----- */
     // 1. Create a new quiz.
     @PostMapping
-    public ResponseEntity<QuizDto> create(@PathVariable Long moduleId,
-                                          @Valid @RequestBody QuizDto quizDto) {
+    public ResponseEntity<QuizDto> create(@PathVariable Long moduleId, @Valid @RequestBody QuizDto quizDto) {
+        Profiler profiler = new Profiler("createQuiz");
+        profiler.start("Create Quiz");
+
         logger.info("Attempting to create a new quiz in module ID {}", moduleId);
         try {
             QuizDto created = quizService.createQuiz(moduleId, quizDto);
             logger.info("Successfully created a new quiz with ID {} in module {}", created.getId(), moduleId);
             return new ResponseEntity<>(created, HttpStatus.CREATED);
-        } catch (NotFoundException e) {
+        } catch (Exception e) {
             logger.error("Error creating a new quiz in module ID {}, {}", moduleId, e.getMessage());
-            return new ResponseEntity<>(HttpStatus.NOT_FOUND);
+            throw e;
+        } finally {
+            TimeInstrument ti = profiler.stop();
+            ti.print();
         }
     }
     // 2. Retrieve an existing quiz.
@@ -46,29 +52,40 @@ public class QuizController {
     }
     // 3. Update an existing quiz.
     @PutMapping
-    public ResponseEntity<QuizDto> update(@PathVariable Long moduleId,
-                                          @RequestBody QuizDto quizDto) {
+    public ResponseEntity<QuizDto> update(@PathVariable Long moduleId, @RequestBody QuizDto quizDto) {
+        Profiler profiler = new Profiler("updateQuiz");
+        profiler.start("Update Quiz");
+
         logger.info("Attempting to update quiz in module ID {}", moduleId);
         try {
             QuizDto updated = quizService.updateQuiz(moduleId, quizDto);
             logger.info("Successfully updated quiz with ID {} in module {}", updated.getId(), moduleId);
             return ResponseEntity.status(HttpStatus.OK).body(updated);
-        } catch (NotFoundException e) {
+        } catch (Exception e) {
             logger.error("Error updating quiz in module ID {}, {}", moduleId, e.getMessage());
-            return new ResponseEntity<>(HttpStatus.NOT_FOUND);
+            throw e;
+        } finally {
+            TimeInstrument ti = profiler.stop();
+            ti.print();
         }
     }
     // 4. Delete a quiz.
     @DeleteMapping
     public ResponseEntity<QuizDto> delete(@PathVariable Long moduleId) {
+        Profiler profiler = new Profiler("deleteQuiz");
+        profiler.start("Delete Quiz");
+
         logger.debug("Attempting to delete quiz from module ID {}", moduleId);
         try {
             quizService.deleteQuiz(moduleId);
             logger.info("Successfully deleted quiz from module ID {}", moduleId);
             return ResponseEntity.noContent().build();
-        } catch (NotFoundException e) {
+        } catch (Exception e) {
             logger.error("Error deleting quiz in module ID {}, {}", moduleId, e.getMessage());
-            return new ResponseEntity<>(HttpStatus.NOT_FOUND);
+            throw e;
+        } finally {
+            TimeInstrument ti = profiler.stop();
+            ti.print();
         }
     }
 }

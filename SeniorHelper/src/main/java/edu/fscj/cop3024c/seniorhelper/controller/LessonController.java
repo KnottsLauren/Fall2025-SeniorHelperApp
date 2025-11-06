@@ -4,13 +4,14 @@ import edu.fscj.cop3024c.seniorhelper.error.NotFoundException;
 import edu.fscj.cop3024c.seniorhelper.model.LessonDto;
 import edu.fscj.cop3024c.seniorhelper.service.LessonService;
 import jakarta.validation.Valid;
+import org.slf4j.profiler.TimeInstrument;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-
+import org.slf4j.profiler.Profiler;
 import java.util.List;
 
 @RestController
@@ -41,43 +42,59 @@ public class LessonController {
     @PostMapping
     public ResponseEntity<LessonDto> createLesson(@PathVariable Long moduleId,
                                                   @Valid @RequestBody LessonDto lessonDto) {
+        Profiler profiler = new Profiler("createLesson");
+        profiler.start("Create Lesson");
+
         logger.info("Attempting to create a new lesson in module ID {}", moduleId);
         try {
             LessonDto created = lessonService.createLesson(moduleId, lessonDto);
             logger.info("Successfully created a new lesson with ID {} in module {}", created.getId(), moduleId);
             return new ResponseEntity<>(created, HttpStatus.CREATED);
-        } catch (NotFoundException e) {
+        } catch (Exception e) {
             logger.error("Error creating a new lesson in module ID {}, {}", moduleId, e.getMessage());
-            return new ResponseEntity<>(HttpStatus.NOT_FOUND);
+            throw e;
+        } finally {
+            TimeInstrument ti = profiler.stop();
+            ti.print();
         }
     }
     // 4. Update existing lesson.
     @PutMapping("/{lessonId}")
-    public ResponseEntity<LessonDto> updateLesson(@PathVariable Long moduleId,
-                                                  @PathVariable Long lessonId,
+    public ResponseEntity<LessonDto> updateLesson(@PathVariable Long moduleId, @PathVariable Long lessonId,
                                                   @RequestBody LessonDto lessonDto) {
+        Profiler profiler = new Profiler("updateLesson");
+        profiler.start("Update Lesson");
+
         logger.info("Attempting to update lesson ID {} in module ID {}", lessonId, moduleId);
         try {
             LessonDto updated = lessonService.updateLesson(moduleId, lessonId, lessonDto);
             logger.info("Successfully updated lesson ID {} in module ID {}", lessonId, moduleId);
             return ResponseEntity.status(HttpStatus.OK).body(updated);
-        } catch (NotFoundException e) {
+        } catch (Exception e) {
             logger.error("Error updating lesson in module ID {}, {}", moduleId, e.getMessage());
-            return new ResponseEntity<>(HttpStatus.NOT_FOUND);
+            throw e;
+        } finally {
+            TimeInstrument ti = profiler.stop();
+            ti.print();
         }
     }
     // 5. Delete lesson by its ID.
     @DeleteMapping("/{lessonId}")
-    public ResponseEntity<Void> delete(@PathVariable Long moduleId,
-                                       @PathVariable Long lessonId) {
+    public ResponseEntity<Void> delete(@PathVariable Long moduleId, @PathVariable Long lessonId) {
+        Profiler profiler = new Profiler("deleteLesson");
+        profiler.start("Delete Lesson");
+
         logger.debug("Attempting to delete lesson {} from module ID {}", lessonId, moduleId);
         try {
             lessonService.deleteLesson(moduleId, lessonId);
             logger.info("Successfully deleted lesson {} from module ID {}", lessonId, moduleId);
             return ResponseEntity.noContent().build();
-        } catch (NotFoundException e) {
+        } catch (Exception e) {
             logger.error("Error deleting lesson {} from module ID {}, {}", lessonId, moduleId, e.getMessage());
-            return new ResponseEntity<>(HttpStatus.NOT_FOUND);
+            throw e;
+        } finally {
+            TimeInstrument ti = profiler.stop();
+            ti.print();
         }
     }
 }

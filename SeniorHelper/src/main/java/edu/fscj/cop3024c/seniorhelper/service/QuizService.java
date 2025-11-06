@@ -19,7 +19,6 @@ public class QuizService {
     private final ProgressService progressService;
     @Autowired private QuizRepository quizRepository;
     @Autowired private ModuleRepository moduleRepository;
-//    @Autowired private LessonRepository lessonRepository;
     @Autowired private QuestionService questionService;
 
     public QuizService(QuizRepository quizRepository, ModuleRepository moduleRepository,
