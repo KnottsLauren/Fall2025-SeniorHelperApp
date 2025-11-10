@@ -9,6 +9,8 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.slf4j.profiler.Profiler;
+import org.slf4j.profiler.TimeInstrument;
 import java.util.*;
 
 @RestController
@@ -23,17 +25,21 @@ public class QuestionController {
     /* ----- Question Endpoints ----- */
     // 1. Create a new question.
     @PostMapping
-    public ResponseEntity<QuestionDto> create(@PathVariable Long moduleId,
-                                              @Valid @RequestBody QuestionDto questionDto) {
-        long start = System.currentTimeMillis(); // <-- Profiling start
-        logger.info("Creating question for moduleId={} with text='{}'", moduleId, questionDto.getText());
-
-        QuestionDto created = questionService.createQuestion(moduleId, questionDto);
-
-        long elapsed = System.currentTimeMillis() - start;
-        logger.info("Question created successfully with id={} in {} ms", created.getId(), elapsed);
-
-        return new ResponseEntity<>(created, HttpStatus.CREATED);
+    public ResponseEntity<QuestionDto> create(@PathVariable Long moduleId, @Valid @RequestBody QuestionDto questionDto) {
+        Profiler profiler = new Profiler("createQuestion");
+        profiler.start("Create Question");
+        logger.info("Attempting to create a new question in quiz for module ID {}", moduleId);
+        try {
+            QuestionDto created = questionService.createQuestion(moduleId, questionDto);
+            logger.info("Successfully created a new question with ID {} in module {}'s quiz", created.getId(), moduleId);
+            return new ResponseEntity<>(created, HttpStatus.CREATED);
+        } catch (Exception e) {
+            logger.error("Error creating a new question in quiz for module ID {}, {}", moduleId, e.getMessage());
+            throw e;
+        } finally {
+            TimeInstrument ti = profiler.stop();
+            ti.print();
+        }
     }
     // 2. Retrieve all questions for a quiz.
     @GetMapping
@@ -44,28 +50,38 @@ public class QuestionController {
     // 3. Update a question.
     @PutMapping("/{questionId}")
     public ResponseEntity<QuestionDto> update(@PathVariable Long moduleId, @PathVariable Long questionId,
-                                              @Valid @RequestBody QuestionDto questionDto) { 
-        long start = System.currentTimeMillis();
-        logger.info("Updating question id={} for moduleId={}", questionId, moduleId);
-
-        QuestionDto updated = questionService.updateQuestion(moduleId, questionId, questionDto);
-
-        long elapsed = System.currentTimeMillis() - start;
-        logger.info("Question id={} updated successfully in {} ms", questionId, elapsed);
-
-        return ResponseEntity.ok(updated);
+                                              @Valid @RequestBody QuestionDto questionDto) {
+        Profiler profiler = new Profiler("updateQuestion");
+        profiler.start("Update Question");
+        logger.info("Attempting to update question {} in module {}'s quiz", questionId, moduleId);
+        try {
+            QuestionDto updated = questionService.updateQuestion(moduleId, questionId, questionDto);
+            logger.info("Successfully updated question {} in module {}'s quiz", questionId, moduleId);
+            return ResponseEntity.status(HttpStatus.OK).body(updated);
+        } catch (Exception e) {
+            logger.error("Error updating question {} in quiz for module ID {}, {}", questionId, moduleId, e.getMessage());
+            throw e;
+        } finally {
+            TimeInstrument ti = profiler.stop();
+            ti.print();
+        }
     }
     // 4. Delete a question.
     @DeleteMapping("/{questionId}")
     public ResponseEntity<Void> delete(@PathVariable Long moduleId, @PathVariable Long questionId) {
-        long start = System.currentTimeMillis();
-        logger.info("Deleting question id={} for moduleId={}", questionId, moduleId);
-
-        questionService.deleteQuestion(moduleId, questionId);
-
-        long elapsed = System.currentTimeMillis() - start;
-        logger.info("Question id={} deleted successfully in {} ms", questionId, elapsed);
-
-        return ResponseEntity.noContent().build();
+        Profiler profiler = new Profiler("deleteQuestion");
+        profiler.start("Delete Question");
+        logger.info("Attempting to delete question {} in module {}'s quiz", questionId, moduleId);
+        try {
+            questionService.deleteQuestion(moduleId, questionId);
+            logger.info("Successfully deleted question from module {}'s quiz", moduleId);
+            return new ResponseEntity<>(HttpStatus.NO_CONTENT);
+        } catch (Exception e) {
+            logger.error("Error deleting question {} in module {}'s quiz, {}", questionId, moduleId, e.getMessage());
+            throw e;
+        } finally {
+            TimeInstrument ti = profiler.stop();
+            ti.print();
+        }
     }
 }
