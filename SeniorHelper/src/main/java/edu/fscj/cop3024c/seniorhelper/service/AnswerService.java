@@ -1,15 +1,12 @@
 package edu.fscj.cop3024c.seniorhelper.service;
 
 import edu.fscj.cop3024c.seniorhelper.entities.Answer;
-import edu.fscj.cop3024c.seniorhelper.entities.Module;
-import edu.fscj.cop3024c.seniorhelper.entities.Lesson;
 import edu.fscj.cop3024c.seniorhelper.entities.Quiz;
 import edu.fscj.cop3024c.seniorhelper.entities.Question;
 import edu.fscj.cop3024c.seniorhelper.error.NotFoundException;
 import edu.fscj.cop3024c.seniorhelper.model.AnswerDto;
 import edu.fscj.cop3024c.seniorhelper.repository.*;
 import org.springframework.transaction.annotation.Transactional;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import java.util.stream.Collectors;
 import java.util.*;
@@ -17,16 +14,12 @@ import java.util.*;
 @Service
 public class AnswerService {
 
-    @Autowired private AnswerRepository answerRepository;
-    @Autowired private ModuleRepository moduleRepository;
-//    @Autowired private LessonRepository lessonRepository;
-    @Autowired private QuizRepository quizRepository;
-    @Autowired private QuestionRepository questionRepository;
+    private final AnswerRepository answerRepository;
+    private final QuizRepository quizRepository;
+    private final QuestionRepository questionRepository;
 
-    public AnswerService(AnswerRepository answerRepository, ModuleRepository moduleRepository,
-                         QuizRepository quizRepository, QuestionRepository questionRepository) {
+    public AnswerService(AnswerRepository answerRepository, QuizRepository quizRepository, QuestionRepository questionRepository) {
         this.answerRepository = answerRepository;
-        this.moduleRepository = moduleRepository;
         this.quizRepository = quizRepository;
         this.questionRepository = questionRepository;
     }
@@ -51,7 +44,6 @@ public class AnswerService {
                 .stream()
                 .map(this::convertToDto)
                 .collect(Collectors.toList());
-
     }
 
     @Transactional
@@ -67,6 +59,8 @@ public class AnswerService {
     @Transactional
     public void deleteAnswer(Long moduleId, Long questionId, Long answerId) {
         Answer answer = verifyAnswer(moduleId, questionId, answerId);
+        Question question = answer.getQuestion();
+        question.getAnswers().remove(answer);
         answerRepository.delete(answer);
     }
 
