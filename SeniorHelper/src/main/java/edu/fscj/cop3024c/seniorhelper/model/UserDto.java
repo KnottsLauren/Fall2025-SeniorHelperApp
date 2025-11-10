@@ -22,15 +22,14 @@ public class UserDto {
     // === Constructors ===
     public UserDto() {}
 
-    public UserDto(Integer id, String username, String role, String password) {
+    public UserDto(Integer id, String username, String role) {
         this.id = id;
         this.username = username;
         this.role = role;
         this.password = password;
     }
 
-    public UserDto(Integer id, String username, String s) {
-    }
+
 
     // === Getters and Setters ===
     public Integer getId() {
