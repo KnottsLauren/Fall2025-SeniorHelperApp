@@ -64,10 +64,16 @@ public class AnswerService {
         return convertToDto(updated);
     }
 
+//    @Transactional
+//    public void deleteAnswer(Long moduleId, Long questionId, Long answerId) {
+//        Answer answer = verifyAnswer(moduleId, questionId, answerId);
+//        answerRepository.delete(answer);
+//    }
+
     @Transactional
     public void deleteAnswer(Long moduleId, Long questionId, Long answerId) {
-        Answer answer = verifyAnswer(moduleId, questionId, answerId);
-        answerRepository.delete(answer);
+        verifyAnswer(moduleId, questionId, answerId);
+        answerRepository.deleteByIdAndQuestionId(answerId, questionId);
     }
 
     private Question verifyQuestionBelongsToModuleQuiz(Long moduleId, Long questionId) {
