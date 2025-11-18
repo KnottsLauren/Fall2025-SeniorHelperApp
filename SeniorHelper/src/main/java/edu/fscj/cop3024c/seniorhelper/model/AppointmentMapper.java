@@ -12,8 +12,6 @@ import edu.fscj.cop3024c.seniorhelper.entities.Appointment;
                     a.getTitle(),
                     a.getNotes(),
                     a.getLocation(),
-                    a.getStartDate(),
-                    a.getEndDate(),
                     a.getStart(),
                     a.getEnd()
             );
@@ -24,8 +22,6 @@ import edu.fscj.cop3024c.seniorhelper.entities.Appointment;
             target.setTitle(src.getTitle());
             target.setNotes(src.getNotes());
             target.setLocation(src.getLocation());
-            target.setStartDate(src.getStartDate());
-            target.setEndDate(src.getEndDate());
             target.setStart(src.getStart());
             target.setEnd(src.getEnd());
         }
