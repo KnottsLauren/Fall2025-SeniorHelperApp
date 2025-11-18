@@ -20,12 +20,10 @@ public class Appointment {
 
     @Column(name = "notes", length = 1000)
     private String notes;
-
-    @NotNull
+    
     @Column(name = "start")
     private LocalDateTime start;
 
-    @NotNull
     @Column(name = "\"end\"")
     private LocalDateTime end;
 

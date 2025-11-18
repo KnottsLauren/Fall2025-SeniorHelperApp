@@ -9,7 +9,6 @@ import edu.fscj.cop3024c.seniorhelper.entities.Appointment;
         public static AppointmentDto toDto(Appointment a) {
             return new AppointmentDto(
                     a.getId(),
-                    a.getSenior() != null ? a.getSenior().getId() : null,
                     a.getTitle(),
                     a.getNotes(),
                     a.getLocation(),
