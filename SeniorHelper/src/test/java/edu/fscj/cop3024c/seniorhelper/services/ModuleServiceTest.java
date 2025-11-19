@@ -1,8 +1,10 @@
 package edu.fscj.cop3024c.seniorhelper.services;
 
 import edu.fscj.cop3024c.seniorhelper.entities.Module;
+import edu.fscj.cop3024c.seniorhelper.error.NotFoundException;
 import edu.fscj.cop3024c.seniorhelper.model.ModuleDto;
 import edu.fscj.cop3024c.seniorhelper.repository.ModuleRepository;
+import edu.fscj.cop3024c.seniorhelper.service.LessonService;
 import edu.fscj.cop3024c.seniorhelper.service.ModuleService;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -21,6 +23,10 @@ public class ModuleServiceTest {
 
     @Mock
     private ModuleRepository moduleRepository;
+
+    @Mock
+    private LessonService lessonService;
+
     @InjectMocks
     private ModuleService moduleService;
 
@@ -29,9 +35,11 @@ public class ModuleServiceTest {
         Module module1 = new Module();
         module1.setId(1L);
         module1.setTitle("Recognizing Common Scam Tactics");
+
         Module module2 = new Module();
         module2.setId(2L);
         module2.setTitle("Password Safety and Account Protection");
+
         when(moduleRepository.findAll()).thenReturn(Arrays.asList(module1, module2));
 
         // When
@@ -39,7 +47,8 @@ public class ModuleServiceTest {
 
         // Then
         assertThat(result).isNotNull().hasSize(2);
-        assertThat(result.get(0).getTitle()).isEqualTo("Recognizing Common Scam Tactics");
+        assertThat(result.get(0).getTitle())
+                .isEqualTo("Recognizing Common Scam Tactics");
         verify(moduleRepository, times(1)).findAll();
     }
 
@@ -92,7 +101,9 @@ public class ModuleServiceTest {
     void deleteById_ShouldDeleteModule() {
         //Given
         Long moduleId = 1L;
-        when(moduleRepository.existsById(moduleId)).thenReturn(true);
+        Module module = new Module();
+        module.setId(moduleId);
+        when(moduleRepository.findById(moduleId)).thenReturn(Optional.of(module));
 
         // When
         moduleService.delete(moduleId);
@@ -105,11 +116,13 @@ public class ModuleServiceTest {
     void deleteById_ShouldThrow_WhenModuleDoesNotExist() {
         // Given
         Long moduleId = 99L;
-        when(moduleRepository.existsById(moduleId)).thenReturn(false);
+        when(moduleRepository.findById(moduleId)).thenReturn(Optional.empty());
 
         // Then
         assertThatThrownBy(() -> moduleService.delete(moduleId))
-                .isInstanceOf(RuntimeException.class)
+                .isInstanceOf(NotFoundException.class)
                 .hasMessageContaining(String.valueOf(moduleId));
+
+        verify(moduleRepository, never()).deleteById(moduleId);
     }
 }
