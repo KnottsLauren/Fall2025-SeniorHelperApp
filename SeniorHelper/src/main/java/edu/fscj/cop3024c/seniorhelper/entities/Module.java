@@ -11,7 +11,8 @@ public class Module {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "module_id", nullable = false)
-    private Long id;
+    //private Integer id;
+     private Long id;
 
     @Column(name = "title", nullable = false)
     private String title;
@@ -37,6 +38,8 @@ public class Module {
     }
 
     // Getters & Setters
+    //public Integer getId() { return id; }
+    //public void setId(Integer id) { this.id = id; }
     public Long getId() { return id; }
     public void setId(Long id) { this.id = id; }
 
