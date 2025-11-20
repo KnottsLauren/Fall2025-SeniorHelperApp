@@ -36,7 +36,7 @@ public class ModuleService {
     }
     // Find one module.
     @Transactional(readOnly = true)
-    public ModuleDto findById(Long id) {
+    public ModuleDto findById(Integer id) {
         return moduleRepository.findById(id)
                 .map(this::convertToDto)
                 .orElseThrow(() ->
@@ -56,7 +56,6 @@ public class ModuleService {
                 lesson.setTitle(lessonDto.getTitle());
                 lesson.setDescription(lessonDto.getDescription());
                 lessons.add(lesson);
-                //module.addLesson(lesson);
             }
             module.setLessons(lessons);
         }
@@ -65,7 +64,7 @@ public class ModuleService {
     }
     // Update module.
     @Transactional
-    public ModuleDto updateModule(Long moduleId, ModuleDto moduleDto) {
+    public ModuleDto updateModule(Integer moduleId, ModuleDto moduleDto) {
         Module module = moduleRepository.findById(moduleId)
                 .orElseThrow(() -> new NotFoundException("Module not found with ID: " + moduleId));
 
@@ -77,7 +76,7 @@ public class ModuleService {
     }
     // Delete module.
     @Transactional
-    public ModuleDto delete(Long id) {
+    public ModuleDto delete(Integer id) {
         Module toDelete = moduleRepository.findById(id).orElseThrow(() ->
                 new NotFoundException("Unable to locate 'Module' associated with ID: " + id));
         ModuleDto deletedDto = convertToDto(toDelete);

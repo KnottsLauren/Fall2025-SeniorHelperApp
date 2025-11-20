@@ -25,7 +25,7 @@ public class AnswerService {
     }
 
     @Transactional
-    public AnswerDto createAnswer(Long moduleId, Long questionId, AnswerDto dto) {
+    public AnswerDto createAnswer(Integer moduleId, Integer questionId, AnswerDto dto) {
         Question question = verifyQuestionBelongsToModuleQuiz(moduleId, questionId);
 
         Answer answer = new Answer();
@@ -37,7 +37,7 @@ public class AnswerService {
     }
 
     @Transactional(readOnly = true)
-    public List<AnswerDto> findAnswersByQuestion(Long moduleId, Long questionId) {
+    public List<AnswerDto> findAnswersByQuestion(Integer moduleId, Integer questionId) {
         Question question = verifyQuestionBelongsToModuleQuiz(moduleId, questionId);
 
         return question.getAnswers()
@@ -47,7 +47,7 @@ public class AnswerService {
     }
 
     @Transactional
-    public AnswerDto updateAnswer(Long moduleId, Long questionId, Long answerId, AnswerDto dto) {
+    public AnswerDto updateAnswer(Integer moduleId, Integer questionId, Integer answerId, AnswerDto dto) {
         Answer answer = verifyAnswer(moduleId, questionId, answerId);
 
         answer.setText(dto.getText());
@@ -57,14 +57,14 @@ public class AnswerService {
     }
 
     @Transactional
-    public void deleteAnswer(Long moduleId, Long questionId, Long answerId) {
+    public void deleteAnswer(Integer moduleId, Integer questionId, Integer answerId) {
         Answer answer = verifyAnswer(moduleId, questionId, answerId);
         Question question = answer.getQuestion();
         question.getAnswers().remove(answer);
         answerRepository.delete(answer);
     }
 
-    private Question verifyQuestionBelongsToModuleQuiz(Long moduleId, Long questionId) {
+    private Question verifyQuestionBelongsToModuleQuiz(Integer moduleId, Integer questionId) {
         Quiz quiz = quizRepository.findByModuleId(moduleId)
                 .orElseThrow(() -> new NotFoundException("Quiz not found in module with ID: " + moduleId));
 
@@ -77,7 +77,7 @@ public class AnswerService {
         return question;
     }
 
-    private Answer verifyAnswer(Long moduleId, Long questionId, Long answerId) {
+    private Answer verifyAnswer(Integer moduleId, Integer questionId, Integer answerId) {
         Question question = verifyQuestionBelongsToModuleQuiz(moduleId, questionId);
 
         Answer answer = answerRepository.findById(answerId)

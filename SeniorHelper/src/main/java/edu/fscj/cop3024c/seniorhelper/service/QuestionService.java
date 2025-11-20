@@ -31,7 +31,7 @@ public class QuestionService {
     }
 
     @Transactional
-    public QuestionDto createQuestion(Long moduleId, QuestionDto dto) {
+    public QuestionDto createQuestion(Integer moduleId, QuestionDto dto) {
         Quiz quiz = verifyModuleQuiz(moduleId);
 
         Question question = new Question();
@@ -42,7 +42,7 @@ public class QuestionService {
     }
 
     @Transactional(readOnly = true)
-    public List<QuestionDto> findAllQuestions(Long moduleId) {
+    public List<QuestionDto> findAllQuestions(Integer moduleId) {
         Quiz quiz = verifyModuleQuiz(moduleId);
         return questionRepository.findByQuizId(quiz.getId())
                 .stream()
@@ -51,7 +51,7 @@ public class QuestionService {
     }
 
     @Transactional
-    public QuestionDto updateQuestion(Long moduleId, Long questionId, QuestionDto dto) {
+    public QuestionDto updateQuestion(Integer moduleId, Integer questionId, QuestionDto dto) {
         Quiz quiz = verifyModuleQuiz(moduleId);
         Question question = questionRepository.findByIdAndQuizId(questionId, quiz.getId())
                 .orElseThrow(() -> new NotFoundException("Question not found"));
@@ -62,7 +62,7 @@ public class QuestionService {
     }
 
     @Transactional
-    public void deleteQuestion(Long moduleId, Long questionId) {
+    public void deleteQuestion(Integer moduleId, Integer questionId) {
         Quiz quiz = verifyModuleQuiz(moduleId);
         Question question = questionRepository.findByIdAndQuizId(questionId, quiz.getId())
                 .orElseThrow(() -> new NotFoundException("Question not found"));
@@ -70,7 +70,7 @@ public class QuestionService {
         questionRepository.delete(question);
     }
 
-    private Quiz verifyModuleQuiz(Long moduleId) {
+    private Quiz verifyModuleQuiz(Integer moduleId) {
         Module module = moduleRepository.findById(moduleId)
                 .orElseThrow(() -> new NotFoundException("Module not found"));
 

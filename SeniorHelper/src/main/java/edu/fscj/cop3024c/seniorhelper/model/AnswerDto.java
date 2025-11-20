@@ -7,7 +7,7 @@ import jakarta.validation.constraints.*;
 public class AnswerDto {
     @Schema(accessMode = Schema.AccessMode.READ_ONLY)
     @JsonProperty(access = JsonProperty.Access.READ_ONLY)
-    public Long id;
+    public Integer id;
 
     @NotBlank(message = "Answer text cannot be empty or blank")
     public String text;
@@ -16,8 +16,8 @@ public class AnswerDto {
     public boolean correct;
 
     // Getters & Setters
-    public Long getId() { return id; }
-    public void setId(Long id) { this.id = id; }
+    public Integer getId() { return id; }
+    public void setId(Integer id) { this.id = id; }
 
     public String getText() { return text; }
     public void setText(String text) { this.text = text; }

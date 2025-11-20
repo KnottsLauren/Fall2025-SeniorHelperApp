@@ -27,7 +27,7 @@ public class QuizController {
     /* ----- Quiz Endpoints ----- */
     // 1. Create a new quiz.
     @PostMapping
-    public ResponseEntity<QuizDto> create(@PathVariable Long moduleId, @Valid @RequestBody QuizDto quizDto) {
+    public ResponseEntity<QuizDto> create(@PathVariable Integer moduleId, @Valid @RequestBody QuizDto quizDto) {
         Profiler profiler = new Profiler("createQuiz");
         profiler.start("Create Quiz");
 
@@ -46,13 +46,13 @@ public class QuizController {
     }
     // 2. Retrieve an existing quiz.
     @GetMapping
-    public ResponseEntity<QuizDto> getQuiz(@PathVariable Long moduleId) {
+    public ResponseEntity<QuizDto> getQuiz(@PathVariable Integer moduleId) {
         QuizDto quiz = quizService.findQuiz(moduleId);
         return ResponseEntity.status(HttpStatus.OK).body(quiz);
     }
     // 3. Update an existing quiz.
     @PutMapping
-    public ResponseEntity<QuizDto> update(@PathVariable Long moduleId, @RequestBody QuizDto quizDto) {
+    public ResponseEntity<QuizDto> update(@PathVariable Integer moduleId, @RequestBody QuizDto quizDto) {
         Profiler profiler = new Profiler("updateQuiz");
         profiler.start("Update Quiz");
 
@@ -71,7 +71,7 @@ public class QuizController {
     }
     // 4. Delete a quiz.
     @DeleteMapping
-    public ResponseEntity<QuizDto> delete(@PathVariable Long moduleId) {
+    public ResponseEntity<QuizDto> delete(@PathVariable Integer moduleId) {
         Profiler profiler = new Profiler("deleteQuiz");
         profiler.start("Delete Quiz");
 
