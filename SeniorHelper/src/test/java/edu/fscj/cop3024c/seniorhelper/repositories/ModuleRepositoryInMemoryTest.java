@@ -50,6 +50,6 @@ public class ModuleRepositoryInMemoryTest {
 
     @Test   // Find Module by id, should return empty if it does not exist.
     void findById_ShouldReturnEmpty_WhenNotExists() {
-        assertThat(moduleRepository.findById(999L)).isEmpty();
+        assertThat(moduleRepository.findById(999)).isEmpty();
     }
 }

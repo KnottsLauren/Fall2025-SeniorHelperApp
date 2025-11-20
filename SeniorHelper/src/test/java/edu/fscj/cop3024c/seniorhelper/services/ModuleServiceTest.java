@@ -33,11 +33,11 @@ public class ModuleServiceTest {
     @Test   // findAll()
     void findAll_ShouldReturnModuleList() {
         Module module1 = new Module();
-        module1.setId(1L);
+        module1.setId(1);
         module1.setTitle("Recognizing Common Scam Tactics");
 
         Module module2 = new Module();
-        module2.setId(2L);
+        module2.setId(2);
         module2.setTitle("Password Safety and Account Protection");
 
         when(moduleRepository.findAll()).thenReturn(Arrays.asList(module1, module2));
@@ -60,7 +60,7 @@ public class ModuleServiceTest {
         moduleToSave.setDescription("Exploring various ways to secure your digital accounts.");
 
         Module savedModule = new Module();
-        savedModule.setId(1L);
+        savedModule.setId(1);
         savedModule.setTitle(moduleToSave.getTitle());
         savedModule.setDescription(moduleToSave.getDescription());
 
@@ -79,7 +79,7 @@ public class ModuleServiceTest {
     @Test   // Retrieval by ID
     void findById_ShouldReturnModuleDTO_WhenModuleExists() {
         // Given
-        Long moduleId = 1L;
+        Integer moduleId = 1;
         Module module = new Module();
         module.setId(moduleId);
         module.setTitle("Test Module");
@@ -100,7 +100,7 @@ public class ModuleServiceTest {
     @Test   // deleteById()
     void deleteById_ShouldDeleteModule() {
         //Given
-        Long moduleId = 1L;
+        Integer moduleId = 1;
         Module module = new Module();
         module.setId(moduleId);
         when(moduleRepository.findById(moduleId)).thenReturn(Optional.of(module));
@@ -115,7 +115,7 @@ public class ModuleServiceTest {
     @Test   // deleteById() throws Exception when module doesn't exist
     void deleteById_ShouldThrow_WhenModuleDoesNotExist() {
         // Given
-        Long moduleId = 99L;
+        Integer moduleId = 99;
         when(moduleRepository.findById(moduleId)).thenReturn(Optional.empty());
 
         // Then
