@@ -34,8 +34,8 @@ public class ProgressController {
     // Complete a lesson (with logging)
     @PostMapping("/modules/{moduleId}/lessons/{lessonId}/complete")
     public ResponseEntity<Void> completeLesson(
-            @PathVariable Long moduleId,
-            @PathVariable Long lessonId,
+            @PathVariable Integer moduleId,
+            @PathVariable Integer lessonId,
             @RequestHeader(name = AUTH_HEADER, required = false) String token) {
         Profiler profiler = new Profiler("completeLesson");
         profiler.start("progressService.complete");
@@ -61,8 +61,8 @@ public class ProgressController {
     // Un-complete a lesson
     @DeleteMapping("/modules/{moduleId}/lessons/{lessonId}/complete")
     public ResponseEntity<Void> uncompleteLesson(
-            @PathVariable Long moduleId,
-            @PathVariable Long lessonId,
+            @PathVariable Integer moduleId,
+            @PathVariable Integer lessonId,
             @RequestHeader(name = AUTH_HEADER, required = false) String token) {
         Profiler profiler = new Profiler("uncompleteLesson");
         profiler.start("progressService.uncomplete");
@@ -88,8 +88,8 @@ public class ProgressController {
     // Complete a quiz
     @PostMapping("/modules/{moduleId}/quiz/{quizId}/complete")
     public ResponseEntity<Void> completeQuiz(
-            @PathVariable Long moduleId,
-            @PathVariable Long quizId,
+            @PathVariable Integer moduleId,
+            @PathVariable Integer quizId,
             @RequestHeader(name = AUTH_HEADER, required = false) String token) {
         User me = authService.requireUserByToken(token);
         progressService.completeQuiz(moduleId, quizId, me);
@@ -99,8 +99,8 @@ public class ProgressController {
     // Un-complete a quiz
     @DeleteMapping("/modules/{moduleId}/quiz/{quizId}/complete")
     public ResponseEntity<Void> uncompleteQuiz(
-            @PathVariable Long moduleId,
-            @PathVariable Long quizId,
+            @PathVariable Integer moduleId,
+            @PathVariable Integer quizId,
             @RequestHeader(name = AUTH_HEADER, required = false) String token) {
         User me = authService.requireUserByToken(token);
         progressService.uncompleteQuiz(moduleId, quizId, me);
