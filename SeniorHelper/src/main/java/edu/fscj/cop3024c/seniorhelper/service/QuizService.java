@@ -31,7 +31,7 @@ public class QuizService {
 
     // Create a new quiz for a module.
     @Transactional
-    public QuizDto createQuiz(Long moduleId, QuizDto quizDto) {
+    public QuizDto createQuiz(Integer moduleId, QuizDto quizDto) {
         Module module = moduleRepository.findById(moduleId)
                 .orElseThrow(() -> new NotFoundException("Module not found with ID: " + moduleId));
 
@@ -51,7 +51,7 @@ public class QuizService {
     }
 
     @Transactional(readOnly = true)
-    public QuizDto findQuiz(Long moduleId) {
+    public QuizDto findQuiz(Integer moduleId) {
         Module module = moduleRepository.findById(moduleId)
                 .orElseThrow(() -> new NotFoundException("Module not found with ID: " + moduleId));
 
@@ -63,7 +63,7 @@ public class QuizService {
     }
 
     @Transactional
-    public QuizDto updateQuiz(Long moduleId, QuizDto quizDto) {
+    public QuizDto updateQuiz(Integer moduleId, QuizDto quizDto) {
         Module module = moduleRepository.findById(moduleId)
                 .orElseThrow(() -> new NotFoundException("Module not found with ID: " + moduleId));
 
@@ -78,7 +78,7 @@ public class QuizService {
     }
 
     @Transactional
-    public void deleteQuiz(Long moduleId) {
+    public void deleteQuiz(Integer moduleId) {
         Module module = moduleRepository.findById(moduleId)
                 .orElseThrow(() -> new NotFoundException("Module not found with ID: " + moduleId));
 

@@ -9,7 +9,7 @@ import java.util.List;
 public class QuestionDto {
     @Schema(accessMode = Schema.AccessMode.READ_ONLY)
     @JsonProperty(access = JsonProperty.Access.READ_ONLY)
-    public Long id;
+    public Integer id;
 
     @NotBlank(message = "Question text required")
     public String text;
@@ -19,8 +19,8 @@ public class QuestionDto {
     public List<AnswerDto> answers;
 
     // Getters & Setters
-    public Long getId() { return id; }
-    public void setId(Long id) { this.id = id; }
+    public Integer getId() { return id; }
+    public void setId(Integer id) { this.id = id; }
 
     public String getText() { return text; }
     public void setText(String text) { this.text = text; }
