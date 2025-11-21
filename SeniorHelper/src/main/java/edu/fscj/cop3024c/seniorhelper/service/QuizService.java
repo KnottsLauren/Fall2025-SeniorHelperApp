@@ -102,16 +102,4 @@ public class QuizService {
         );
         return dto;
     }
-    // 8. Complete Quiz.
-//    @Transactional
-//    public void completeQuiz(Long moduleId, Long lessonId, Long quizId, User user) {
-//        verifyModuleAndLesson(moduleId, lessonId);
-//
-//        // Ensure the quiz belongs to the lesson
-//        Quiz quiz = quizRepository.findByIdAndLessonId(quizId, lessonId)
-//                .orElseThrow(() -> new NotFoundException("Quiz not found with ID: " + quizId));
-//
-//        // Mark the lesson complete using existing ProgressService logic
-//        progressService.complete(moduleId, lessonId, user);
-//    }
 }
