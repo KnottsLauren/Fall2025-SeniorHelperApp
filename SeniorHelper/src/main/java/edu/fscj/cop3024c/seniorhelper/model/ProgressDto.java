@@ -15,14 +15,14 @@ public class ProgressDto {
 
     // Module ======================================
     public static class Module {
-        private Long moduleId;
+        private Integer moduleId;
         private String moduleTitle;
         private List<Lesson> lessons;
 
         private Quiz quiz;
 
-        public Long getModuleId() { return moduleId; }
-        public void setModuleId(Long moduleId) { this.moduleId = moduleId; }
+        public Integer getModuleId() { return moduleId; }
+        public void setModuleId(Integer moduleId) { this.moduleId = moduleId; }
 
         public String getModuleTitle() { return moduleTitle; }
         public void setModuleTitle(String moduleTitle) { this.moduleTitle = moduleTitle; }
@@ -36,19 +36,19 @@ public class ProgressDto {
 
     // Lesson ================================================
     public static class Lesson {
-        private Long id;
+        private Integer id;
         private String title;
         private boolean completed;
 
         public Lesson() {}
-        public Lesson(Long id, String title, boolean completed) {
+        public Lesson(Integer id, String title, boolean completed) {
             this.id = id;
             this.title = title;
             this.completed = completed;
         }
 
-        public Long getId() { return id; }
-        public void setId(Long id) { this.id = id; }
+        public Integer getId() { return id; }
+        public void setId(Integer id) { this.id = id; }
 
         public String getTitle() { return title; }
         public void setTitle(String title) { this.title = title; }
@@ -59,19 +59,19 @@ public class ProgressDto {
 
     // Quiz ======================================================
     public static class Quiz {
-        private Long id;
+        private Integer id;
         private String name;
         private boolean completed;
 
         public Quiz() {}
-        public Quiz(Long id, String name, boolean completed) {
+        public Quiz(Integer id, String name, boolean completed) {
             this.id = id;
             this.name = name;
             this.completed = completed;
         }
 
-        public Long getId() { return id; }
-        public void setId(Long id) { this.id = id; }
+        public Integer getId() { return id; }
+        public void setId(Integer id) { this.id = id; }
 
         public String getName() { return name; }
         public void setName(String name) { this.name = name; }

@@ -8,7 +8,7 @@ import java.util.*;
 
 @Repository
 public interface QuizRepository extends JpaRepository<Quiz, Long> {
-    Optional<Quiz> findByModuleId(Long moduleId);
-    void deleteByModuleId(Long moduleId);
-    boolean existsByModuleId(Long moduleId);
+    Optional<Quiz> findByModuleId(Integer moduleId);
+    void deleteByModuleId(Integer moduleId);
+    boolean existsByModuleId(Integer moduleId);
 }

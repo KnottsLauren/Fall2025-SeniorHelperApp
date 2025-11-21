@@ -1,7 +1,6 @@
 package edu.fscj.cop3024c.seniorhelper.controller;
 
 import edu.fscj.cop3024c.seniorhelper.entities.Module;
-import edu.fscj.cop3024c.seniorhelper.error.NotFoundException;
 import edu.fscj.cop3024c.seniorhelper.model.ModuleDto;
 import edu.fscj.cop3024c.seniorhelper.service.ModuleService;
 import jakarta.validation.Valid;
@@ -32,7 +31,7 @@ public class ModuleController {
     }
     // 2. Retrieve an existing module.
     @GetMapping("/{id}")
-    public ResponseEntity<ModuleDto> getModuleById(@PathVariable Long id) {
+    public ResponseEntity<ModuleDto> getModuleById(@PathVariable Integer id) {
         ModuleDto module = moduleService.findById(id);
         return ResponseEntity.ok(module);
     }
@@ -57,7 +56,7 @@ public class ModuleController {
     }
     // 4. Update module by its ID.
     @PutMapping("/{moduleId}")
-    public ResponseEntity<ModuleDto> update(@PathVariable Long moduleId, @RequestBody ModuleDto moduleDto) {
+    public ResponseEntity<ModuleDto> update(@PathVariable Integer moduleId, @RequestBody ModuleDto moduleDto) {
         Profiler profiler = new Profiler("updateModule");
         profiler.start("Update Module");
 
@@ -76,7 +75,7 @@ public class ModuleController {
     }
     // 5. Delete module by its ID.
     @DeleteMapping("/{id}")
-    public ResponseEntity<Module> deleteModule(@PathVariable Long id) {
+    public ResponseEntity<Module> deleteModule(@PathVariable Integer id) {
         Profiler profiler = new Profiler("deleteModule");
         profiler.start("Delete Module");
 

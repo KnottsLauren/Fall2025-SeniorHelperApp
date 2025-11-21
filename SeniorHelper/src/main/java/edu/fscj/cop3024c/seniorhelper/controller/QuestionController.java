@@ -25,7 +25,7 @@ public class QuestionController {
     /* ----- Question Endpoints ----- */
     // 1. Create a new question.
     @PostMapping
-    public ResponseEntity<QuestionDto> create(@PathVariable Long moduleId, @Valid @RequestBody QuestionDto questionDto) {
+    public ResponseEntity<QuestionDto> create(@PathVariable Integer moduleId, @Valid @RequestBody QuestionDto questionDto) {
         Profiler profiler = new Profiler("createQuestion");
         profiler.start("Create Question");
         logger.info("Attempting to create a new question in quiz for module ID {}", moduleId);
@@ -43,13 +43,13 @@ public class QuestionController {
     }
     // 2. Retrieve all questions for a quiz.
     @GetMapping
-    public ResponseEntity<List<QuestionDto>> getAll(@PathVariable Long moduleId) {
+    public ResponseEntity<List<QuestionDto>> getAll(@PathVariable Integer moduleId) {
         List<QuestionDto> questions = questionService.findAllQuestions(moduleId);
         return ResponseEntity.ok(questions);
     }
     // 3. Update a question.
     @PutMapping("/{questionId}")
-    public ResponseEntity<QuestionDto> update(@PathVariable Long moduleId, @PathVariable Long questionId,
+    public ResponseEntity<QuestionDto> update(@PathVariable Integer moduleId, @PathVariable Integer questionId,
                                               @Valid @RequestBody QuestionDto questionDto) {
         Profiler profiler = new Profiler("updateQuestion");
         profiler.start("Update Question");
@@ -68,7 +68,7 @@ public class QuestionController {
     }
     // 4. Delete a question.
     @DeleteMapping("/{questionId}")
-    public ResponseEntity<Void> delete(@PathVariable Long moduleId, @PathVariable Long questionId) {
+    public ResponseEntity<Void> delete(@PathVariable Integer moduleId, @PathVariable Integer questionId) {
         Profiler profiler = new Profiler("deleteQuestion");
         profiler.start("Delete Question");
         logger.info("Attempting to delete question {} in module {}'s quiz", questionId, moduleId);

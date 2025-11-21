@@ -7,9 +7,7 @@ import edu.fscj.cop3024c.seniorhelper.model.QuizDto;
 import edu.fscj.cop3024c.seniorhelper.repository.ModuleRepository;
 import edu.fscj.cop3024c.seniorhelper.repository.QuizRepository;
 import org.springframework.transaction.annotation.Transactional;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
-import java.util.*;
 import java.util.stream.Collectors;
 import edu.fscj.cop3024c.seniorhelper.entities.User;
 
@@ -17,9 +15,9 @@ import edu.fscj.cop3024c.seniorhelper.entities.User;
 public class QuizService {
 
     private final ProgressService progressService;
-    @Autowired private QuizRepository quizRepository;
-    @Autowired private ModuleRepository moduleRepository;
-    @Autowired private QuestionService questionService;
+    private final QuizRepository quizRepository;
+    private final ModuleRepository moduleRepository;
+    private final QuestionService questionService;
 
     public QuizService(QuizRepository quizRepository, ModuleRepository moduleRepository,
                        QuestionService questionService, ProgressService progressService) {
@@ -31,7 +29,7 @@ public class QuizService {
 
     // Create a new quiz for a module.
     @Transactional
-    public QuizDto createQuiz(Long moduleId, QuizDto quizDto) {
+    public QuizDto createQuiz(Integer moduleId, QuizDto quizDto) {
         Module module = moduleRepository.findById(moduleId)
                 .orElseThrow(() -> new NotFoundException("Module not found with ID: " + moduleId));
 
@@ -51,7 +49,7 @@ public class QuizService {
     }
 
     @Transactional(readOnly = true)
-    public QuizDto findQuiz(Long moduleId) {
+    public QuizDto findQuiz(Integer moduleId) {
         Module module = moduleRepository.findById(moduleId)
                 .orElseThrow(() -> new NotFoundException("Module not found with ID: " + moduleId));
 
@@ -63,7 +61,7 @@ public class QuizService {
     }
 
     @Transactional
-    public QuizDto updateQuiz(Long moduleId, QuizDto quizDto) {
+    public QuizDto updateQuiz(Integer moduleId, QuizDto quizDto) {
         Module module = moduleRepository.findById(moduleId)
                 .orElseThrow(() -> new NotFoundException("Module not found with ID: " + moduleId));
 
@@ -78,7 +76,7 @@ public class QuizService {
     }
 
     @Transactional
-    public void deleteQuiz(Long moduleId) {
+    public void deleteQuiz(Integer moduleId) {
         Module module = moduleRepository.findById(moduleId)
                 .orElseThrow(() -> new NotFoundException("Module not found with ID: " + moduleId));
 

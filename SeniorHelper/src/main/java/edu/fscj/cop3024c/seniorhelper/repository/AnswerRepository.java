@@ -6,7 +6,7 @@ import org.springframework.stereotype.Repository;
 import java.util.*;
 
 @Repository
-public interface AnswerRepository extends JpaRepository<Answer, Long> {
-    List<Answer> findAllByQuestionId(Long questionId);
-    Optional<Answer> findByIdAndQuestionId(Long quizId, Long questionId);
+public interface AnswerRepository extends JpaRepository<Answer, Integer> {
+    List<Answer> findAllByQuestionId(Integer questionId);
+    Optional<Answer> findByIdAndQuestionId(Integer quizId, Integer questionId);
 }

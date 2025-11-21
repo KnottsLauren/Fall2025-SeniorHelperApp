@@ -1,6 +1,5 @@
 package edu.fscj.cop3024c.seniorhelper.controller;
 
-import edu.fscj.cop3024c.seniorhelper.error.NotFoundException;
 import edu.fscj.cop3024c.seniorhelper.model.LessonDto;
 import edu.fscj.cop3024c.seniorhelper.service.LessonService;
 import jakarta.validation.Valid;
@@ -28,19 +27,19 @@ public class LessonController {
     /* ----- Lesson Endpoints ----- */
     // 1. Retrieve existing lessons by module.
     @GetMapping
-    public List<LessonDto> getLessonsByModuleId(@PathVariable Long moduleId) {
+    public List<LessonDto> getLessonsByModuleId(@PathVariable Integer moduleId) {
         return lessonService.findLessonsByModuleId(moduleId);
     }
     // 2. Retrieve lesson within a module.
     @GetMapping("/{lessonId}")
-    public ResponseEntity<LessonDto> getLessonInModule(@PathVariable Long moduleId,
-                                                       @PathVariable Long lessonId) {
+    public ResponseEntity<LessonDto> getLessonInModule(@PathVariable Integer moduleId,
+                                                       @PathVariable Integer lessonId) {
         LessonDto foundLesson = lessonService.findLessonById(moduleId, lessonId);
         return ResponseEntity.ok(foundLesson);
     }
     // 3. Create a new lesson.
     @PostMapping
-    public ResponseEntity<LessonDto> createLesson(@PathVariable Long moduleId,
+    public ResponseEntity<LessonDto> createLesson(@PathVariable Integer moduleId,
                                                   @Valid @RequestBody LessonDto lessonDto) {
         Profiler profiler = new Profiler("createLesson");
         profiler.start("Create Lesson");
@@ -60,7 +59,7 @@ public class LessonController {
     }
     // 4. Update existing lesson.
     @PutMapping("/{lessonId}")
-    public ResponseEntity<LessonDto> updateLesson(@PathVariable Long moduleId, @PathVariable Long lessonId,
+    public ResponseEntity<LessonDto> updateLesson(@PathVariable Integer moduleId, @PathVariable Integer lessonId,
                                                   @RequestBody LessonDto lessonDto) {
         Profiler profiler = new Profiler("updateLesson");
         profiler.start("Update Lesson");
@@ -80,7 +79,7 @@ public class LessonController {
     }
     // 5. Delete lesson by its ID.
     @DeleteMapping("/{lessonId}")
-    public ResponseEntity<Void> delete(@PathVariable Long moduleId, @PathVariable Long lessonId) {
+    public ResponseEntity<Void> delete(@PathVariable Integer moduleId, @PathVariable Integer lessonId) {
         Profiler profiler = new Profiler("deleteLesson");
         profiler.start("Delete Lesson");
 

@@ -41,12 +41,12 @@ public class ProgressService {
         List<Module> allModules = moduleRepository.findAll();
 
         // Completed lesson IDs for this user
-        Set<Long> completedLessonIds = lessonCompletionRepository.findAllByUser(user).stream()
+        Set<Integer> completedLessonIds = lessonCompletionRepository.findAllByUser(user).stream()
                 .map(c -> c.getLesson().getId())
                 .collect(Collectors.toSet());
 
         // Completed quiz IDs for this user
-        Set<Long> completedQuizIds = quizCompletionRepository.findAllByUser(user).stream()
+        Set<Integer> completedQuizIds = quizCompletionRepository.findAllByUser(user).stream()
                 .map(c -> c.getQuiz().getId())
                 .collect(Collectors.toSet());
 
@@ -88,7 +88,7 @@ public class ProgressService {
     // LESSONS ==============================================
 
     @Transactional
-    public void complete(Long moduleId, Long lessonId, User user) {
+    public void complete(Integer moduleId, Integer lessonId, User user) {
         Module module = moduleRepository.findById(moduleId)
                 .orElseThrow(() -> new NotFoundException("Unable to locate 'Module' ID: " + moduleId));
         Lesson lesson = lessonRepository.findById(lessonId)
@@ -104,7 +104,7 @@ public class ProgressService {
     }
 
     @Transactional
-    public void uncomplete(Long moduleId, Long lessonId, User user) {
+    public void uncomplete(Integer moduleId, Integer lessonId, User user) {
         Module module = moduleRepository.findById(moduleId)
                 .orElseThrow(() -> new NotFoundException("Unable to locate 'Module' ID: " + moduleId));
         Lesson lesson = lessonRepository.findById(lessonId)
@@ -121,7 +121,7 @@ public class ProgressService {
     // QUIZZES ======================================================
 
     @Transactional
-    public void completeQuiz(Long moduleId, Long quizId, User user) {
+    public void completeQuiz(Integer moduleId, Integer quizId, User user) {
         Module module = moduleRepository.findById(moduleId)
                 .orElseThrow(() -> new NotFoundException("Unable to locate 'Module' ID: " + moduleId));
 
@@ -135,7 +135,7 @@ public class ProgressService {
     }
 
     @Transactional
-    public void uncompleteQuiz(Long moduleId, Long quizId, User user) {
+    public void uncompleteQuiz(Integer moduleId, Integer quizId, User user) {
         Module module = moduleRepository.findById(moduleId)
                 .orElseThrow(() -> new NotFoundException("Unable to locate 'Module' ID: " + moduleId));
 

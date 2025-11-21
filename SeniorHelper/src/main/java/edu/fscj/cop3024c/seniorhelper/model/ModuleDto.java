@@ -8,7 +8,7 @@ import io.swagger.v3.oas.annotations.media.Schema;
 public class ModuleDto {
     @Schema(accessMode = Schema.AccessMode.READ_ONLY)
     @JsonProperty(access = JsonProperty.Access.READ_ONLY)
-    private Long id;
+    private Integer id;
 
     @NotBlank(message = "Module title is required")
     private String title;
@@ -24,8 +24,8 @@ public class ModuleDto {
     private QuizDto quiz;
 
     // Getters & Setters
-    public Long getId() { return id; }
-    public void setId(Long id) { this.id = id; }
+    public Integer getId() { return id; }
+    public void setId(Integer id) { this.id = id; }
 
     public String getTitle() { return title; }
     public void setTitle(String title) { this.title = title; }

@@ -6,7 +6,6 @@ import edu.fscj.cop3024c.seniorhelper.error.NotFoundException;
 import edu.fscj.cop3024c.seniorhelper.model.LessonDto;
 import edu.fscj.cop3024c.seniorhelper.repository.LessonRepository;
 import edu.fscj.cop3024c.seniorhelper.repository.ModuleRepository;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import java.util.List;
@@ -15,8 +14,8 @@ import java.util.stream.Collectors;
 @Service
 public class LessonService {
 
-    @Autowired private LessonRepository lessonRepository;
-    @Autowired private ModuleRepository moduleRepository;
+    private final LessonRepository lessonRepository;
+    private final ModuleRepository moduleRepository;
 
     public LessonService(LessonRepository lessonRepository, ModuleRepository moduleRepository) {
         this.lessonRepository = lessonRepository;
@@ -24,14 +23,14 @@ public class LessonService {
     }
     // 1. Retrieve all lessons within a module.
     @Transactional(readOnly = true)
-    public List<LessonDto> findLessonsByModuleId(Long moduleId) {
+    public List<LessonDto> findLessonsByModuleId(Integer moduleId) {
         return lessonRepository.findByModuleId(moduleId).stream()
                 .map(this::convertToDto)
                 .collect(Collectors.toList());
     }
     // 2. Retrieve lesson within a module.
     @Transactional(readOnly = true)
-    public LessonDto findLessonById(Long moduleId, Long lessonId) {
+    public LessonDto findLessonById(Integer moduleId, Integer lessonId) {
         Lesson lesson = lessonRepository.findByIdAndModuleId(lessonId, moduleId)
                 .orElseThrow(() -> new NotFoundException(
                         "Unable to locate 'Lesson' " + lessonId + " within 'Module' " + moduleId));
@@ -39,7 +38,7 @@ public class LessonService {
     }
     // 3. Create a new lesson.
     @Transactional
-    public LessonDto createLesson(Long moduleId, LessonDto lessonDto) {
+    public LessonDto createLesson(Integer moduleId, LessonDto lessonDto) {
         Module module = moduleRepository.findById(moduleId)
                 .orElseThrow(() -> new NotFoundException(
                         "Unable to locate 'Module' associated with ID: " + moduleId));
@@ -54,7 +53,7 @@ public class LessonService {
     }
     // 4. Update existing lesson
     @Transactional
-    public LessonDto updateLesson(Long moduleId, Long lessonId, LessonDto lessonDto) {
+    public LessonDto updateLesson(Integer moduleId, Integer lessonId, LessonDto lessonDto) {
         Lesson lesson = lessonRepository.findByIdAndModuleId(lessonId, moduleId)
                 .orElseThrow(() -> new NotFoundException(
                         "Unable to locate 'Lesson' " + lessonId + " within 'Module' " + moduleId));
@@ -71,7 +70,7 @@ public class LessonService {
     }
     // 5. Delete lesson by its ID
     @Transactional
-    public void deleteLesson(Long moduleId, Long lessonId) {
+    public void deleteLesson(Integer moduleId, Integer lessonId) {
         Lesson lesson = lessonRepository.findByIdAndModuleId(lessonId, moduleId)
                 .orElseThrow(() -> new NotFoundException(
                         "Lesson not found with ID: " + lessonId + " in Module with ID: " + moduleId));
