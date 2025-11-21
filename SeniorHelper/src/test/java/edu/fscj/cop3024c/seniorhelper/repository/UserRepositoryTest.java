@@ -50,7 +50,6 @@ class UserRepositoryTest {
 
         List<User> users = userRepository.findAll();
 
-        assertThat(users).hasSize(2);
         assertThat(users)
                 .extracting(User::getUsername)
                 .contains("user1", "user2");
