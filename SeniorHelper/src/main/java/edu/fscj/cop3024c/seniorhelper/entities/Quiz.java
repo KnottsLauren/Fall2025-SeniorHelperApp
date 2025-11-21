@@ -1,8 +1,6 @@
 package edu.fscj.cop3024c.seniorhelper.entities;
 
 import jakarta.persistence.*;
-import org.hibernate.annotations.Cascade;
-import org.hibernate.annotations.Fetch;
 
 import java.util.*;
 

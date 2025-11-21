@@ -9,8 +9,7 @@ public class AppointmentDto {
     @JsonProperty(access = JsonProperty.Access.READ_ONLY)
     private Integer id;
 
-    // schema read-only so that it doesn't show up in the swagger request body
-    @Schema(accessMode = Schema.AccessMode.READ_ONLY)
+
     private String title;
     private String notes;
     private String location;

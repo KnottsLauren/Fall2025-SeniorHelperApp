@@ -6,7 +6,6 @@ import edu.fscj.cop3024c.seniorhelper.error.NotFoundException;
 import edu.fscj.cop3024c.seniorhelper.model.LessonDto;
 import edu.fscj.cop3024c.seniorhelper.repository.LessonRepository;
 import edu.fscj.cop3024c.seniorhelper.repository.ModuleRepository;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import java.util.List;
@@ -15,8 +14,8 @@ import java.util.stream.Collectors;
 @Service
 public class LessonService {
 
-    @Autowired private LessonRepository lessonRepository;
-    @Autowired private ModuleRepository moduleRepository;
+    private final LessonRepository lessonRepository;
+    private final ModuleRepository moduleRepository;
 
     public LessonService(LessonRepository lessonRepository, ModuleRepository moduleRepository) {
         this.lessonRepository = lessonRepository;

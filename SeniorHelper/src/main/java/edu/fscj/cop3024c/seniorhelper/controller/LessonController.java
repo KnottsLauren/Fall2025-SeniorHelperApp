@@ -1,6 +1,5 @@
 package edu.fscj.cop3024c.seniorhelper.controller;
 
-import edu.fscj.cop3024c.seniorhelper.error.NotFoundException;
 import edu.fscj.cop3024c.seniorhelper.model.LessonDto;
 import edu.fscj.cop3024c.seniorhelper.service.LessonService;
 import jakarta.validation.Valid;

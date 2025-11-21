@@ -17,7 +17,7 @@ import java.util.stream.Collectors;
 public class ModuleService {
 
     private final ModuleRepository moduleRepository;
-    private LessonService lessonService;
+    private final LessonService lessonService;
     private final QuizService quizService;
 
     public ModuleService(ModuleRepository moduleRepository, LessonService lessonService,

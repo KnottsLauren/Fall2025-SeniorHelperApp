@@ -9,7 +9,6 @@ import edu.fscj.cop3024c.seniorhelper.repository.ModuleRepository;
 import edu.fscj.cop3024c.seniorhelper.repository.QuizRepository;
 import edu.fscj.cop3024c.seniorhelper.repository.QuestionRepository;
 import org.springframework.transaction.annotation.Transactional;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import java.util.*;
 import java.util.stream.Collectors;
@@ -17,10 +16,10 @@ import java.util.stream.Collectors;
 @Service
 public class QuestionService {
 
-    @Autowired private ModuleRepository moduleRepository;
-    @Autowired private QuizRepository quizRepository;
-    @Autowired private QuestionRepository questionRepository;
-    @Autowired private AnswerService answerService;
+    private final ModuleRepository moduleRepository;
+    private final QuizRepository quizRepository;
+    private final QuestionRepository questionRepository;
+    private final AnswerService answerService;
 
     public QuestionService(ModuleRepository moduleRepository, QuizRepository quizRepository,
                            QuestionRepository questionRepository, AnswerService answerService) {
