@@ -1,4 +1,4 @@
-package edu.fscj.cop3024c.seniorhelper;
+package edu.fscj.cop3024c.seniorhelper.services;
 
 import edu.fscj.cop3024c.seniorhelper.entities.*;
 import edu.fscj.cop3024c.seniorhelper.entities.Module;
@@ -42,8 +42,8 @@ class ProgressServiceTest {
     @Test
     void complete_ShouldSaveLessonCompletion_WhenNotAlreadyCompleted() {
         // Given
-        Long moduleId = 10L;
-        Long lessonId = 100L;
+        Integer moduleId = 10;
+        Integer lessonId = 100;
         User user = new User();
         user.setId(1);
 
@@ -78,8 +78,8 @@ class ProgressServiceTest {
     @Test
     void uncomplete_ShouldDeleteLessonCompletion_WhenExists() {
         // Given
-        Long moduleId = 10L;
-        Long lessonId = 100L;
+        Integer moduleId = 10;
+        Integer lessonId = 100;
         User user = new User();
         user.setId(1);
 
@@ -111,8 +111,8 @@ class ProgressServiceTest {
     @Test
     void completeQuiz_ShouldReplaceExistingCompletion_ForGivenUserAndQuiz() {
         // Given
-        Long moduleId = 10L;
-        Long quizId = 300L;
+        Integer moduleId = 10;
+        Integer quizId = 300;
         User user = new User();
         user.setId(1);
 
@@ -147,8 +147,8 @@ class ProgressServiceTest {
     @Test
     void uncompleteQuiz_ShouldDeleteCompletion() {
         // Given
-        Long moduleId = 10L;
-        Long quizId = 300L;
+        Integer moduleId = 10;
+        Integer quizId = 300;
         User user = new User();
         user.setId(1);
 

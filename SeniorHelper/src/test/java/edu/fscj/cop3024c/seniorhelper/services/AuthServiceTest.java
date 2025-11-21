@@ -1,4 +1,4 @@
-package edu.fscj.cop3024c.seniorhelper;
+package edu.fscj.cop3024c.seniorhelper.services;
 import edu.fscj.cop3024c.seniorhelper.entities.User;
 import edu.fscj.cop3024c.seniorhelper.model.LoginRequest;
 import edu.fscj.cop3024c.seniorhelper.model.LoginResponse;
