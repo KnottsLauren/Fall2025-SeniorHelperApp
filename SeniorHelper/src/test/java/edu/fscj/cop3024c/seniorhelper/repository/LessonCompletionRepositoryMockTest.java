@@ -1,9 +1,8 @@
-package edu.fscj.cop3024c.seniorhelper.repositories;
+package edu.fscj.cop3024c.seniorhelper.repository;
 
 import edu.fscj.cop3024c.seniorhelper.entities.Lesson;
 import edu.fscj.cop3024c.seniorhelper.entities.LessonCompletion;
 import edu.fscj.cop3024c.seniorhelper.entities.User;
-import edu.fscj.cop3024c.seniorhelper.repository.LessonCompletionRepository;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.Mock;

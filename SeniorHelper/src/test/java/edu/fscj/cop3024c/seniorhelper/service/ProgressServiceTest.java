@@ -1,4 +1,4 @@
-package edu.fscj.cop3024c.seniorhelper.services;
+package edu.fscj.cop3024c.seniorhelper.service;
 
 import edu.fscj.cop3024c.seniorhelper.entities.*;
 import edu.fscj.cop3024c.seniorhelper.entities.Module;
@@ -6,7 +6,6 @@ import edu.fscj.cop3024c.seniorhelper.repository.LessonCompletionRepository;
 import edu.fscj.cop3024c.seniorhelper.repository.LessonRepository;
 import edu.fscj.cop3024c.seniorhelper.repository.ModuleRepository;
 import edu.fscj.cop3024c.seniorhelper.repository.QuizCompletionRepository;
-import edu.fscj.cop3024c.seniorhelper.service.ProgressService;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.ArgumentCaptor;

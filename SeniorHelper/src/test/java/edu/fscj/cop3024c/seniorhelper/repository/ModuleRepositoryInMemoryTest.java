@@ -1,7 +1,6 @@
-package edu.fscj.cop3024c.seniorhelper.repositories;
+package edu.fscj.cop3024c.seniorhelper.repository;
 
 import edu.fscj.cop3024c.seniorhelper.entities.Module;
-import edu.fscj.cop3024c.seniorhelper.repository.ModuleRepository;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.jdbc.AutoConfigureTestDatabase;

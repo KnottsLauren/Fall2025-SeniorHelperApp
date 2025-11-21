@@ -1,11 +1,10 @@
-package edu.fscj.cop3024c.seniorhelper.repositories;
+package edu.fscj.cop3024c.seniorhelper.repository;
 
 import edu.fscj.cop3024c.seniorhelper.entities.Lesson;
 import edu.fscj.cop3024c.seniorhelper.entities.LessonCompletion;
 import edu.fscj.cop3024c.seniorhelper.entities.Module;
 import edu.fscj.cop3024c.seniorhelper.entities.User;
 import edu.fscj.cop3024c.seniorhelper.enums.Role;
-import edu.fscj.cop3024c.seniorhelper.repository.LessonCompletionRepository;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.orm.jpa.DataJpaTest;

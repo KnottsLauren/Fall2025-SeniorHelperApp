@@ -1,10 +1,8 @@
-package edu.fscj.cop3024c.seniorhelper.services;
+package edu.fscj.cop3024c.seniorhelper.service;
 import edu.fscj.cop3024c.seniorhelper.entities.User;
 import edu.fscj.cop3024c.seniorhelper.model.LoginRequest;
 import edu.fscj.cop3024c.seniorhelper.model.LoginResponse;
 import edu.fscj.cop3024c.seniorhelper.repository.UserRepository;
-import edu.fscj.cop3024c.seniorhelper.service.AuthService;
-import edu.fscj.cop3024c.seniorhelper.service.UserService;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
