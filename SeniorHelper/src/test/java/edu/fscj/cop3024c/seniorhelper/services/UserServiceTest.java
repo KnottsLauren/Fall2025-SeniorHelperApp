@@ -1,10 +1,11 @@
-package edu.fscj.cop3024c.seniorhelper.service;
+package edu.fscj.cop3024c.seniorhelper.services;
 
 import edu.fscj.cop3024c.seniorhelper.entities.User;
 import edu.fscj.cop3024c.seniorhelper.enums.Role;
 import edu.fscj.cop3024c.seniorhelper.error.NotFoundException;
 import edu.fscj.cop3024c.seniorhelper.model.UserDto;
 import edu.fscj.cop3024c.seniorhelper.repository.UserRepository;
+import edu.fscj.cop3024c.seniorhelper.service.UserService;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
