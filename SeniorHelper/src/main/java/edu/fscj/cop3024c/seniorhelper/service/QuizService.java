@@ -9,22 +9,19 @@ import edu.fscj.cop3024c.seniorhelper.repository.QuizRepository;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.stereotype.Service;
 import java.util.stream.Collectors;
-import edu.fscj.cop3024c.seniorhelper.entities.User;
 
 @Service
 public class QuizService {
 
-    private final ProgressService progressService;
     private final QuizRepository quizRepository;
     private final ModuleRepository moduleRepository;
     private final QuestionService questionService;
 
     public QuizService(QuizRepository quizRepository, ModuleRepository moduleRepository,
-                       QuestionService questionService, ProgressService progressService) {
+                       QuestionService questionService) {
         this.quizRepository = quizRepository;
         this.moduleRepository = moduleRepository;
         this.questionService = questionService;
-        this.progressService = progressService;
     }
 
     // Create a new quiz for a module.
