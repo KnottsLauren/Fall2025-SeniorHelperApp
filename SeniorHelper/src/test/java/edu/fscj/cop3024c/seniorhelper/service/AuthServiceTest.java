@@ -139,7 +139,6 @@ class AuthServiceTest {
     // ---------------------------------------------------------
     @Test
     void logout_ShouldInvalidateToken() {
-        // Given: first log in to get a token
         String username = "john";
         String rawPassword = "password123";
 
@@ -171,10 +170,8 @@ class AuthServiceTest {
     // ---------------------------------------------------------
     @Test
     void requireUserByToken_ShouldThrowUnauthorized_WhenTokenInvalid() {
-        // No token ever issued, so it should be invalid
         ResponseStatusException ex = assertThrows(ResponseStatusException.class,
                 () -> authService.requireUserByToken("some-invalid-token"));
-
         assertThat(ex.getStatusCode()).isEqualTo(HttpStatus.UNAUTHORIZED);
         assertThat(ex.getReason()).contains("Invalid or missing token");
     }
