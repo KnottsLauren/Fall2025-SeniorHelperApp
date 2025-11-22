@@ -32,7 +32,7 @@ SeniorHelper is a full-stack web application designed to support older adults an
 - **Task & Appointment Management**: A simple calendar/checklist interface to create,
   read, update, delete, and track personal tasks and appointments. Offers the ability to
   input task/appointment details such as the date, location, start and end time, and notes.
-- **Educational Modules**: Bite-sized lessons and quizzes that track user progress and teach
+- **Educational Modules**: Bite-sized lessons, and quizzes that track user progress and teach
   users how to recognize and avoid online scams as well as other common digital threats.
 
 _Future Considerations_
