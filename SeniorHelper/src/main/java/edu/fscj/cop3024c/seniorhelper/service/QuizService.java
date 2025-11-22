@@ -9,22 +9,19 @@ import edu.fscj.cop3024c.seniorhelper.repository.QuizRepository;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.stereotype.Service;
 import java.util.stream.Collectors;
-import edu.fscj.cop3024c.seniorhelper.entities.User;
 
 @Service
 public class QuizService {
 
-    private final ProgressService progressService;
     private final QuizRepository quizRepository;
     private final ModuleRepository moduleRepository;
     private final QuestionService questionService;
 
     public QuizService(QuizRepository quizRepository, ModuleRepository moduleRepository,
-                       QuestionService questionService, ProgressService progressService) {
+                       QuestionService questionService) {
         this.quizRepository = quizRepository;
         this.moduleRepository = moduleRepository;
         this.questionService = questionService;
-        this.progressService = progressService;
     }
 
     // Create a new quiz for a module.
@@ -100,16 +97,4 @@ public class QuizService {
         );
         return dto;
     }
-    // 8. Complete Quiz.
-//    @Transactional
-//    public void completeQuiz(Long moduleId, Long lessonId, Long quizId, User user) {
-//        verifyModuleAndLesson(moduleId, lessonId);
-//
-//        // Ensure the quiz belongs to the lesson
-//        Quiz quiz = quizRepository.findByIdAndLessonId(quizId, lessonId)
-//                .orElseThrow(() -> new NotFoundException("Quiz not found with ID: " + quizId));
-//
-//        // Mark the lesson complete using existing ProgressService logic
-//        progressService.complete(moduleId, lessonId, user);
-//    }
 }

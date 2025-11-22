@@ -100,17 +100,17 @@ INSERT INTO answers (text, correct, question_id) VALUES
 -- =========================
 INSERT INTO lesson_completions (user_id, lesson_id, completed_at) VALUES
 -- John finishes Lesson 1 from Module 1
-(1, 1, CURRENT_TIMESTAMP - INTERVAL '5 days'),
+(1, 1, CURRENT_TIMESTAMP),
 
 -- Marcus skips ahead and completes Lesson 1 from Module 2
-(2, 3, CURRENT_TIMESTAMP - INTERVAL '3 days');
+(2, 3, CURRENT_TIMESTAMP);
 
 -- =========================
 -- Quiz Completions
 -- =========================
 INSERT INTO quiz_completions (user_id, quiz_id, completed_at) VALUES
 -- John finishes Quiz 1 from Module 1
-(1, 1, CURRENT_TIMESTAMP - INTERVAL '2 days');
+(1, 1, CURRENT_TIMESTAMP);
 
 -- =========================
 -- Appointments
