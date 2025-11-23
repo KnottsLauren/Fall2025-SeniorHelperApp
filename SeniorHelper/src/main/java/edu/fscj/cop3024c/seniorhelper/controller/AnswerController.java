@@ -23,7 +23,6 @@ public class AnswerController {
 
     private static final Logger logger = LoggerFactory.getLogger(AnswerController.class);
 
-    /* ----- Answer Endpoints ----- */
     // 1. Create a new answer.
     @PostMapping
     public ResponseEntity<AnswerDto> create(@PathVariable Integer moduleId, @PathVariable Integer questionId, @Valid @RequestBody AnswerDto dto) {
