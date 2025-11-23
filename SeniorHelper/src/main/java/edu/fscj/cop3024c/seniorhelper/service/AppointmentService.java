@@ -3,6 +3,8 @@ package edu.fscj.cop3024c.seniorhelper.service;
 import edu.fscj.cop3024c.seniorhelper.entities.Appointment;
 import edu.fscj.cop3024c.seniorhelper.entities.User;
 import edu.fscj.cop3024c.seniorhelper.enums.Role;
+import edu.fscj.cop3024c.seniorhelper.model.AppointmentDto;
+import edu.fscj.cop3024c.seniorhelper.model.AppointmentMapper;
 import edu.fscj.cop3024c.seniorhelper.repository.AppointmentRepository;
 import edu.fscj.cop3024c.seniorhelper.repository.UserRepository;
 import jakarta.persistence.EntityNotFoundException;
@@ -33,8 +35,11 @@ public class AppointmentService {
         return appointmentRepository.save(appointment);
     }
 
-    public List<Appointment> findBySeniorId(Integer seniorId) {
-        return appointmentRepository.findBySeniorId(seniorId);
+    public List<AppointmentDto> findBySeniorId(Integer seniorId) {
+        return appointmentRepository.findBySeniorId(seniorId)
+                .stream()
+                .map(AppointmentMapper::toDto)
+                .toList();
     }
 
     public Appointment findById(Integer id) {
@@ -57,6 +62,13 @@ public class AppointmentService {
     public void deleteAppointment(Integer id) {
         Appointment appointment = findById(id);
         appointmentRepository.delete(appointment);
+    }
+    @Transactional
+    public List<AppointmentDto> findAll() {
+        return appointmentRepository.findAll()
+                .stream()
+                .map(AppointmentMapper::toDto)
+                .toList();
     }
 
     @Transactional

@@ -47,10 +47,7 @@ public class AppointmentController {
     ) {
         var requester = authService.requireUserByToken(token);
         requirePermission(requester, seniorId);
-        return appointments.findBySeniorId(seniorId)
-                .stream()
-                .map(AppointmentMapper::toDto)
-                .toList();
+        return appointments.findBySeniorId(seniorId); // Already DTOs, no mapping needed
     }
 
     // ---------- CREATE (token-based) ----------
