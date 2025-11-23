@@ -1,8 +1,7 @@
-package edu.fscj.cop3024c.seniorhelper.repositories;
+package edu.fscj.cop3024c.seniorhelper.repository;
 
 import edu.fscj.cop3024c.seniorhelper.entities.User;
 import edu.fscj.cop3024c.seniorhelper.enums.Role;
-import edu.fscj.cop3024c.seniorhelper.repository.UserRepository;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.orm.jpa.DataJpaTest;

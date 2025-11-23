@@ -1,10 +1,9 @@
-package edu.fscj.cop3024c.seniorhelper.services;
+package edu.fscj.cop3024c.seniorhelper.service;
 
 import edu.fscj.cop3024c.seniorhelper.entities.Appointment;
 import edu.fscj.cop3024c.seniorhelper.entities.User;
 import edu.fscj.cop3024c.seniorhelper.model.AppointmentDto;
 import edu.fscj.cop3024c.seniorhelper.repository.AppointmentRepository;
-import edu.fscj.cop3024c.seniorhelper.service.AppointmentService;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;

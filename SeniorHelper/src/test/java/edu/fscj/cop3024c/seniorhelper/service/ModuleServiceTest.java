@@ -1,11 +1,9 @@
-package edu.fscj.cop3024c.seniorhelper.services;
+package edu.fscj.cop3024c.seniorhelper.service;
 
 import edu.fscj.cop3024c.seniorhelper.entities.Module;
 import edu.fscj.cop3024c.seniorhelper.error.NotFoundException;
 import edu.fscj.cop3024c.seniorhelper.model.ModuleDto;
 import edu.fscj.cop3024c.seniorhelper.repository.ModuleRepository;
-import edu.fscj.cop3024c.seniorhelper.service.LessonService;
-import edu.fscj.cop3024c.seniorhelper.service.ModuleService;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
