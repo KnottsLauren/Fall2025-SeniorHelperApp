@@ -1,10 +1,8 @@
 package edu.fscj.cop3024c.seniorhelper.service;
 
-import edu.fscj.cop3024c.seniorhelper.model.CareLinkDto;
 import edu.fscj.cop3024c.seniorhelper.entities.CareLink;
 import edu.fscj.cop3024c.seniorhelper.entities.User;
 import edu.fscj.cop3024c.seniorhelper.enums.Role;
-import edu.fscj.cop3024c.seniorhelper.model.CareLinkDto;
 import edu.fscj.cop3024c.seniorhelper.repository.CareLinkRepository;
 import edu.fscj.cop3024c.seniorhelper.repository.UserRepository;
 import org.junit.jupiter.api.Test;
@@ -12,8 +10,8 @@ import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
+import jakarta.persistence.EntityExistsException;
 
-import java.util.Arrays;
 import java.util.List;
 import java.util.Optional;
 
@@ -27,82 +25,84 @@ public class CareLinkServiceTest {
     @Mock
     private CareLinkRepository careLinkRepository;
 
+    @Mock
+    private UserRepository userRepository;
+
 
     @InjectMocks
     private CareLinkService careLinkService;
 
-    // Test findAll()
-    @Test
-    void findAll_ShouldReturnCareLinkList() {
-        // Given
-        User caregiver1 = new User();
-        caregiver1.setId(1);
-        caregiver1.setUsername("Caregiver1");
-        caregiver1.setRole(Role.CAREGIVER);
-
-        User senior1 = new User();
-        senior1.setId(2);
-        senior1.setUsername("Senior1");
-        senior1.setRole(Role.SENIOR);
-
-        when(careLinkRepository.findAllByCaregiver_Id(1)).thenReturn(Arrays.asList(caregiver1));
-        when(careLinkRepository.findAllBySenior_Id(2)).thenReturn(Arrays.asList(senior1));
-
-        List<CareLink> result = careLinkService.findAll();
-
-        assertThat(result).isNotNull().hasSize(2);
-        assertThat(result.get(0).getSenior()).isEqualTo("");
-        verify(careLinkRepository, times(1)).findAll();
-    }
 
     @Test
-    void save_ShouldPersistCareLinkEntity() {
-        CareLink careLinkToSave = new CareLink();
-        User caregiver1 = new User();
-        caregiver1.setId(1);
-        caregiver1.setUsername("Caregiver1");
-        caregiver1.setRole(Role.CAREGIVER);
-
-        when(careLinkRepository.save(any(User.class))).thenReturn(caregiver1);
-
-        CareLink result = careLinkService.link(1,1);
-
-        assertThat(result).isNotNull();
-        assertThat(result.getId()).isEqualTo(1);
-        assertThat(result.getSenior()).isEqualTo(1);
-        verify(careLinkRepository, times(1)).save(any(CareLink.class));
-    }
-
-    @Test
-    void findById_ShouldReturnCareLinkDTO_WhenCareLinkExists() {
+    void link_ShouldCreateCareLinkEntity() {
         User caregiver = new User();
-        caregiver.setId(3);
-        caregiver.setUsername("Caregiver3");
+        caregiver.setId(1);
         caregiver.setRole(Role.CAREGIVER);
 
+        User senior = new User();
+        senior.setId(2);
+        senior.setRole(Role.SENIOR);
 
-        when(careLinkRepository.findById(3)).thenReturn(Optional.of(caregiver));
+        when(userRepository.findById(1)).thenReturn(Optional.of(caregiver));
+        when(userRepository.findById(2)).thenReturn(Optional.of(senior));
+        when(careLinkRepository.existsByCaregiver_IdAndSenior_Id(1, 2)).thenReturn(false);
 
-        CareLinkDto dto = careLinkService.();
+        CareLink saved = new CareLink();
+        saved.setId(10);
+        saved.setCaregiver(caregiver);
+        saved.setSenior(senior);
+
+        when(careLinkRepository.save(any(CareLink.class))).thenReturn(saved);
+
+        CareLink result = careLinkService.link(1,2);
 
         assertThat(result).isNotNull();
-        assertThat(result.getSenior()).isEqualTo("");
-        verify(careLinkRepository, times(1)).findById(3);
+        assertThat(result.getId()).isEqualTo(10);
+        assertThat(result.getCaregiver()).isEqualTo(caregiver);
+        assertThat(result.getSenior()).isEqualTo(senior);
+
+        verify(careLinkRepository).save(any(CareLink.class));
     }
 
     @Test
-    void deleteById_ShouldDeleteCareLink() {
-        when(careLinkRepository.existsById(7)).thenReturn(true);
-        careLinkService.remove(7, 7);
+    void link_ShouldThrow_WhenCareLinkExists() {
+        when(careLinkRepository.existsByCaregiver_IdAndSenior_Id(1,2)).thenReturn(true);
 
-        verify(careLinkRepository, times(1)).deleteById(7);
+        assertThatThrownBy(() -> careLinkService.link(1,2)).isInstanceOf(EntityExistsException.class);
+    }
+
+
+    @Test
+    void forCaregiver_ShouldReturnList() {
+        CareLink link = new CareLink();
+        when(careLinkRepository.findAllByCaregiver_Id(5)).thenReturn(List.of(link));
+
+        List<CareLink> result = careLinkService.forCaregiver(5);
+
+        assertThat(result).hasSize(1);
+        assertThat(result.get(0)).isEqualTo(link);
+        verify(careLinkRepository).findAllByCaregiver_Id(5);
     }
 
     @Test
-    void deleteById_ShouldThrow_WhenCareLinkDoesNotExist() {
-        Integer careLinkId = 99;
-        when(careLinkRepository.existsById(careLinkId)).thenReturn(false);
+    void forSenior_ShouldReturnList() {
+        CareLink link = new CareLink();
+        when(careLinkRepository.findAllBySenior_Id(8)).thenReturn(List.of(link));
 
-        assertThatThrownBy(() -> careLinkService.remove(99,99)).isInstanceOf(RuntimeException.class).hasMessageContaining(String.valueOf(careLinkId));
+        List<CareLink> result = careLinkService.forSenior(8);
+
+        assertThat(result).hasSize(1);
+        assertThat(result.get(0)).isEqualTo(link);
+        verify(careLinkRepository).findAllBySenior_Id(8);
+    }
+
+    @Test
+    void remove_ShouldDeleteCareLink() {
+        when(careLinkRepository.deleteByCaregiver_IdAndSenior_Id(1,2)).thenReturn(1L);
+
+        long deleted = careLinkService.remove(1,2);
+
+        assertThat(deleted).isEqualTo(1L);
+        verify(careLinkRepository).deleteByCaregiver_IdAndSenior_Id(1,2);
     }
 }
