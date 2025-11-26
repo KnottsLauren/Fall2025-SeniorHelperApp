@@ -2,7 +2,7 @@ package edu.fscj.cop3024c.seniorhelper.model;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
 import io.swagger.v3.oas.annotations.media.Schema;
-import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
 
 @Schema(description = "Caregiver-to-Senior link")
 public class CareLinkDto {
@@ -11,7 +11,7 @@ public class CareLinkDto {
     @JsonProperty(access = JsonProperty.Access.READ_ONLY)
     private Integer id;
 
-    @NotBlank(message = "Username must not be blank")
+    @NotNull(message = "CaregiverId must not be null")
     private Integer caregiverId;
 
     @Schema(accessMode = Schema.AccessMode.READ_ONLY)
@@ -22,6 +22,7 @@ public class CareLinkDto {
     @JsonProperty(access = JsonProperty.Access.READ_ONLY)
     private String caregiverRole;
 
+    @NotNull(message = "SeniorId must not be null")
     private Integer seniorId;
 
     @Schema(accessMode = Schema.AccessMode.READ_ONLY)
