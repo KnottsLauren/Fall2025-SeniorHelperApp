@@ -10,8 +10,12 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.slf4j.profiler.Profiler;
 import org.slf4j.profiler.TimeInstrument;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.Authentication;
+import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.web.bind.annotation.*;
-import edu.fscj.cop3024c.seniorhelper.service.AuthService;
+
 import java.util.List;
 
 @RestController
@@ -19,17 +23,21 @@ import java.util.List;
 public class AppointmentController {
 
     private static final Logger logger = LoggerFactory.getLogger(AppointmentController.class);
-    private static final String AUTH_HEADER = "X-AUTH-TOKEN";
     private final AppointmentService appointments;
     private final PermissionChecker permissions;
-    private final AuthService authService;
 
-    public AppointmentController(AppointmentService appointments,
-                                 PermissionChecker permissions,
-                                 AuthService authService) {
+    public AppointmentController(AppointmentService appointments, PermissionChecker permissions) {
         this.appointments = appointments;
         this.permissions = permissions;
-        this.authService = authService;
+    }
+
+    // Get the authenticated domain User (set by TokenAuthFilter).
+    private User currentUser() {
+        Authentication auth = SecurityContextHolder.getContext().getAuthentication();
+        if (auth == null) return null;
+        Object details = auth.getDetails();
+        if (details instanceof User u) return u;
+        return null;
     }
 
     private void requirePermission(User requester, Integer seniorId) {
@@ -39,30 +47,24 @@ public class AppointmentController {
         }
     }
 
-    // ---------- LIST (token-based) ----------
+    // ---------- LIST ----------
     @GetMapping
-    public List<AppointmentDto> list(
-            @RequestParam Integer seniorId,
-            @RequestHeader(AUTH_HEADER) String token
-    ) {
-        var requester = authService.requireUserByToken(token);
+    public List<AppointmentDto> list(@RequestParam Integer seniorId) {
+        User requester = currentUser();
         requirePermission(requester, seniorId);
-        return appointments.findBySeniorId(seniorId); // Already DTOs, no mapping needed
+        return appointments.findBySeniorId(seniorId);
     }
 
-    // ---------- CREATE (token-based) ----------
+    // ---------- CREATE ----------
     @PostMapping
-    public AppointmentDto create(
-            @RequestParam Integer seniorId,
-            @RequestHeader(AUTH_HEADER) String token,
-            @RequestBody AppointmentDto body
-    ) {
+    public AppointmentDto create(@RequestParam Integer seniorId,
+                                 @RequestBody AppointmentDto body) {
         Profiler profiler = new Profiler("createAppointment");
         profiler.start("Create Appointment");
         try {
-            var requester = authService.requireUserByToken(token);
+            User requester = currentUser();
             requirePermission(requester, seniorId);
-            var created = appointments.create(seniorId, dtoToEntityForWrite(body));
+            Appointment created = appointments.create(seniorId, dtoToEntityForWrite(body));
             logger.info("Appointment created successfully: {}", created.getId());
             return AppointmentMapper.toDto(created);
         } catch (Exception e) {
@@ -74,59 +76,52 @@ public class AppointmentController {
         }
     }
 
-    // ---------- UPDATE (token-based) ----------
+    // ---------- UPDATE ----------
     @PutMapping("/{appointmentId}")
-    public AppointmentDto update(
-            @PathVariable Integer appointmentId,
-            @RequestParam Integer seniorId,
-            @RequestHeader(AUTH_HEADER) String token,
-            @RequestBody AppointmentDto body
-    ) {
-        Profiler profiler = new Profiler("createAppointment");
+    public AppointmentDto update(@PathVariable Integer appointmentId,
+                                 @RequestParam Integer seniorId,
+                                 @RequestBody AppointmentDto body) {
+        Profiler profiler = new Profiler("updateAppointment");
         profiler.start("Update Appointment");
-    try{
-        var requester = authService.requireUserByToken(token);
-        requirePermission(requester, seniorId);
-        var updated = appointments.update(appointmentId, seniorId, dtoToEntityForWrite(body));
-        logger.info("Appointment updated successfully: {}", updated.getId());
-        return AppointmentMapper.toDto(updated);
-    } catch (Exception e) {
-        logger.error("Error while updating appointment {}", e.getMessage());
-        throw e;
-    } finally {
-        TimeInstrument ti = profiler.stop();
-        ti.print();
+        try {
+            User requester = currentUser();
+            requirePermission(requester, seniorId);
+            Appointment updated = appointments.update(appointmentId, seniorId, dtoToEntityForWrite(body));
+            logger.info("Appointment updated successfully: {}", updated.getId());
+            return AppointmentMapper.toDto(updated);
+        } catch (Exception e) {
+            logger.error("Error while updating appointment {}", e.getMessage());
+            throw e;
+        } finally {
+            TimeInstrument ti = profiler.stop();
+            ti.print();
+        }
     }
 
-    }
-
-    // ---------- DELETE (token-based) ----------
+    // ---------- DELETE ----------
     @DeleteMapping("/{appointmentId}")
-    @ResponseStatus(org.springframework.http.HttpStatus.NO_CONTENT)
-    public void delete(
-            @PathVariable Integer appointmentId,
-            @RequestParam Integer seniorId,
-            @RequestHeader(AUTH_HEADER) String token
-    ) {
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void delete(@PathVariable Integer appointmentId,
+                       @RequestParam Integer seniorId) {
         Profiler profiler = new Profiler("deleteAppointment");
         profiler.start("Delete Appointment");
-    try{
-        var requester = authService.requireUserByToken(token);
-        requirePermission(requester, seniorId);
-        appointments.delete(appointmentId, seniorId);
-        logger.info("Appointment deleted successfully: {}", appointmentId);
-    } catch (Exception e) {
-    logger.error("Error while deleting appointment {}", e.getMessage());
-    throw e;
-    } finally {
-        TimeInstrument ti = profiler.stop();
-        ti.print();
-    }
+        try {
+            User requester = currentUser();
+            requirePermission(requester, seniorId);
+            appointments.delete(appointmentId, seniorId);
+            logger.info("Appointment deleted successfully: {}", appointmentId);
+        } catch (Exception e) {
+            logger.error("Error while deleting appointment {}", e.getMessage());
+            throw e;
+        } finally {
+            TimeInstrument ti = profiler.stop();
+            ti.print();
+        }
     }
 
     // ---------- Mapping helpers ----------
     private Appointment dtoToEntityForWrite(AppointmentDto dto) {
-        var a = new Appointment();
+        Appointment a = new Appointment();
         AppointmentMapper.copyUpdateFields(a, dto);
         return a;
     }
