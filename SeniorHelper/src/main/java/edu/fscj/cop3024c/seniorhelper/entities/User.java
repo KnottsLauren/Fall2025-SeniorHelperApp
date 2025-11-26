@@ -36,12 +36,6 @@ public class User {
         this.username = username;
     }
 
-//    @ManyToMany(fetch = FetchType.EAGER)
-//    @JoinTable(name = "user_appointments",
-//            joinColumns = @JoinColumn(name = "user_id"),
-//            inverseJoinColumns = @JoinColumn(name = "apt_id"))
-//    private Set<Appointment> appointments = new LinkedHashSet<>();
-
     @OneToMany(mappedBy = "senior")
     private Set<Appointment> appointments = new LinkedHashSet<>();
 

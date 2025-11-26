@@ -21,14 +21,13 @@ public class SecurityConfig {
     };
 
     private static final String[] PUBLIC_API = {
-            "/api/auth/**",     // login/logout/register etc.
-            "/actuator/health"  // optional, if you use actuator
+            "/api/auth/**",
+            "/actuator/health"
     };
 
     @Bean
     SecurityFilterChain securityFilterChain(HttpSecurity http, TokenAuthFilter tokenAuthFilter) throws Exception {
         http
-                // You already have a global WebMvc CORS config; keep CSRF off for stateless token APIs.
                 .csrf(csrf -> csrf.disable())
                 .sessionManagement(sm -> sm.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .authorizeHttpRequests(auth -> auth
@@ -38,9 +37,7 @@ public class SecurityConfig {
                         .requestMatchers("/api/**").authenticated()  // <— everything under /api requires the token
                         .anyRequest().permitAll()
                 )
-                // Insert our token filter before the default username/password filter
                 .addFilterBefore(tokenAuthFilter, UsernamePasswordAuthenticationFilter.class);
-
         return http.build();
     }
 }

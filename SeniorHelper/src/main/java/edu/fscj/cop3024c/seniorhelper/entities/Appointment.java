@@ -32,10 +32,6 @@ public class Appointment {
     @Column(name = "location", length = 255)
     private String location;
 
-//    @ManyToOne(fetch = FetchType.EAGER, optional = false)
-//    @JoinColumn(name = "senior_id", nullable = false)
-//    private User senior;
-
     @ManyToOne(fetch = FetchType.EAGER, optional = false)
     @JoinColumn(
             name = "senior_id",

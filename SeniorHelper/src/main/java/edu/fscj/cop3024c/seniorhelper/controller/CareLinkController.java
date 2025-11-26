@@ -76,7 +76,7 @@ public class CareLinkController {
     }
 
     // List caregivers assigned to a senior
-    @GetMapping("/by-senior") // CHANGED: was /by-senior/{seniorId}
+    @GetMapping("/by-senior")
     public List<CareLinkDto> bySenior(
         @RequestParam
         @NotNull

@@ -21,7 +21,7 @@ public class OpenApiConfig {
                                 .name(scheme)
                                 .type(SecurityScheme.Type.HTTP)
                                 .scheme("bearer")
-                                .bearerFormat("OpaqueToken") // purely descriptive
+                                .bearerFormat("OpaqueToken")
                 ));
     }
 }
