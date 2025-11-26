@@ -12,7 +12,6 @@ import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Component;
 import org.springframework.util.StringUtils;
 import org.springframework.web.filter.OncePerRequestFilter;
-
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
@@ -51,13 +50,10 @@ public class TokenAuthFilter extends OncePerRequestFilter {
                 }
 
                 var authentication = new UsernamePasswordAuthenticationToken(
-                        user.getUsername(),   // principal
-                        null,                 // credentials
+                        user,
+                        null,
                         authorities
                 );
-                // Optional: keep full User handy for controllers/services
-                authentication.setDetails(user);
-
                 SecurityContextHolder.getContext().setAuthentication(authentication);
             });
         }
