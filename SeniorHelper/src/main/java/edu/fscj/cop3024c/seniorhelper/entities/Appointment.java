@@ -4,6 +4,8 @@ import jakarta.persistence.*;
 import java.time.LocalDateTime;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
+import org.hibernate.annotations.OnDelete;
+import org.hibernate.annotations.OnDeleteAction;
 
 @Entity
 @Table(name = "appointments")
@@ -30,8 +32,17 @@ public class Appointment {
     @Column(name = "location", length = 255)
     private String location;
 
+//    @ManyToOne(fetch = FetchType.EAGER, optional = false)
+//    @JoinColumn(name = "senior_id", nullable = false)
+//    private User senior;
+
     @ManyToOne(fetch = FetchType.EAGER, optional = false)
-    @JoinColumn(name = "senior_id", nullable = false)
+    @JoinColumn(
+            name = "senior_id",
+            nullable = false,
+            foreignKey = @ForeignKey(name = "fk_appointments_senior")
+    )
+    @OnDelete(action = OnDeleteAction.CASCADE)
     private User senior;
 
     public Appointment() { }
