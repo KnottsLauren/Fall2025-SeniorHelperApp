@@ -25,7 +25,7 @@ public class AuthController {
         this.authService = authService;
     }
 
-    // Login (with logging)
+    // Login
     @PostMapping("/login")
     public ResponseEntity<LoginResponse> login(@Valid @RequestBody LoginRequest req) {
         final String username = req.getUsername(); // dont log passwords
@@ -44,33 +44,34 @@ public class AuthController {
         }
     }
 
-    // Logout (with logging)
+    // Logout
     @PostMapping("/logout")
-    public ResponseEntity<Map<String, String>> logout(
-            @RequestHeader(name = AUTH_HEADER, required = false) String token) {
+    public ResponseEntity<Map<String, String>> logout(jakarta.servlet.http.HttpServletRequest req) {
         Profiler profiler = new Profiler("logout");
         profiler.start("authService.logout");
         try {
-            if (token == null || token.isBlank()) {
-                logger.warn("Logout attempt with missing/blank token");
-                throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Missing or blank X-AUTH-TOKEN header");
+            var auth = org.springframework.security.core.context.SecurityContextHolder.getContext().getAuthentication();
+            if (auth == null || !auth.isAuthenticated()) {
+                throw new org.springframework.web.server.ResponseStatusException(org.springframework.http.HttpStatus.UNAUTHORIZED, "Authentication required");
             }
-            return authService.findUserByToken(token)
-                    .map(user -> {
-                        authService.logout(token);
-                        logger.info("Logout successful for user: {}", user.getUsername());
-                        return ResponseEntity.ok(
-                                Map.of("message", user.getUsername() + " logged out successfully"));
-                    })
-                    .orElseThrow(() -> {
-                        logger.warn("Logout failed — invalid or expired token");
-                        return new ResponseStatusException(HttpStatus.UNAUTHORIZED, "Invalid or expired token");
-                    });
-        } catch (Exception e) {
-            logger.error("Error during logout", e);
-            throw e;
+
+            var principal = auth.getPrincipal();
+            if (!(principal instanceof edu.fscj.cop3024c.seniorhelper.entities.User user)) {
+                throw new org.springframework.web.server.ResponseStatusException(org.springframework.http.HttpStatus.UNAUTHORIZED, "Authentication required");
+            }
+
+            String authorization = req.getHeader("Authorization"); // Swagger sends this globally
+            if (authorization == null || !authorization.startsWith("Bearer ")) {
+                throw new org.springframework.web.server.ResponseStatusException(org.springframework.http.HttpStatus.BAD_REQUEST, "Missing or invalid Authorization header");
+            }
+
+            String token = authorization.substring(7).trim();
+            authService.logout(token); // revoke just this token
+            org.springframework.security.core.context.SecurityContextHolder.clearContext();
+            return ResponseEntity.ok(java.util.Map.of("message", user.getUsername() + " logged out successfully"));
+
         } finally {
-            TimeInstrument ti = profiler.stop();
+            org.slf4j.profiler.TimeInstrument ti = new org.slf4j.profiler.Profiler("logout").stop();
             ti.print();
         }
     }
