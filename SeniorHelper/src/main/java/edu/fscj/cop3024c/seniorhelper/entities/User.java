@@ -1,7 +1,9 @@
 package edu.fscj.cop3024c.seniorhelper.entities;
 
 import jakarta.persistence.*;
+import java.util.ArrayList;
 import java.util.LinkedHashSet;
+import java.util.List;
 import java.util.Set;
 import edu.fscj.cop3024c.seniorhelper.enums.Role;
 import com.fasterxml.jackson.annotation.JsonIgnore;
@@ -28,6 +30,14 @@ public class User {
     @JsonIgnore
     @Column(name = "hash")
     private String hash;
+
+    @OneToMany(mappedBy = "caregiver", cascade = CascadeType.REMOVE, orphanRemoval = true)
+    @JsonIgnore
+    private List<CareLink> caregiverLinks = new ArrayList<>();
+
+    @OneToMany(mappedBy = "senior", cascade = CascadeType.REMOVE, orphanRemoval = true)
+    @JsonIgnore
+    private List<CareLink> seniorLinks = new ArrayList<>();
 
     // Constructors
     public User() {}
