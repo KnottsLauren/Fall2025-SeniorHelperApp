@@ -8,7 +8,6 @@ import org.slf4j.LoggerFactory;
 import org.slf4j.profiler.Profiler;
 import org.slf4j.profiler.TimeInstrument;
 import org.springframework.http.ResponseEntity;
-import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.web.bind.annotation.*;
 
@@ -23,22 +22,48 @@ public class ProgressController {
         this.progressService = progressService;
     }
 
-    // fetch the authenticated domain User (set in TokenAuthFilter)
+    // fetch the authenticated domain User
     private User currentUser() {
-        Authentication auth = SecurityContextHolder.getContext().getAuthentication();
-        if (auth == null) return null;
+        var auth = SecurityContextHolder.getContext().getAuthentication();
+        if (auth == null || !auth.isAuthenticated()) {
+            throw new org.springframework.web.server.ResponseStatusException(
+                    org.springframework.http.HttpStatus.UNAUTHORIZED, "Authentication required");
+        }
 
-        Object details = auth.getDetails();
-        if (details instanceof User u) return u;
+        // TokenAuthFilter puts User here
+        Object principal = auth.getPrincipal();
+        if (principal instanceof User u1) return u1;
 
-        return null;
+        throw new org.springframework.web.server.ResponseStatusException(
+                org.springframework.http.HttpStatus.UNAUTHORIZED, "Authentication required");
     }
 
-    // Return full lesson/quiz list for the user (with flags that indicate if they're completed or not).
-    @GetMapping("/progress")
-    public ResponseEntity<ProgressDto> overallProgress() {
-        User me = currentUser();
-        return ResponseEntity.ok(progressService.overall(me));
+    // --- current user's overall progress
+//    @GetMapping("/progress")
+//    public ResponseEntity<ProgressDto> overallProgress() {
+//        User me = currentUser();
+//        return ResponseEntity.ok(progressService.overall(me));
+//    }
+
+    // --- progress for a specific senior (admin: any user; caregiver/family: must have CareLink)
+    @GetMapping("/progress/seniors/{seniorId}")
+    public ResponseEntity<ProgressDto> progressForSenior(@PathVariable Integer seniorId) {
+        Profiler profiler = new Profiler("progressForSenior");
+        profiler.start("progressService.overallForSenior");
+        try {
+            User requester = currentUser();
+            logger.info("Progress requested by user={} for seniorId={}",
+                    requester != null ? requester.getUsername() : "anonymous", seniorId);
+
+            ProgressDto dto = progressService.overallForSenior(seniorId, requester);
+            return ResponseEntity.ok(dto);
+        } catch (Exception e) {
+            logger.error("Error fetching progress for seniorId={}: {}", seniorId, e.getMessage());
+            throw e;
+        } finally {
+            TimeInstrument ti = profiler.stop();
+            ti.print();
+        }
     }
 
     // Complete a lesson (with logging)
@@ -104,7 +129,7 @@ public class ProgressController {
         return ResponseEntity.noContent().build();
     }
 
-    // Un-complete a quiz
+    // Uncomplete a quiz
     @DeleteMapping("/modules/{moduleId}/quiz/{quizId}/complete")
     public ResponseEntity<Void> uncompleteQuiz(
             @PathVariable Integer moduleId,
