@@ -112,13 +112,49 @@ public class UserController {
     @PutMapping("/{id}")
     public UserDto updateUser(@PathVariable Integer id, @Valid @RequestBody UserDto body) {
         User requester = currentUser();
-        Role requestedRole = parseRoleFromDto(body);
+        boolean isAdmin = requester.getRole() == Role.ADMIN;
+        boolean isSelf  = requester.getId().equals(id);
 
-        // Only admins may elevate anyone to ADMIN (including self or others)
-        if (requestedRole == Role.ADMIN && !isAdmin(requester)) {
-            log.warn("USER_UPDATE_DENIED requester={} attempted to elevate id={} to ADMIN", requester.getUsername(), id);
-            throw new ResponseStatusException(HttpStatus.FORBIDDEN,
-                    "Only administrators may assign the ADMIN role");
+        // Only admins may edit others
+        if (!isAdmin && !isSelf) {
+            throw new org.springframework.web.server.ResponseStatusException(
+                    org.springframework.http.HttpStatus.FORBIDDEN,
+                    "Only administrators may update other users"
+            );
+        }
+
+        // Parse requested role (if present)
+        Role requestedRole = null;
+        if (body.getRole() != null && !body.getRole().isBlank()) {
+            try {
+                requestedRole = Role.valueOf(body.getRole().trim().toUpperCase(java.util.Locale.ROOT));
+            } catch (IllegalArgumentException ex) {
+                throw new org.springframework.web.server.ResponseStatusException(
+                        org.springframework.http.HttpStatus.BAD_REQUEST, "Invalid role: " + body.getRole()
+                );
+            }
+        }
+
+        // Only admins may change any user's role (including their own)
+        if (!isAdmin && requestedRole != null) {
+            throw new org.springframework.web.server.ResponseStatusException(
+                    org.springframework.http.HttpStatus.FORBIDDEN,
+                    "Only administrators may change user roles"
+            );
+        }
+
+        // Prevent demoting the last remaining admin
+        if (isAdmin && requestedRole != null && requestedRole != Role.ADMIN) {
+            // load target to see current role
+            UserDto existing = userService.findById(id);
+            if (existing.getRole() != null
+                    && existing.getRole().equalsIgnoreCase("ADMIN")
+                    && userRepository.countByRole(Role.ADMIN) == 1) {
+                throw new org.springframework.web.server.ResponseStatusException(
+                        org.springframework.http.HttpStatus.BAD_REQUEST,
+                        "Cannot change role: this is the last remaining admin"
+                );
+            }
         }
 
         log.info("USER_UPDATE_REQUEST by={} id={} username={} role={}",
@@ -130,7 +166,7 @@ public class UserController {
     // DELETE
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> deleteUser(@PathVariable Integer id) {
-        User requester = currentUser(); // your helper that returns principal User
+        User requester = currentUser(); // helper that returns principal User
 
         boolean isAdmin = requester.getRole() == Role.ADMIN;
         boolean isSelf = requester.getId().equals(id);
