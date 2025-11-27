@@ -31,8 +31,12 @@ public class UserController {
 
     @Autowired
     private UserRepository userRepository;
+
     @Autowired
     private AuthService authService;
+
+    @Autowired
+    private edu.fscj.cop3024c.seniorhelper.repository.CareLinkRepository careLinkRepository;
 
     // ---- helpers -------------------------------------------------
 
@@ -61,24 +65,77 @@ public class UserController {
         }
     }
 
-    // READ ALL
+//    // READ ALL
+//    @GetMapping
+//    public List<UserDto> getAllUsers() {
+//        return userService.findAll();
+//    }
+//
+//    // READ ONE
+//    @GetMapping("/{id}")
+//    public UserDto getUserById(@PathVariable Integer id) {
+//        return userService.findById(id);
+//    }
+//
+//    // LIST SENIORS
+//    @GetMapping("/seniors")
+//    public List<UserDto> listSeniors() {
+//        return userRepository.findByRole(Role.SENIOR).stream()
+//                .map(userService::convertToDTO)
+//                .toList();
+//    }
+
+    // GET your own profile
+    @GetMapping("/me")
+    public UserDto me() {
+        return userService.convertToDTO(currentUser());
+    }
+
+    // READ ALL — ADMIN only
     @GetMapping
     public List<UserDto> getAllUsers() {
+        User requester = currentUser();
+        if (requester.getRole() != Role.ADMIN) {
+            throw new ResponseStatusException(HttpStatus.FORBIDDEN, "Only administrators may list all users");
+        }
         return userService.findAll();
     }
 
-    // READ ONE
+    // READ ONE — ADMIN or self
     @GetMapping("/{id}")
     public UserDto getUserById(@PathVariable Integer id) {
+        User requester = currentUser();
+        boolean isAdmin = requester.getRole() == Role.ADMIN;
+        boolean isSelf  = requester.getId().equals(id);
+        if (!(isAdmin || isSelf)) {
+            throw new ResponseStatusException(HttpStatus.FORBIDDEN, "Not allowed to view this user");
+        }
         return userService.findById(id);
     }
 
-    // LIST SENIORS
+    // LIST SENIORS — ADMIN gets all; CAREGIVER/FAMILY only their linked seniors; SENIOR forbidden
     @GetMapping("/seniors")
     public List<UserDto> listSeniors() {
-        return userRepository.findByRole(Role.SENIOR).stream()
-                .map(userService::convertToDTO)
-                .toList();
+        User requester = currentUser();
+        Role role = requester.getRole();
+
+        // Admin: return all seniors
+        if (role == Role.ADMIN) {
+            return userRepository.findByRole(Role.SENIOR).stream()
+                    .map(userService::convertToDTO)
+                    .toList();
+        }
+
+        // Caregiver/Family: return seniors they’re linked with
+        if (role == Role.CAREGIVER || role == Role.FAMILY) {
+            return careLinkRepository.findAllByCaregiver_Id(requester.getId()).stream()
+                    .map(edu.fscj.cop3024c.seniorhelper.entities.CareLink::getSenior)
+                    .map(userService::convertToDTO)
+                    .toList();
+        }
+
+        // Seniors (or other roles): forbidden
+        throw new ResponseStatusException(HttpStatus.FORBIDDEN, "Not allowed to list seniors");
     }
 
     // CREATE
