@@ -61,6 +61,26 @@ public class AuthService {
         tokenExpiry.remove(token);
     }
 
+    // Logout ALL sessions for a user (used for self-delete or admin delete)
+    public void logoutAllForUser(Integer userId) {
+        if (userId == null) return;
+
+        // get username from repository
+        String username = userRepository.findById(userId)
+                .map(User::getUsername)
+                .orElse(null);
+        if (username == null) return;
+
+        // remove all tokens belonging to this username
+        tokenToUser.entrySet().removeIf(e -> username.equals(e.getValue()));
+
+        // remove expirations for those tokens as well
+        tokenExpiry.entrySet().removeIf(e -> {
+            String mappedUser = tokenToUser.get(e.getKey());
+            return username.equals(mappedUser);
+        });
+    }
+
     @Transactional(readOnly = true)
     public Optional<User> findUserByToken(String token) {
         if (token == null || token.isBlank()) return Optional.empty();

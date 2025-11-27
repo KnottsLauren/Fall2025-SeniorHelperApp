@@ -4,6 +4,7 @@ import edu.fscj.cop3024c.seniorhelper.entities.User;
 import edu.fscj.cop3024c.seniorhelper.enums.Role;
 import edu.fscj.cop3024c.seniorhelper.model.UserDto;
 import edu.fscj.cop3024c.seniorhelper.repository.UserRepository;
+import edu.fscj.cop3024c.seniorhelper.service.AuthService;
 import edu.fscj.cop3024c.seniorhelper.service.UserService;
 import jakarta.validation.Valid;
 import org.slf4j.Logger;
@@ -30,6 +31,8 @@ public class UserController {
 
     @Autowired
     private UserRepository userRepository;
+    @Autowired
+    private AuthService authService;
 
     // ---- helpers -------------------------------------------------
 
@@ -127,15 +130,39 @@ public class UserController {
     // DELETE
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> deleteUser(@PathVariable Integer id) {
-        User requester = currentUser();
-        log.warn("USER_DELETE_REQUEST by={} id={}", requester.getUsername(), id);
+        User requester = currentUser(); // your helper that returns principal User
 
-        Profiler profiler = new Profiler("deleteUser");
-        profiler.start("userService.deleteById");
+        boolean isAdmin = requester.getRole() == Role.ADMIN;
+        boolean isSelf = requester.getId().equals(id);
+
+        // 1) Only admins or self can delete
+        if (!(isAdmin || isSelf)) {
+            throw new org.springframework.web.server.ResponseStatusException(
+                    org.springframework.http.HttpStatus.FORBIDDEN,
+                    "Only administrators may delete other accounts; users may delete their own");
+        }
+
+        // 2) Don’t allow deleting the last admin
+        long adminCount = userRepository.countByRole(Role.ADMIN);
+        if (adminCount == 1) {
+            // If target is the last admin, block (even if self)
+            var target = userService.findByIdEntity(id); // add helper returning User entity
+            if (target.getRole() == Role.ADMIN) {
+                throw new org.springframework.web.server.ResponseStatusException(
+                        org.springframework.http.HttpStatus.BAD_REQUEST,
+                        "Cannot delete the last remaining admin");
+            }
+        }
+
+        // 3) Revoke tokens, delete, logout if self
+        authService.logoutAllForUser(id);
         userService.deleteById(id);
-        profiler.stop().print();
 
-        log.warn("USER_DELETED id={}", id);
+        // 4) If self-delete, clear their auth context so “just works” in Swagger/UI
+        if (isSelf) {
+            org.springframework.security.core.context.SecurityContextHolder.clearContext();
+        }
+
         return ResponseEntity.noContent().build();
     }
 }

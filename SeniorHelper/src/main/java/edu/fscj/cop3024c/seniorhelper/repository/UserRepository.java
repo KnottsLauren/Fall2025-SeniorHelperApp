@@ -12,4 +12,6 @@ public interface UserRepository extends JpaRepository<User, Integer> {
 
     // find all users by role
     List<User> findByRole(Role role);
+
+    long countByRole(Role role);
 }
