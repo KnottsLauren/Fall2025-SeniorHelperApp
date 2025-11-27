@@ -2,14 +2,23 @@
 -- Users (seniors, caregiver, admin)
 -- =========================
 INSERT INTO users (username, salt, hash, role) VALUES
---password for john_senior is: 'secret'
-('john_senior', 'LtCVoshAkJOF0kXJ8yGHD+z+hztNoHgOPiyNTYrwtTQ=', '1WBSr9UjobnB3hSZP4dm6BdY/Ty9KVNm87tQzleFleQ=', 'SENIOR'),
---password for marcus_senior is: 'secret'
-('marcus_senior', '2XSCnfTcAtmqAz2spFrQ485117zmpm3T0shmb4B1Ekc=', 'erIME0CmHLpgwuqFDNJNlSrGusZOg9VUi3hMheoN5jU=', 'SENIOR'),
---password for mary_caregiver is: 'secret'
-('mary_caregiver', 'cv0weiNwvybnHCR3YsUzCRrraJ+YiKQlMehm7zr145g=', 'UDOvjdfjxLfGQ/rLQo64McaqTZC6sWFYVg50eQz9ln4=', 'CAREGIVER'),
---password for tom_admin is 'password123'
-('tom_admin', 'ckdLErrxnNXpPiSXcY+anolzjffKq30SM4Uj7/PO920=', 'REmng8SaDTQd3QIBEqf3dsDEo6IJARoQYmbTdm/YmRc=', 'ADMIN');
+
+--password for all users is: 'password'
+('BaudelaireAdmin', 'ydJ2wCfF1UyFUIGB+zPujU49znvnSephWCSUpKgsVX4=', 'yb0nfYHSbJ3M2xVVjCpXW1LYbvUDtPqdeQB9g4NTVE4=', 'ADMIN'),
+('BrittonAdmin', '3npCHXX42Y7SwcDxniJBvM3x6nQ+8a0TonWKuw6nCsk=', 'zqaprzPMJDP6zMyGvYcCJrx5QP1gCj0pNj1MqhhQg9g=', 'ADMIN'),
+('DeweyAdmin', 'Wpd/YLoxqy+7sMTp0QnSx4ebOi53HFB2v4P7Mc8h8l4=', 'H/yX0mjIhX8idPV7/q5BgiOHEZ1HCD7q2QJya0NWsVg=', 'ADMIN'),
+('TamiaAdmin', 'd9kXezXEkjF0/t8AEycRy+gnhkXWBpE0LbqxSCrdsh4=', 'goSlUKo5izH/FqxjkpjErm8SP9zGHwUyF5t8B4REoGQ=', 'ADMIN'),
+('LaurenAdmin', 'R88ML2dHsCSeMGThU1TB0dBEi8HJsZPJQCYjubCKThA=', 'SHTkxE6sw7GCCcRzyLqApYyKpxc7uYK+p1wr57/A0IQ=', 'ADMIN'),
+('RickyAdmin', 'LHEMYdL7wXX1n/Te0MtZMIwaWB62tYX5vut3k7hrzyY=', 'XmjrUwL0Si9aqZYF0l+sRAhJCZiBEkWxDUdJsVrErgo=', 'ADMIN'),
+
+('JohnSenior', 'xLIMpTWxayc83HWei6vBMoMlg2mYFhOBM/+/SY/kcYI=', '+Df1zgqiCFlAyTdoBHyqCXiib9RPLH6P8uUQb4WGs24=', 'SENIOR'),
+('GertrudeSenior', 'AgnahNewZ4qEU0MRqJChpZPMgSzQtl4PdlC7jy7qRBs=', 'YV8Uq0hZTlisg2RITbSk+uNXSD6LZ1oPRt4N1X5RdR4=', 'SENIOR'),
+('TimSenior', 'BMAVSc+jeTNzsFHcfhnUHeTjhgNZy6klGULmK1lFYn4=', 'rRNk/0Tq5JB1bN6mRvKNxRqyMZe4zjofZMJXOMOlLTc=', 'SENIOR'),
+
+('DorothyCaregiver', 'pkP4b5lTxL8HPqHu5MZVOZaJOeczVXvLZx0TidkEa6U=', 'ThiZ3KUEaaHhCArXkZjZtSUeFUu+7hQPOdoQjM+yvYo=', 'CAREGIVER'),
+('FrankCaregiver', 'YoFzz6jZVqaFQlKPnyf0AfH4K35ETFyC3J5eOeViG/w=', 'EONSwvav5XgS3BMzENg+RzH1WvO2oYGrN1z+PjRDzc4=', 'CAREGIVER'),
+
+('BeatriceFamily', 'GMdYfTLRVfSAPyPZmuAHSoCENAzIGeLsyzv3JOyzujw=', 'gRdPpzCQrGBJVIG2j8uMefVDLqs6k9M0VUYSM/xTVyg=', 'FAMILY');
 
 -- =========================
 -- Modules (2)
@@ -100,21 +109,21 @@ INSERT INTO answers (text, correct, question_id) VALUES
 -- =========================
 INSERT INTO lesson_completions (user_id, lesson_id, completed_at) VALUES
 -- John finishes Lesson 1 from Module 1
-(1, 1, CURRENT_TIMESTAMP),
+(7, 1, CURRENT_TIMESTAMP),
 
--- Marcus skips ahead and completes Lesson 1 from Module 2
-(2, 3, CURRENT_TIMESTAMP);
+-- Gertrude skips ahead and completes Lesson 1 from Module 2
+(8, 3, CURRENT_TIMESTAMP);
 
 -- =========================
 -- Quiz Completions
 -- =========================
 INSERT INTO quiz_completions (user_id, quiz_id, completed_at) VALUES
 -- John finishes Quiz 1 from Module 1
-(1, 1, CURRENT_TIMESTAMP);
+(7, 1, CURRENT_TIMESTAMP);
 
 -- =========================
 -- Appointments
 -- =========================
 INSERT INTO appointments (senior_id, title, location, notes, start, "end") VALUES
-    (1, 'Yearly Physical', 'UF Health North', 'Just a yearly checkup',
+    (7, 'Yearly Physical', 'UF Health North', 'Just a yearly checkup',
      TIMESTAMP '2025-12-25 13:43:41.373', TIMESTAMP '2025-12-25 14:43:41.373');
