@@ -8,7 +8,8 @@ import org.slf4j.LoggerFactory;
 import org.slf4j.profiler.Profiler;
 import org.slf4j.profiler.TimeInstrument;
 import org.springframework.http.ResponseEntity;
-import org.springframework.security.core.context.SecurityContextHolder;
+import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
@@ -22,70 +23,46 @@ public class ProgressController {
         this.progressService = progressService;
     }
 
-    // fetch the authenticated domain User
-    private User currentUser() {
-        var auth = SecurityContextHolder.getContext().getAuthentication();
-        if (auth == null || !auth.isAuthenticated()) {
-            throw new org.springframework.web.server.ResponseStatusException(
-                    org.springframework.http.HttpStatus.UNAUTHORIZED, "Authentication required");
-        }
-
-        // TokenAuthFilter puts User here
-        Object principal = auth.getPrincipal();
-        if (principal instanceof User u1) return u1;
-
-        throw new org.springframework.web.server.ResponseStatusException(
-                org.springframework.http.HttpStatus.UNAUTHORIZED, "Authentication required");
+    // Current user's overall progress
+    @GetMapping("/progress")
+    public ResponseEntity<ProgressDto> overallProgress(@AuthenticationPrincipal User me) {
+        return ResponseEntity.ok(progressService.overall(me));
     }
 
-    // --- current user's overall progress
-//    @GetMapping("/progress")
-//    public ResponseEntity<ProgressDto> overallProgress() {
-//        User me = currentUser();
-//        return ResponseEntity.ok(progressService.overall(me));
-//    }
-
-    // --- progress for a specific senior (admin: any user; caregiver/family: must have CareLink)
+    // Progress for a specific senior
+    // Admin: any user; Caregiver/Family: must have CareLink; Senior: self
+    @PreAuthorize("@permissionChecker.hasPermission(principal, #seniorId)")
     @GetMapping("/progress/seniors/{seniorId}")
-    public ResponseEntity<ProgressDto> progressForSenior(@PathVariable Integer seniorId) {
+    public ResponseEntity<ProgressDto> progressForSenior(@PathVariable Integer seniorId,
+                                                         @AuthenticationPrincipal User requester) {
         Profiler profiler = new Profiler("progressForSenior");
         profiler.start("progressService.overallForSenior");
         try {
-            User requester = currentUser();
             logger.info("Progress requested by user={} for seniorId={}",
-                    requester != null ? requester.getUsername() : "anonymous", seniorId);
+                    requester.getUsername(), seniorId);
 
             ProgressDto dto = progressService.overallForSenior(seniorId, requester);
             return ResponseEntity.ok(dto);
-        } catch (Exception e) {
-            logger.error("Error fetching progress for seniorId={}: {}", seniorId, e.getMessage());
-            throw e;
         } finally {
             TimeInstrument ti = profiler.stop();
             ti.print();
         }
     }
 
-    // Complete a lesson (with logging)
+    // Complete a lesson
     @PostMapping("/modules/{moduleId}/lessons/{lessonId}/complete")
-    public ResponseEntity<Void> completeLesson(
-            @PathVariable Integer moduleId,
-            @PathVariable Integer lessonId
-    ) {
+    public ResponseEntity<Void> completeLesson(@PathVariable Integer moduleId,
+                                               @PathVariable Integer lessonId,
+                                               @AuthenticationPrincipal User me) {
         Profiler profiler = new Profiler("completeLesson");
         profiler.start("progressService.complete");
         try {
-            User me = currentUser();
             logger.info("Lesson completion requested by user: {} (moduleId={}, lessonId={})",
                     me.getUsername(), moduleId, lessonId);
             progressService.complete(moduleId, lessonId, me);
             logger.info("Lesson marked complete successfully: user={}, moduleId={}, lessonId={}",
                     me.getUsername(), moduleId, lessonId);
             return ResponseEntity.noContent().build();
-        } catch (Exception e) {
-            logger.error("Error completing lesson (moduleId={}, lessonId={}): {}",
-                    moduleId, lessonId, e.getMessage());
-            throw e;
         } finally {
             TimeInstrument ti = profiler.stop();
             ti.print();
@@ -94,24 +71,18 @@ public class ProgressController {
 
     // Un-complete a lesson
     @DeleteMapping("/modules/{moduleId}/lessons/{lessonId}/complete")
-    public ResponseEntity<Void> uncompleteLesson(
-            @PathVariable Integer moduleId,
-            @PathVariable Integer lessonId
-    ) {
+    public ResponseEntity<Void> uncompleteLesson(@PathVariable Integer moduleId,
+                                                 @PathVariable Integer lessonId,
+                                                 @AuthenticationPrincipal User me) {
         Profiler profiler = new Profiler("uncompleteLesson");
         profiler.start("progressService.uncomplete");
         try {
-            User me = currentUser();
             logger.info("Lesson un-completion requested by user: {} (moduleId={}, lessonId={})",
                     me.getUsername(), moduleId, lessonId);
             progressService.uncomplete(moduleId, lessonId, me);
             logger.info("Lesson marked un-complete successfully: user={}, moduleId={}, lessonId={}",
                     me.getUsername(), moduleId, lessonId);
             return ResponseEntity.noContent().build();
-        } catch (Exception e) {
-            logger.error("Error un-completing lesson (moduleId={}, lessonId={}): {}",
-                    moduleId, lessonId, e.getMessage());
-            throw e;
         } finally {
             TimeInstrument ti = profiler.stop();
             ti.print();
@@ -120,22 +91,18 @@ public class ProgressController {
 
     // Complete a quiz
     @PostMapping("/modules/{moduleId}/quiz/{quizId}/complete")
-    public ResponseEntity<Void> completeQuiz(
-            @PathVariable Integer moduleId,
-            @PathVariable Integer quizId
-    ) {
-        User me = currentUser();
+    public ResponseEntity<Void> completeQuiz(@PathVariable Integer moduleId,
+                                             @PathVariable Integer quizId,
+                                             @AuthenticationPrincipal User me) {
         progressService.completeQuiz(moduleId, quizId, me);
         return ResponseEntity.noContent().build();
     }
 
-    // Uncomplete a quiz
+    // Un-complete a quiz
     @DeleteMapping("/modules/{moduleId}/quiz/{quizId}/complete")
-    public ResponseEntity<Void> uncompleteQuiz(
-            @PathVariable Integer moduleId,
-            @PathVariable Integer quizId
-    ) {
-        User me = currentUser();
+    public ResponseEntity<Void> uncompleteQuiz(@PathVariable Integer moduleId,
+                                               @PathVariable Integer quizId,
+                                               @AuthenticationPrincipal User me) {
         progressService.uncompleteQuiz(moduleId, quizId, me);
         return ResponseEntity.noContent().build();
     }

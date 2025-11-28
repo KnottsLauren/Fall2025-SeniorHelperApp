@@ -39,7 +39,6 @@ public class UserController {
     // GET your own profile
     @GetMapping("/me")
     public UserDto me(@AuthenticationPrincipal User me) {
-        if (me == null) throw new ResponseStatusException(HttpStatus.UNAUTHORIZED, "Authentication required");
         return userService.convertToDTO(me);
     }
 
@@ -71,7 +70,6 @@ public class UserController {
     @PostMapping
     public UserDto createUser(@AuthenticationPrincipal User requester,
                               @Valid @RequestBody UserDto body) {
-        if (requester == null) throw new ResponseStatusException(HttpStatus.UNAUTHORIZED, "Authentication required");
 
         String roleStr = body.getRole();
         boolean creatingAdmin = roleStr != null && roleStr.trim().equalsIgnoreCase("ADMIN");
@@ -104,11 +102,11 @@ public class UserController {
     public UserDto updateUser(@AuthenticationPrincipal User requester,
                               @PathVariable Integer id,
                               @Valid @RequestBody UserDto body) {
-        if (requester == null) throw new ResponseStatusException(HttpStatus.UNAUTHORIZED, "Authentication required");
 
         boolean admin = requester.getRole() == Role.ADMIN;
         boolean self  = requester.getId().equals(id);
 
+        // Only admins may edit others
         if (!admin && !self) {
             throw new ResponseStatusException(HttpStatus.FORBIDDEN, "Only administrators may update other users");
         }
@@ -131,7 +129,6 @@ public class UserController {
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> deleteUser(@AuthenticationPrincipal User requester,
                                            @PathVariable Integer id) {
-        if (requester == null) throw new ResponseStatusException(HttpStatus.UNAUTHORIZED, "Authentication required");
 
         boolean admin = requester.getRole() == Role.ADMIN;
         boolean self  = requester.getId().equals(id);
