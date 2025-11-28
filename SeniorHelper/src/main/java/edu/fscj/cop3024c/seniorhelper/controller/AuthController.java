@@ -29,7 +29,7 @@ public class AuthController {
         this.authService = authService;
     }
 
-    // Login (public)
+    // ---------- Login (public) ----------
     @PostMapping("/login")
     public ResponseEntity<LoginResponse> login(@Valid @RequestBody LoginRequest req) {
         final String username = req.getUsername(); // don't log passwords
@@ -48,7 +48,7 @@ public class AuthController {
         }
     }
 
-    // Logout
+    // ---------- Logout ----------
     @PostMapping("/logout")
     public ResponseEntity<Map<String, String>> logout(
             @AuthenticationPrincipal User me,

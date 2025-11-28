@@ -23,13 +23,13 @@ public class ProgressController {
         this.progressService = progressService;
     }
 
-    // Current user's overall progress
+    // ---------- Current user's overall progress ----------
     @GetMapping("/progress")
     public ResponseEntity<ProgressDto> overallProgress(@AuthenticationPrincipal User me) {
         return ResponseEntity.ok(progressService.overall(me));
     }
 
-    // Progress for a specific senior
+    // ---------- Progress for a specific senior ----------
     // Admin: any user; Caregiver/Family: must have CareLink; Senior: self
     @PreAuthorize("@permissionChecker.hasPermission(principal, #seniorId)")
     @GetMapping("/progress/seniors/{seniorId}")
@@ -49,7 +49,7 @@ public class ProgressController {
         }
     }
 
-    // Complete a lesson
+    // ---------- Complete a lesson ----------
     @PostMapping("/modules/{moduleId}/lessons/{lessonId}/complete")
     public ResponseEntity<Void> completeLesson(@PathVariable Integer moduleId,
                                                @PathVariable Integer lessonId,
@@ -69,7 +69,7 @@ public class ProgressController {
         }
     }
 
-    // Un-complete a lesson
+    // ---------- Un-complete a lesson ----------
     @DeleteMapping("/modules/{moduleId}/lessons/{lessonId}/complete")
     public ResponseEntity<Void> uncompleteLesson(@PathVariable Integer moduleId,
                                                  @PathVariable Integer lessonId,
@@ -89,7 +89,7 @@ public class ProgressController {
         }
     }
 
-    // Complete a quiz
+    // ---------- Complete a quiz ----------
     @PostMapping("/modules/{moduleId}/quiz/{quizId}/complete")
     public ResponseEntity<Void> completeQuiz(@PathVariable Integer moduleId,
                                              @PathVariable Integer quizId,
@@ -98,7 +98,7 @@ public class ProgressController {
         return ResponseEntity.noContent().build();
     }
 
-    // Un-complete a quiz
+    // ---------- Un-complete a quiz ----------
     @DeleteMapping("/modules/{moduleId}/quiz/{quizId}/complete")
     public ResponseEntity<Void> uncompleteQuiz(@PathVariable Integer moduleId,
                                                @PathVariable Integer quizId,

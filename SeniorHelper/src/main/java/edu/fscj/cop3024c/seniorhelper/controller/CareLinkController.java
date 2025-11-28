@@ -26,9 +26,8 @@ public class CareLinkController {
         this.service = service;
     }
 
-    // Create a caregiver–senior link
-    // The senior, and anyone authenticated who *has permission for
-    // that senior* can create a carelink
+    // ---------- Create a caregiver–senior link ----------
+    // The senior, and anyone who has permission for that senior, can create a carelink
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
     @PreAuthorize("@permissionChecker.hasPermission(principal, #seniorId)")
@@ -41,9 +40,8 @@ public class CareLinkController {
         return CareLinkMapper.toDto(saved);
     }
 
-    // Remove a caregiver–senior link
-    // The senior, and anyone authenticated who *has permission for
-    // that senior* can delete a carelink
+    // ---------- Remove a caregiver–senior link ----------
+    // The senior, and anyone who has permission for that senior, can delete a carelink
     @DeleteMapping
     @ResponseStatus(HttpStatus.NO_CONTENT)
     @PreAuthorize("@permissionChecker.hasPermission(principal, #seniorId)")
@@ -55,8 +53,8 @@ public class CareLinkController {
         logger.info("Removed link between caregiver {} and senior {}", caregiverId, seniorId);
     }
 
-    // List seniors assigned to a caregiver
-    // Visible to ADMIN, or the caregiver themselves (principal.id == caregiverId).
+    // ---------- List seniors assigned to a caregiver ----------
+    // Visible to ADMIN, or the caregiver themselves
     @GetMapping("/by-caregiver")
     @PreAuthorize("hasRole('ADMIN') or principal.id == #caregiverId")
     public List<CareLinkDto> byCaregiver(
@@ -67,9 +65,8 @@ public class CareLinkController {
                 .toList();
     }
 
-    // List caregivers assigned to a senior
-    // The senior, and anyone authenticated who *has permission for
-    // that senior* can delete a carelink
+    // ---------- List caregivers assigned to a senior ----------
+    // The senior, and anyone who has permission for that senior, can delete a carelink
     @GetMapping("/by-senior")
     @PreAuthorize("@permissionChecker.hasPermission(principal, #seniorId)")
     public List<CareLinkDto> bySenior(

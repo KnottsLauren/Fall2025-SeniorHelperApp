@@ -36,27 +36,27 @@ public class UserController {
         this.authService = authService;
     }
 
-    // GET your own profile
+    // ---------- GET your own profile ----------
     @GetMapping("/me")
     public UserDto me(@AuthenticationPrincipal User me) {
         return userService.convertToDTO(me);
     }
 
-    // GET ALL USERS — ADMIN only
+    // ---------- GET ALL USERS — ADMIN only ----------
     @PreAuthorize("hasRole('ADMIN')")
     @GetMapping
     public List<UserDto> getAllUsers() {
         return userService.findAll();
     }
 
-    // GET ONE SENIOR — permission via CareLink rules (admin|self|linked caregiver/family)
+    // ---------- GET ONE SENIOR (admin|self|linked caregiver/family) ----------
     @PreAuthorize("@permissionChecker.hasPermission(principal, #id)")
     @GetMapping("/{id}")
     public UserDto getUserById(@PathVariable Integer id) {
         return userService.findById(id);
     }
 
-    // GET ALL SENIORS — ADMIN only
+    // ---------- GET ALL SENIORS — ADMIN only ----------
     @PreAuthorize("hasRole('ADMIN')")
     @GetMapping("/seniors")
     public List<UserDto> listSeniors() {
@@ -65,8 +65,8 @@ public class UserController {
                 .toList();
     }
 
-    // CREATE A NEW USER
-    // Policy: only ADMIN may create ADMINs; non-admins may create non-admins
+    // ---------- CREATE A NEW USER ----------
+    // only ADMIN may create ADMINs; non-admins may create non-admins
     @PostMapping
     public UserDto createUser(@AuthenticationPrincipal User requester,
                               @Valid @RequestBody UserDto body) {
@@ -96,8 +96,8 @@ public class UserController {
         }
     }
 
-    // EDIT A USER
-    // Policy: non-admins can edit self only; only admins may change roles
+    // ---------- EDIT A USER ----------
+    // non-admins can edit self only; only admins may change roles
     @PutMapping("/{id}")
     public UserDto updateUser(@AuthenticationPrincipal User requester,
                               @PathVariable Integer id,
@@ -124,8 +124,8 @@ public class UserController {
         return userService.updateUser(id, body);
     }
 
-    // DELETE A USER
-    // Policy: admins can delete anyone; users may self-delete
+    // ---------- DELETE A USER ----------
+    // admins can delete anyone; users may self-delete
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> deleteUser(@AuthenticationPrincipal User requester,
                                            @PathVariable Integer id) {
