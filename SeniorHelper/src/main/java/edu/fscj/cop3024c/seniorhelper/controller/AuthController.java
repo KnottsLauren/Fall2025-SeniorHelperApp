@@ -4,6 +4,7 @@ import edu.fscj.cop3024c.seniorhelper.entities.User;
 import edu.fscj.cop3024c.seniorhelper.model.LoginRequest;
 import edu.fscj.cop3024c.seniorhelper.model.LoginResponse;
 import edu.fscj.cop3024c.seniorhelper.service.AuthService;
+import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.Valid;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -11,7 +12,6 @@ import org.slf4j.profiler.Profiler;
 import org.slf4j.profiler.TimeInstrument;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.web.bind.annotation.*;
@@ -49,15 +49,15 @@ public class AuthController {
     }
 
     // Logout
-    @PreAuthorize("isAuthenticated()")
     @PostMapping("/logout")
     public ResponseEntity<Map<String, String>> logout(
             @AuthenticationPrincipal User me,
-            @RequestHeader(value = "Authorization", required = false) String authorizationHeader
+            HttpServletRequest request
     ) {
         Profiler profiler = new Profiler("logout");
         profiler.start("authService.logout");
         try {
+            String authorizationHeader = request.getHeader("Authorization");
             if (authorizationHeader == null || !authorizationHeader.startsWith("Bearer ")) {
                 throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Missing or invalid Authorization header");
             }
