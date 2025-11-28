@@ -1,16 +1,17 @@
 package edu.fscj.cop3024c.seniorhelper.controller;
 
 import edu.fscj.cop3024c.seniorhelper.entities.Appointment;
+import edu.fscj.cop3024c.seniorhelper.entities.User;
 import edu.fscj.cop3024c.seniorhelper.model.AppointmentDto;
 import edu.fscj.cop3024c.seniorhelper.model.AppointmentMapper;
 import edu.fscj.cop3024c.seniorhelper.service.AppointmentService;
-import edu.fscj.cop3024c.seniorhelper.service.PermissionChecker;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.slf4j.profiler.Profiler;
 import org.slf4j.profiler.TimeInstrument;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
@@ -21,13 +22,18 @@ public class AppointmentController {
     private static final Logger logger = LoggerFactory.getLogger(AppointmentController.class);
     private final AppointmentService appointments;
 
-    public AppointmentController(AppointmentService appointments, PermissionChecker permissions) {
+    public AppointmentController(AppointmentService appointments) {
         this.appointments = appointments;
     }
 
-    // ---------- LIST ----------
-    // The senior, and anyone authenticated who *has permission for
-    // that senior* can list.
+    // ---------- LIST (current user's appointments) ----------
+    @GetMapping("/me")
+    public List<AppointmentDto> myAppointments(@AuthenticationPrincipal User me) {
+        return appointments.findBySeniorId(me.getId());
+    }
+
+    // ---------- LIST (by seniorId) ----------
+    // The senior, and anyone authenticated who *has permission for that senior* can list.
     @GetMapping
     @PreAuthorize("@permissionChecker.hasPermission(principal, #seniorId)")
     public List<AppointmentDto> list(@RequestParam Integer seniorId) {
@@ -35,8 +41,7 @@ public class AppointmentController {
     }
 
     // ---------- CREATE ----------
-    // The senior, and anyone authenticated who *has permission for
-    // that senior* can create an appointment.
+    // The senior, and anyone authenticated who *has permission for that senior* can create an appointment.
     @PostMapping
     @PreAuthorize("@permissionChecker.hasPermission(principal, #seniorId)")
     public AppointmentDto create(@RequestParam Integer seniorId,
@@ -57,8 +62,7 @@ public class AppointmentController {
     }
 
     // ---------- UPDATE ----------
-    // The senior, and anyone authenticated who *has permission for
-    // that senior* can modify an appointment.
+    // The senior, and anyone authenticated who *has permission for that senior* can modify an appointment.
     @PutMapping("/{appointmentId}")
     @PreAuthorize("@permissionChecker.hasPermission(principal, #seniorId)")
     public AppointmentDto update(@PathVariable Integer appointmentId,
@@ -80,8 +84,7 @@ public class AppointmentController {
     }
 
     // ---------- DELETE ----------
-    // The senior, and anyone authenticated who *has permission for
-    // that senior* can modify an appointment.
+    // The senior, and anyone authenticated who *has permission for that senior* can delete an appointment.
     @DeleteMapping("/{appointmentId}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
     @PreAuthorize("@permissionChecker.hasPermission(principal, #seniorId)")
