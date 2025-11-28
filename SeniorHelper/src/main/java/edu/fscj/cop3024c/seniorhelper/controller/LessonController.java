@@ -7,6 +7,7 @@ import org.slf4j.profiler.TimeInstrument;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -39,6 +40,7 @@ public class LessonController {
     }
     // 3. Create a new lesson.
     @PostMapping
+    @PreAuthorize("hasRole('ADMIN')")
     public ResponseEntity<LessonDto> createLesson(@PathVariable Integer moduleId,
                                                   @Valid @RequestBody LessonDto lessonDto) {
         Profiler profiler = new Profiler("createLesson");
@@ -59,6 +61,7 @@ public class LessonController {
     }
     // 4. Update existing lesson.
     @PutMapping("/{lessonId}")
+    @PreAuthorize("hasRole('ADMIN')")
     public ResponseEntity<LessonDto> updateLesson(@PathVariable Integer moduleId, @PathVariable Integer lessonId,
                                                   @RequestBody LessonDto lessonDto) {
         Profiler profiler = new Profiler("updateLesson");
@@ -79,6 +82,7 @@ public class LessonController {
     }
     // 5. Delete lesson by its ID.
     @DeleteMapping("/{lessonId}")
+    @PreAuthorize("hasRole('ADMIN')")
     public ResponseEntity<Void> delete(@PathVariable Integer moduleId, @PathVariable Integer lessonId) {
         Profiler profiler = new Profiler("deleteLesson");
         profiler.start("Delete Lesson");

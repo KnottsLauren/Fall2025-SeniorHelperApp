@@ -7,6 +7,7 @@ import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -25,6 +26,7 @@ public class AnswerController {
 
     // 1. Create a new answer.
     @PostMapping
+    @PreAuthorize("hasRole('ADMIN')")
     public ResponseEntity<AnswerDto> create(@PathVariable Integer moduleId, @PathVariable Integer questionId, @Valid @RequestBody AnswerDto dto) {
         Profiler profiler = new Profiler("createAnswer");
         profiler.start("Create Answer");
@@ -49,6 +51,7 @@ public class AnswerController {
     }
     // 3. Update an existing answer.
     @PutMapping("/{answerId}")
+    @PreAuthorize("hasRole('ADMIN')")
     public ResponseEntity<AnswerDto> updateAnswer(@PathVariable Integer moduleId, @PathVariable Integer questionId,
                                                   @PathVariable Integer answerId, @Valid @RequestBody AnswerDto dto) {
         Profiler profiler = new Profiler("updateAnswer");
@@ -68,6 +71,7 @@ public class AnswerController {
     }
     // 4. Delete an answer.
     @DeleteMapping("/{answerId}")
+    @PreAuthorize("hasRole('ADMIN')")
     public ResponseEntity<Void> deleteAnswer(@PathVariable Integer moduleId, @PathVariable Integer questionId, @PathVariable Integer answerId) {
         Profiler profiler = new Profiler("deleteAnswer");
         profiler.start("Delete Answer");
