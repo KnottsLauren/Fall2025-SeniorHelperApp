@@ -12,8 +12,11 @@ import edu.fscj.cop3024c.seniorhelper.repository.LessonCompletionRepository;
 import edu.fscj.cop3024c.seniorhelper.repository.LessonRepository;
 import edu.fscj.cop3024c.seniorhelper.repository.ModuleRepository;
 import edu.fscj.cop3024c.seniorhelper.repository.QuizCompletionRepository;
+import edu.fscj.cop3024c.seniorhelper.repository.UserRepository;
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.web.server.ResponseStatusException;
 import java.util.*;
 import java.util.stream.Collectors;
 
@@ -24,18 +27,24 @@ public class ProgressService {
     private final LessonRepository lessonRepository;
     private final LessonCompletionRepository lessonCompletionRepository;
     private final QuizCompletionRepository quizCompletionRepository;
+    private final UserRepository userRepository;
+    private final PermissionChecker permissionChecker;
 
     public ProgressService(ModuleRepository moduleRepository,
                            LessonRepository lessonRepository,
                            LessonCompletionRepository lessonCompletionRepository,
-                           QuizCompletionRepository quizCompletionRepository) {
+                           QuizCompletionRepository quizCompletionRepository,
+                           UserRepository userRepository,
+                           PermissionChecker permissionChecker) {
         this.moduleRepository = moduleRepository;
         this.lessonRepository = lessonRepository;
         this.lessonCompletionRepository = lessonCompletionRepository;
         this.quizCompletionRepository = quizCompletionRepository;
+        this.userRepository = userRepository;
+        this.permissionChecker = permissionChecker;
     }
 
-    // Read overall progress
+    // Read overall progress (for a specific User entity)
     @Transactional(readOnly = true)
     public ProgressDto overall(User user) {
         List<Module> allModules = moduleRepository.findAll();
@@ -83,6 +92,22 @@ public class ProgressService {
         dto.setUserId(user.getId());
         dto.setModules(moduleDtos);
         return dto;
+    }
+
+    // Admin/caregiver/family can request any senior’s progress (with permission check)
+    @Transactional(readOnly = true)
+    public ProgressDto overallForSenior(Integer seniorId, User requester) {
+        if (requester == null) {
+            throw new ResponseStatusException(HttpStatus.UNAUTHORIZED, "Authentication required");
+        }
+
+        User senior = userRepository.findById(seniorId)
+                .orElseThrow(() -> new NotFoundException("Unable to locate 'User' (senior) ID: " + seniorId));
+
+        if (!permissionChecker.hasPermission(requester, seniorId)) {
+            throw new ResponseStatusException(HttpStatus.FORBIDDEN, "Not allowed to view this senior's progress");
+        }
+        return overall(senior);
     }
 
     // LESSONS ==============================================

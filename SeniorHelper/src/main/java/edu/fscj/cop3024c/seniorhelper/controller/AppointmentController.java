@@ -5,13 +5,14 @@ import edu.fscj.cop3024c.seniorhelper.entities.User;
 import edu.fscj.cop3024c.seniorhelper.model.AppointmentDto;
 import edu.fscj.cop3024c.seniorhelper.model.AppointmentMapper;
 import edu.fscj.cop3024c.seniorhelper.service.AppointmentService;
-import edu.fscj.cop3024c.seniorhelper.service.PermissionChecker;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.slf4j.profiler.Profiler;
 import org.slf4j.profiler.TimeInstrument;
+import org.springframework.http.HttpStatus;
+import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
-import edu.fscj.cop3024c.seniorhelper.service.AuthService;
 import java.util.List;
 
 @RestController
@@ -19,50 +20,36 @@ import java.util.List;
 public class AppointmentController {
 
     private static final Logger logger = LoggerFactory.getLogger(AppointmentController.class);
-    private static final String AUTH_HEADER = "X-AUTH-TOKEN";
     private final AppointmentService appointments;
-    private final PermissionChecker permissions;
-    private final AuthService authService;
 
-    public AppointmentController(AppointmentService appointments,
-                                 PermissionChecker permissions,
-                                 AuthService authService) {
+    public AppointmentController(AppointmentService appointments) {
         this.appointments = appointments;
-        this.permissions = permissions;
-        this.authService = authService;
     }
 
-    private void requirePermission(User requester, Integer seniorId) {
-        if (!permissions.hasPermission(requester, seniorId)) {
-            throw new org.springframework.web.server.ResponseStatusException(
-                    org.springframework.http.HttpStatus.FORBIDDEN, "User does not have permission");
-        }
+    // ---------- LIST (current user's appointments) ----------
+    @GetMapping("/me")
+    public List<AppointmentDto> myAppointments(@AuthenticationPrincipal User me) {
+        return appointments.findBySeniorId(me.getId());
     }
 
-    // ---------- LIST (token-based) ----------
+    // ---------- LIST (by seniorId) ----------
+    // The senior, and anyone authenticated who *has permission for that senior* can list.
     @GetMapping
-    public List<AppointmentDto> list(
-            @RequestParam Integer seniorId,
-            @RequestHeader(AUTH_HEADER) String token
-    ) {
-        var requester = authService.requireUserByToken(token);
-        requirePermission(requester, seniorId);
-        return appointments.findBySeniorId(seniorId); // Already DTOs, no mapping needed
+    @PreAuthorize("@permissionChecker.hasPermission(principal, #seniorId)")
+    public List<AppointmentDto> list(@RequestParam Integer seniorId) {
+        return appointments.findBySeniorId(seniorId); // returns DTOs
     }
 
-    // ---------- CREATE (token-based) ----------
+    // ---------- CREATE ----------
+    // The senior, and anyone authenticated who *has permission for that senior* can create an appointment.
     @PostMapping
-    public AppointmentDto create(
-            @RequestParam Integer seniorId,
-            @RequestHeader(AUTH_HEADER) String token,
-            @RequestBody AppointmentDto body
-    ) {
+    @PreAuthorize("@permissionChecker.hasPermission(principal, #seniorId)")
+    public AppointmentDto create(@RequestParam Integer seniorId,
+                                 @RequestBody AppointmentDto body) {
         Profiler profiler = new Profiler("createAppointment");
         profiler.start("Create Appointment");
         try {
-            var requester = authService.requireUserByToken(token);
-            requirePermission(requester, seniorId);
-            var created = appointments.create(seniorId, dtoToEntityForWrite(body));
+            Appointment created = appointments.create(seniorId, dtoToEntityForWrite(body));
             logger.info("Appointment created successfully: {}", created.getId());
             return AppointmentMapper.toDto(created);
         } catch (Exception e) {
@@ -74,59 +61,52 @@ public class AppointmentController {
         }
     }
 
-    // ---------- UPDATE (token-based) ----------
+    // ---------- UPDATE ----------
+    // The senior, and anyone authenticated who *has permission for that senior* can modify an appointment.
     @PutMapping("/{appointmentId}")
-    public AppointmentDto update(
-            @PathVariable Integer appointmentId,
-            @RequestParam Integer seniorId,
-            @RequestHeader(AUTH_HEADER) String token,
-            @RequestBody AppointmentDto body
-    ) {
-        Profiler profiler = new Profiler("createAppointment");
+    @PreAuthorize("@permissionChecker.hasPermission(principal, #seniorId)")
+    public AppointmentDto update(@PathVariable Integer appointmentId,
+                                 @RequestParam Integer seniorId,
+                                 @RequestBody AppointmentDto body) {
+        Profiler profiler = new Profiler("updateAppointment");
         profiler.start("Update Appointment");
-    try{
-        var requester = authService.requireUserByToken(token);
-        requirePermission(requester, seniorId);
-        var updated = appointments.update(appointmentId, seniorId, dtoToEntityForWrite(body));
-        logger.info("Appointment updated successfully: {}", updated.getId());
-        return AppointmentMapper.toDto(updated);
-    } catch (Exception e) {
-        logger.error("Error while updating appointment {}", e.getMessage());
-        throw e;
-    } finally {
-        TimeInstrument ti = profiler.stop();
-        ti.print();
+        try {
+            Appointment updated = appointments.update(appointmentId, seniorId, dtoToEntityForWrite(body));
+            logger.info("Appointment updated successfully: {}", updated.getId());
+            return AppointmentMapper.toDto(updated);
+        } catch (Exception e) {
+            logger.error("Error while updating appointment {}", e.getMessage());
+            throw e;
+        } finally {
+            TimeInstrument ti = profiler.stop();
+            ti.print();
+        }
     }
 
-    }
-
-    // ---------- DELETE (token-based) ----------
+    // ---------- DELETE ----------
+    // The senior, and anyone authenticated who *has permission for that senior* can delete an appointment.
     @DeleteMapping("/{appointmentId}")
-    @ResponseStatus(org.springframework.http.HttpStatus.NO_CONTENT)
-    public void delete(
-            @PathVariable Integer appointmentId,
-            @RequestParam Integer seniorId,
-            @RequestHeader(AUTH_HEADER) String token
-    ) {
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    @PreAuthorize("@permissionChecker.hasPermission(principal, #seniorId)")
+    public void delete(@PathVariable Integer appointmentId,
+                       @RequestParam Integer seniorId) {
         Profiler profiler = new Profiler("deleteAppointment");
         profiler.start("Delete Appointment");
-    try{
-        var requester = authService.requireUserByToken(token);
-        requirePermission(requester, seniorId);
-        appointments.delete(appointmentId, seniorId);
-        logger.info("Appointment deleted successfully: {}", appointmentId);
-    } catch (Exception e) {
-    logger.error("Error while deleting appointment {}", e.getMessage());
-    throw e;
-    } finally {
-        TimeInstrument ti = profiler.stop();
-        ti.print();
-    }
+        try {
+            appointments.delete(appointmentId, seniorId);
+            logger.info("Appointment deleted successfully: {}", appointmentId);
+        } catch (Exception e) {
+            logger.error("Error while deleting appointment {}", e.getMessage());
+            throw e;
+        } finally {
+            TimeInstrument ti = profiler.stop();
+            ti.print();
+        }
     }
 
     // ---------- Mapping helpers ----------
     private Appointment dtoToEntityForWrite(AppointmentDto dto) {
-        var a = new Appointment();
+        Appointment a = new Appointment();
         AppointmentMapper.copyUpdateFields(a, dto);
         return a;
     }

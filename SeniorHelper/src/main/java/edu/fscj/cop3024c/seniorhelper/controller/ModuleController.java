@@ -8,6 +8,7 @@ import org.slf4j.profiler.TimeInstrument;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -37,6 +38,7 @@ public class ModuleController {
     }
     // 3. Create a new module.
     @PostMapping
+    @PreAuthorize("hasRole('ADMIN')")
     public ResponseEntity<ModuleDto> create(@Valid @RequestBody ModuleDto moduleDto) {
         Profiler profiler = new Profiler("createModule");
         profiler.start("Create Module");
@@ -56,6 +58,7 @@ public class ModuleController {
     }
     // 4. Update module by its ID.
     @PutMapping("/{moduleId}")
+    @PreAuthorize("hasRole('ADMIN')")
     public ResponseEntity<ModuleDto> update(@PathVariable Integer moduleId, @RequestBody ModuleDto moduleDto) {
         Profiler profiler = new Profiler("updateModule");
         profiler.start("Update Module");
@@ -75,6 +78,7 @@ public class ModuleController {
     }
     // 5. Delete module by its ID.
     @DeleteMapping("/{id}")
+    @PreAuthorize("hasRole('ADMIN')")
     public ResponseEntity<Module> deleteModule(@PathVariable Integer id) {
         Profiler profiler = new Profiler("deleteModule");
         profiler.start("Delete Module");

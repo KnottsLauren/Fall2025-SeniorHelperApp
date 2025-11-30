@@ -1,7 +1,9 @@
 package edu.fscj.cop3024c.seniorhelper.entities;
 
 import jakarta.persistence.*;
+import java.util.ArrayList;
 import java.util.LinkedHashSet;
+import java.util.List;
 import java.util.Set;
 import edu.fscj.cop3024c.seniorhelper.enums.Role;
 import com.fasterxml.jackson.annotation.JsonIgnore;
@@ -29,6 +31,14 @@ public class User {
     @Column(name = "hash")
     private String hash;
 
+    @OneToMany(mappedBy = "caregiver", cascade = CascadeType.REMOVE, orphanRemoval = true)
+    @JsonIgnore
+    private List<CareLink> caregiverLinks = new ArrayList<>();
+
+    @OneToMany(mappedBy = "senior", cascade = CascadeType.REMOVE, orphanRemoval = true)
+    @JsonIgnore
+    private List<CareLink> seniorLinks = new ArrayList<>();
+
     // Constructors
     public User() {}
 
@@ -36,11 +46,9 @@ public class User {
         this.username = username;
     }
 
-    @ManyToMany(fetch = FetchType.EAGER)
-    @JoinTable(name = "user_appointments",
-            joinColumns = @JoinColumn(name = "user_id"),
-            inverseJoinColumns = @JoinColumn(name = "apt_id"))
+    @OneToMany(mappedBy = "senior")
     private Set<Appointment> appointments = new LinkedHashSet<>();
+
     public Integer getId() {
         return id;
     }

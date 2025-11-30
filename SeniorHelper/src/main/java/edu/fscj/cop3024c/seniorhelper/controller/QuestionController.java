@@ -6,6 +6,7 @@ import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -25,6 +26,7 @@ public class QuestionController {
     /* ----- Question Endpoints ----- */
     // 1. Create a new question.
     @PostMapping
+    @PreAuthorize("hasRole('ADMIN')")
     public ResponseEntity<QuestionDto> create(@PathVariable Integer moduleId, @Valid @RequestBody QuestionDto questionDto) {
         Profiler profiler = new Profiler("createQuestion");
         profiler.start("Create Question");
@@ -49,6 +51,7 @@ public class QuestionController {
     }
     // 3. Update a question.
     @PutMapping("/{questionId}")
+    @PreAuthorize("hasRole('ADMIN')")
     public ResponseEntity<QuestionDto> update(@PathVariable Integer moduleId, @PathVariable Integer questionId,
                                               @Valid @RequestBody QuestionDto questionDto) {
         Profiler profiler = new Profiler("updateQuestion");
@@ -68,6 +71,7 @@ public class QuestionController {
     }
     // 4. Delete a question.
     @DeleteMapping("/{questionId}")
+    @PreAuthorize("hasRole('ADMIN')")
     public ResponseEntity<Void> delete(@PathVariable Integer moduleId, @PathVariable Integer questionId) {
         Profiler profiler = new Profiler("deleteQuestion");
         profiler.start("Delete Question");
